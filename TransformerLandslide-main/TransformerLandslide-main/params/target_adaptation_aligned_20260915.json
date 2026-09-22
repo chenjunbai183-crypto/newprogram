@@ -1,0 +1,20 @@
+{
+  "dataset_version": "qgis-static-aligned-20260915",
+  "dataset_root": "../../Dataset",
+  "source_run": "checkpoints/nepal_comparison_20260914",
+  "previous_run": "results/cross_event_aligned_20260915",
+  "output_dir": "results/target_adaptation_aligned_20260915",
+  "regions": ["noto", "Kaikōura"],
+  "output_adaptation_regions": ["Kaikōura"],
+  "budgets": [200, 500],
+  "seeds": [42, 43, 44],
+  "internal_split": {"final_fraction": 0.25, "buffer_m": 1000.0, "block_size_m": 10000.0},
+  "sampling": "uniform_without_replacement_no_label_screening_nested_budgets",
+  "linear": {"C": 1.0, "max_iter": 2000, "tol": 1e-7},
+  "fusion_layer": "input_to_model_mlp",
+  "threshold_fit_metric": "F1; tied optima choose higher threshold",
+  "device": "cuda",
+  "cached_batch_size": 256,
+  "additional_selection_labels": 0,
+  "final_holdout_access": "no fitting, feature extraction, prediction, or scoring"
+}

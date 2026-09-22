@@ -1,0 +1,24 @@
+{
+  "baseline_params": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\params\\datasets\\Kaikōura_baseline.json",
+  "pinn_features": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\data_interfaces\\Kaikōura\\pinn_features.csv",
+  "sample_ids": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\data_interfaces\\Kaikōura\\sample_ids.npy",
+  "id_column": "sample_id",
+  "output_dir": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\checkpoints\\dataset_system\\Kaikōura",
+  "inverse": {
+    "model": {
+      "depth": 12,
+      "hidden_units": 64
+    },
+    "selection_fraction": 0.2,
+    "training": {
+      "epochs": 100,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "decay_steps": 10000,
+      "decay_rate": 0.9,
+      "positive_weight": 5,
+      "seed": 420,
+      "verbose": true
+    }
+  }
+}

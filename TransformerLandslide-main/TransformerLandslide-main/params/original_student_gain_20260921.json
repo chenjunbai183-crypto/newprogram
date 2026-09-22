@@ -1,0 +1,23 @@
+{
+  "output_dir": "results/original_student_gain_20260921",
+  "dataset_root": "../../Dataset",
+  "dataset_version": "qgis-static-aligned-20260915",
+  "student_runs": "results/target_parameter_only_ln_20260920/runs",
+  "expert_runs": "results/target_local_ln_20260920/runs",
+  "student_loader": "../../outputs/target_parameter_only_ln_20260920/run_parameter_only.py",
+  "spatial_reference": "results/target_adaptation_aligned_20260915",
+  "regions": ["noto", "Kaikōura"],
+  "minimum_brier_gain": 0.01,
+  "classification_threshold": 0.5,
+  "expert_weight": 1.0,
+  "spatial_folds": 4,
+  "buffer_m": 1000.0,
+  "block_size_m": 10000.0,
+  "neighbors": 16,
+  "gain_model": {"n_estimators": 64, "min_samples_leaf": 12, "max_depth": 6, "random_state": 420, "n_jobs": 1},
+  "device": "cpu",
+  "torch_threads": 2,
+  "batch_size": 256,
+  "profile_rows": 2048,
+  "profile_repeats": 3
+}

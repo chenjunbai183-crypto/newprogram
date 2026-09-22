@@ -1,0 +1,15 @@
+{
+  "source_run": "checkpoints/nepal_comparison_20260914",
+  "dataset_root": "../../Dataset",
+  "output_dir": "results/cross_event_frozen_20260915",
+  "regions": ["noto", "Kaikōura"],
+  "device": "cuda",
+  "threshold": 0.5,
+  "cached_batch_size": 256,
+  "source_verification_rows": 64,
+  "spatial_split": {
+    "final_fraction": 0.2,
+    "buffer_m": 1000.0,
+    "block_size_m": 10000.0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "baseline_config_path": "params/original_student_gain_20260921.json",
+  "baseline_output_dir": "results/original_student_gain_20260921",
+  "output_dir": "results/structured_routing_20260921",
+  "regions": ["noto", "Kaikōura"],
+  "gain_model": {"n_estimators": 64, "min_samples_leaf": 12, "max_depth": 6, "random_state": 420, "n_jobs": 1},
+  "minimum_brier_gain": 0.01,
+  "variants": ["structured", "independent_rank", "amortized_cost", "no_interaction", "brier_only"],
+  "training": {
+    "seed": 420, "hidden": 24, "epochs": 80, "learning_rate": 0.003, "weight_decay": 0.0001,
+    "minimum_gain": 0.01, "prior_scale": 0.05,
+    "beta": 0.1, "rank_temperature": 0.1, "cost_multiplier": 1.0,
+    "gate_temperature_start": 1.0, "gate_temperature_end": 0.25,
+    "pairs_per_epoch": 8192, "validation_pairs": 32768, "validation_every": 10,
+    "threshold_grid": [0.25, 0.5, 0.75]
+  },
+  "execution_mode": "execute",
+  "execution_atol": 0.000003,
+  "execution_rtol": 0.00002,
+  "benchmark": {"device": "cpu", "threads": 2, "batch_size": 256, "warmup": 1, "repeats": 3},
+  "final_holdout_access": false,
+  "select_using_outer_labels": false
+}

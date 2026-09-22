@@ -1,0 +1,22 @@
+{
+  "reference_run": "checkpoints/nepal_normalization_20260919/robust_ln",
+  "target_reference": "results/cross_event_aligned_20260915",
+  "output_dir": "checkpoints/nepal_ln_repair_20260920",
+  "inverse_model": {
+    "output_parameterization": "bounded_phi_softplus",
+    "phi_min_rad": 0.0,
+    "phi_max_rad": 1.0471975511965976,
+    "phi_initial_rad": 0.6108652381980153,
+    "cohesion_scale": 10.0,
+    "cohesion_initial": 10.0,
+    "output_weight_std": 0.01
+  },
+  "inverse_training": {
+    "loss": "bce_logits",
+    "pga_scale": 9.81,
+    "fail_on_degenerate": true,
+    "zero_gradient_patience": 8,
+    "min_parameter_std": [0.000001, 0.00001]
+  },
+  "protocol_note": "Physical head priors fixed before retraining: phi 0-60 degrees, center 35; q positive with scale and center 10 kPa/m. No target-label selection. Preserve historical empirical coefficients and hard physical bounds; only PGA conversion is made consistent with g=9.81. Retrain inverse 100 epochs and assisted Transformer 20 epochs, reuse the existing LN baseline."
+}

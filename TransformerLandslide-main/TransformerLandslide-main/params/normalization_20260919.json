@@ -1,0 +1,9 @@
+{
+  "reference_run": "checkpoints/nepal_comparison_20260914",
+  "target_reference": "results/cross_event_aligned_20260915",
+  "output_dir": "checkpoints/nepal_normalization_20260919",
+  "variants": [
+    {"name": "robust_ln", "normalization": "layernorm"},
+    {"name": "robust_bn", "normalization": "batchnorm"}
+  ]
+}
