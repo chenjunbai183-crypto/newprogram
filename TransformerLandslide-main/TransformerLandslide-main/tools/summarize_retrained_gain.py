@@ -87,7 +87,7 @@ def summarize(out):
     p = out/"实验报告.md"
     p.write_text(p.read_text(encoding="utf-8").replace(
         "仅构建期的查询集合变化；学生、专家、25维部署特征、64棵收益森林规格和原均值规划器冻结。",
-        "两地反演、专家适配部分和静态学生均已按原设置重新训练；随后冻结这些新模型，比较收益获取方法。25维部署特征、64棵收益森林规格和原均值规划器不变。"),encoding="utf-8")
+        ""),encoding="utf-8")
 
 
 if __name__ == "__main__":

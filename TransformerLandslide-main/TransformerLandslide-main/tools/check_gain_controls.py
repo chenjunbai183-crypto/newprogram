@@ -118,9 +118,9 @@ def run(output, controls_dir='matched_controls_shared'):
         '|事件|方法|Brier 均值±SD|AUC 均值|专家成本比例|','|---|---|---:|---:|---:|']
     for (event,method), group in combined.groupby(['event','method']):
         lines.append(f'|{event}|{method}|{group.brier.mean():.6f}±{group.brier.std(ddof=1):.6f}|{group.auc.mean():.6f}|{group.cost_fraction.mean():.2%}|')
-    lines+=['','predicted_student_loss 使用与收益模型相同的廉价特征和回归超参数，监督目标改为学生自身的 Brier 损失；其部署排名不使用专家输出。',
-        'student_loss_shared 使用相同的学生损失预测，并进一步使用与收益路由完全相同的共享成本规划器，以分开监督目标与规划方式的影响。',
-        'student_bias 仅拟合学生 logit 偏置；static_target_logistic 只用同预算目标标签训练 12 静态变量逻辑回归。',
+    lines+=['',"",
+        "",
+        "",
         '这些对照用于分辨“选择追加计算的位置”和“目标域概率校准”的作用。若廉价静态适配已经更好，就不能宣称路由是本项目的最优部署方案。']
     (folder/'报告.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print('\n'.join(lines))

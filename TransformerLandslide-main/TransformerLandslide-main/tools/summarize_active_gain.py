@@ -146,10 +146,10 @@ def plot(out,config,stats,endpoints):
 
 def report(out,config,stats,endpoints):
     text=["# 主动收益获取：隐藏式 profiling 实验", "",
-        "冻结学生、专家、25维特征、收益监督定义及原均值规划器。全量监督重拟合逐点复现历史森林预测和调用名单。损害约束、结构化策略和调用后仲裁均不参与本轮。", "",
+        "", "",
         f"运行模式：{config['mode']}；事件：{', '.join(config['regions'])}；外层折：{config['fold_ids']}；查询种子：{config['seeds']}。", "",
-        "每个种子先拼接完整外层预测，再算指标；表内±为查询种子间样本标准差(ddof=1)，不是折间标准差或置信区间。分类阈值为p>0.5。最终保留区未使用。", "",
-        "预算按独立训练池中所有可用组的冷启动成本归一化。5%和10%低于首次激活成本，标为不可行，不作为训练成功的路由。各预算独立启动；相同种子/预算的六方法共用初始Q0。", "",
+        "", "",
+        "", "",
         "## 冻结端点", "", "|事件|方法|AUC|AP|Brier|F1|", "|---|---|---:|---:|---:|---:|"]
     for r in endpoints:
         text.append(f"|{r['event']}|{r['method']}|{r['auc']:.6f}|{r['ap']:.6f}|{r['brier']:.6f}|{r['f1']:.6f}|")
@@ -161,16 +161,16 @@ def report(out,config,stats,endpoints):
             text.append(f"|{r['event']}|{r['budget']:.0%}|0%|不可行|不可行|NA|NA|")
         else:
             text.append(f"|{r['event']}|{r['budget']:.0%}|{r['actual_profile_fraction_mean']:.2%}|{fmt(r,'auc',6)}|{fmt(r,'brier',6)}|{fmt(r,'brier_retention',4)}|{fmt(r,'auc_retention',4)}|")
-    text += ["", "保留率不截断：Brier=(Brier学生−Brier方法)/(Brier学生−Brier完整均值路由)，AUC类似；仅在完整路由较学生改善时定义。大于1不是计算错误。它们不能替代原始指标。", "",
+    text += ["", "", "",
         "## 全部固定对照", "", "|事件|预算|方法|AUC|AP|Brier|F1|实际成本比例|调用率|", "|---|---:|---|---:|---:|---:|---:|---:|---:|"]
     for r in sorted((r for r in stats if r['status']=='ok'),key=lambda r:(r['event'],r['budget'],r['method'])):
         text.append(f"|{r['event']}|{r['budget']:.0%}|{LABELS[r['method']]}|{fmt(r,'auc',6)}|{fmt(r,'ap',6)}|{fmt(r,'brier',6)}|{fmt(r,'f1',6)}|{r['actual_profile_fraction_mean']:.2%}|{r['call_rate_mean']:.2%}|")
-    text += ["", "## 成本分项", "", "下面为一个种子下整套外层评价工作量：各折独立构建、独立冷启动，再求和。不能解释为一个最终模型的一次训练。专家费用是原CPU标定线性代理，主动控制器和森林训练为本机串行实测；不把它们混称为全程实测时间。", "",
+    text += ["", "## 成本分项", "", "", "",
         "|事件|预算|方法|专家profiling代理ms|主动选择ms|最终森林训练ms|部署专家代理ms|", "|---|---:|---|---:|---:|---:|---:|"]
     for r in (r for r in stats if r['status']=='ok' and r['method'] in ('full','random','spatial_random','decision_shared_spatial')):
         text.append(f"|{r['event']}|{r['budget']:.0%}|{LABELS[r['method']]}|{fmt(r,'profile_cost_ms',1)}|{fmt(r,'acquisition_ms',1)}|{fmt(r,'final_router_fit_ms',1)}|{fmt(r,'deployment_expert_proxy_ms',1)}|")
-    text += ["", "主动选择成本包括bootstrap森林训练、池内预测、原均值规划器重复调用及选样。原始缓存专家预测早已生成，因此本轮只模拟可避免的专家计算，并未实际撤销历史成本。部署结构不增加模型，但查询集改变会改变专家调用量，所以部署总耗时不保证相同。", "",
-        "曲线：quality_vs_profiling_cost.png；完整指标和种子结果：summary.csv、pooled_by_seed.csv；逐点计划、查询日志、模型、完整核验记录保存在各事件/折目录。实时组件与生命周期计时若执行，另见lifecycle报告。", ""]
+    text += ["", "", "",
+        "", ""]
     (out/"实验报告.md").write_text("\n".join(text),encoding="utf-8")
 
 

@@ -1,9 +1,9 @@
 {
-  "output_dir": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\results\\full_transfer_oneshot_20260921\\run01\\mean_router",
+  "output_dir": "results/full_transfer_oneshot_20260921/run01/mean_router",
   "dataset_root": "../../Dataset",
   "dataset_version": "qgis-static-aligned-20260915",
-  "student_runs": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\results\\full_transfer_oneshot_20260921\\run01\\base_student\\runs",
-  "expert_runs": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\results\\full_transfer_oneshot_20260921\\run01\\base_expert\\runs",
+  "student_runs": "results/full_transfer_oneshot_20260921/run01/base_student/runs",
+  "expert_runs": "results/full_transfer_oneshot_20260921/run01/base_expert/runs",
   "student_loader": "../../outputs/target_parameter_only_ln_20260920/run_parameter_only.py",
   "spatial_reference": "results/target_adaptation_aligned_20260915",
   "regions": [

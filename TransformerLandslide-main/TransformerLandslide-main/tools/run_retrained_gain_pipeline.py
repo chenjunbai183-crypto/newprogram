@@ -152,8 +152,8 @@ def benchmark_stage(root):
     # historical controller is run in this experiment. Keep this provenance clear.
     p = out/"生命周期成本.md"
     text = p.read_text(encoding="utf-8")
-    old = "旧iterative策略的30%/40%预算按原代码、原种子本轮重新运行，最终查询集、收益预测和调用名单必须逐点等于历史记录；没有优化它的参数或策略。其选择器时间也是本轮重测。新方法每轨迹只做一次专家查询，旧方法按原各轮顺序执行并复用轮间编码缓存；方法/折/重复之间缓存独立。"
-    text = text.replace(old, "本轮所有学生/专家均来自重新训练的目标域模型。未执行损害、结构化或迭代主动控制器。每个可行轨迹只做一次查询；方法/折/重复之间缓存独立。目标域基模型训练成本另外单列。")
+    old = ""
+    text = text.replace(old, "")
     p.write_text(text, encoding="utf-8")
     write_json(out/"summary_verification.json", audit(out))
     print("Real profiling/deployment benchmark and arithmetic verified", flush=True)

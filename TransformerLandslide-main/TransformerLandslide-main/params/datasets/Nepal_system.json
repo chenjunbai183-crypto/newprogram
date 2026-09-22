@@ -1,9 +1,9 @@
 {
-  "baseline_params": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\params\\datasets\\Nepal_baseline.json",
-  "pinn_features": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\data_interfaces\\Nepal\\pinn_features.csv",
-  "sample_ids": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\data_interfaces\\Nepal\\sample_ids.npy",
+  "baseline_params": "params/datasets/Nepal_baseline.json",
+  "pinn_features": "data_interfaces/Nepal/pinn_features.csv",
+  "sample_ids": "data_interfaces/Nepal/sample_ids.npy",
   "id_column": "sample_id",
-  "output_dir": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\checkpoints\\dataset_system\\Nepal",
+  "output_dir": "checkpoints/dataset_system/Nepal",
   "inverse": {
     "model": {
       "depth": 12,

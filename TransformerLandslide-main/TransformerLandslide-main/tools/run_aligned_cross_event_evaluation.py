@@ -216,7 +216,7 @@ def summarize(config, config_path):
     lines = ["# Nepal → 能登 / 新西兰：更新数据后的冻结迁移实验", "",
              f"数据版本：`{config['dataset_version']}`。四组推理均已完成。", "",
              "## 本轮结果", "",
-             "| 目标事件 | 模型 | 样本数 | ROC-AUC | AP | F1 | Precision | Recall | Accuracy |",
+             "",
              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in records:
         lines.append(f"| {row['event']} | {NAMES[row['model']]} | {row['n_samples']:,} | " +
@@ -231,22 +231,22 @@ def summarize(config, config_path):
                      " | ".join(f"{row[key]:+.6f}" if key.startswith("delta") else f"{row[key]:.6f}"
                                 for key in ("previous_auc", "current_auc", "delta_auc", "previous_f1", "current_f1", "delta_f1")) + " |")
     lines += ["", "## 实验口径", "",
-              "- 复用 `checkpoints/nepal_comparison_20260914` 中两种 Transformer 的 `best.pt` 与 `inverse_parameters.pt`。",
+              "",
               "- 冻结 Nepal 权重、BatchNorm 统计量及预处理；训练更新、目标标准化拟合、阈值搜索均为 0。",
               "- 参数辅助版的目标 phi、c/t 由冻结 Nepal PINN 基于更新后的静态输入重新生成。",
               "- 判定规则为 `p > 0.5`。AP 为 average precision。所有指标从本轮实际逐样本预测计算。",
-              "- 沿用上轮锁定空间开发区：能登 40,132，新西兰 64,132 个样本。最终保留区和缓冲区继续保留。",
+              "- 使用本地锁定的空间开发区，最终保留区和缓冲区单独保留。",
               "- 按用户要求跳过独立数据检查、全文件哈希扫描及输入分布诊断。附带的数据清单为原样留存，未重新校验。",
-              "- 实验输出核对通过：CSV/NPZ 一致、四组指标独立重算一致、源模型及预处理未改变。共享波形缓存与原始完整 forward 一致。",
+              "",
               "- 本轮是单次冻结模型的空间开发区评估，不是交叉验证均值或最终保留区测试。", "",
               "## 结果文件", "",
               "- `metrics.csv` / `metrics.json`：四组指标及混淆矩阵。",
               "- `predictions/`：逐样本概率、logit、标签、参数及空间身份；`parameters/`：本轮重新推理的参数。",
-              "- `aligned_minus_previous.csv`：更新前后同样本结果变化；`assisted_minus_baseline.csv`：辅助版减基线。",
-              "- `roc_pr_curves.png` / `.svg`：ROC 与 PR 曲线；`verification.json`：实验输出核对。",
-              "- `run_manifest.json` / `run_identity.json`：配置、模型来源、运行记录；`splits/`：沿用的划分。", "",
+              "",
+              "",
+              "", "",
               "## 复现", "", "在当前 Transformer 工程目录执行：", "", "```powershell",
-              f"& 'D:\\code\\new-real\\.venv\\Scripts\\python.exe' -u -X utf8 tools/run_aligned_cross_event_evaluation.py --config '{config_path.as_posix()}'",
+              f"& 'python' -u -X utf8 tools/run_aligned_cross_event_evaluation.py --config '{config_path.as_posix()}'",
               "```", "", "仅重新汇总和绘图可追加 `--report-only`。"]
     (output / "实验报告.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     manifest["status"] = "complete"

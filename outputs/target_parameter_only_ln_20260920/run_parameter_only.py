@@ -15,7 +15,7 @@ import sys
 import time
 import traceback
 
-WORK = Path(r"D:\code\newprogram")
+WORK = Path(__file__).resolve().parents[2]
 ENGINE = WORK / "TransformerLandslide-main/TransformerLandslide-main"
 PAIRED = ENGINE / "results/target_local_ln_20260920"
 OUT = ENGINE / "results/target_parameter_only_ln_20260920"

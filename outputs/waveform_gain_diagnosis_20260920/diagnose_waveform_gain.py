@@ -11,7 +11,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
-WORK = Path(r"D:\code\newprogram")
+WORK = Path(__file__).resolve().parents[2]
 ENGINE = WORK / "TransformerLandslide-main/TransformerLandslide-main"
 SEARCH = ENGINE / "results/waveform_seed_search_0_100_20260920"
 PAIRED = ENGINE / "results/target_local_ln_20260920"

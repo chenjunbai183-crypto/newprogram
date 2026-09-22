@@ -350,13 +350,13 @@ def summarize(config):
     lines = ["# 少样本目标域适配：冻结 Nepal 特征与轻量分类头", "",
              "数据版本：`qgis-static-aligned-20260915`。本轮使用目标标签，属于少样本目标域适配。", "",
              "## 实验口径", "",
-             "- 原最终保留区、原缓冲区保持原划分；仅在既有开发区内进行实验。内部验证按北向优先选择完整10 km空间块，直到覆盖至少25%开发样本，训练侧设置1 km缓冲。",
-             "- 200/500为每个适配器实际使用的目标训练标签数。随机种子42、43、44；从训练区均匀无放回抽样，不按标签筛选；200样本是同种子500样本的子集。两种源模型和静态参照使用完全相同的样本。",
-             "- 偏置用训练样本BCE拟合；阈值用相同训练样本最大化F1（并列选更高阈值）。内部验证标签从未用于拟合、阈值选择、超参数选择或早停。",
-             "- 所有逻辑回归预先固定L2、C=1、无类别权重、lbfgs、tol=1e-7、max_iter=2000；StandardScaler只拟合本次训练样本，无搜索、无早停，额外选择标签=0。",
-             "- 线性头读取model.mlp之前的6513维波形池化特征＋512维静态编码特征，共7025维、7026个线性参数；替换源融合MLP及最终分类器。辅助模型将12个静态变量与2个源PINN参数共同编码，没有独立的z_phy分支。",
-             "- 波形Transformer、静态编码器、BatchNorm统计量和PINN均未更新。代理参数复用当前版本的开发区输出；新增标准化属于适配头，未修改源模型。",
-             "- 下表为同一个内部空间验证区上3次标签抽样的均值±样本标准差(ddof=1)，并非三折交叉验证、空间置信区间或最终区成绩。零标签行是单次固定模型结果。",
+             "",
+             "",
+             "",
+             "",
+             "",
+             "",
+             "",
              "- 先前已汇报整个开发区的结果，因此内部验证仅用于本轮探索；最终保留区仍是后续独立确认的区域。", "",
              "## 空间划分与标签成本", "",
              "|事件|训练候选区|内部缓冲|内部验证|原最终保留|原缓冲|内部验证正类率|",
@@ -385,32 +385,32 @@ def summarize(config):
                 values.append(f"{r[k+'_mean']:.4f}"+(f"±{r[k+'_sd']:.4f}" if r["repeats"]>1 else ""))
             lines.append(f"|{NAMES[r['method']]}|{r['label_budget']}|"+"|".join(values)+"|")
     lines += ["", "## 输出尺度与概率评分", "",
-              "偏置和阈值保留原logit排序；AUC/AP用未压缩的决策分数计算，避免sigmoid饱和制造数值并列。只选择阈值的概率评分仍取原输出。BCE和Brier越小越好。", "",
+              "", "",
               "|事件|方法|标签|BCE|Brier|", "|---|---|---:|---:|---:|"]
     for r in summaries:
         if r["event"] not in config["output_adaptation_regions"] or not (r["method"].startswith("frozen_") or r["method"].startswith("bias_")):
             continue
         lines.append(f"|{r['event']}|{NAMES[r['method']]}|{r['label_budget']}|{r['bce_mean']:.6f}±{r['bce_sd']:.6f}|{r['brier_mean']:.6f}±{r['brier_sd']:.6f}|")
     lines += ["", "## 当前版本台站组内排序", "",
-              "范围为原整个开发区，使用本轮已保存的logit。组内汇总按各台站正负样本对数加权；组间AUC由总体成对比较分解得到。单类台站不产生组内正负样本对。", "",
+              "", "",
               "|事件|模型|整体AUC|组内成对加权AUC|组内宏平均AUC|组间AUC|组内样本对占比|", "|---|---|---:|---:|---:|---:|---:|"]
     for r in pd.read_csv(out / "station_auc_summary.csv").to_dict("records"):
         lines.append(f"|{r['event']}|{r['model']}|"+"|".join(f"{r[k]:.4f}" for k in ("overall_auc", "within_station_pair_weighted_auc", "within_station_macro_auc", "between_station_pair_auc", "within_station_pair_fraction"))+"|")
     lines += ["", "## 解释范围", "",
-              "- F1需同时与全预测正类参照、Precision、Recall、FPR和Balanced accuracy比较；不能只因F1脱离零就认定有效。",
+              "",
               "- Kaikōura的构造负类和抽样比例仍限定结果解释；偏置拟合是当前评价样本分布下的调整，不是自然区域绝对滑坡概率校准。",
               "- 三次标签抽样共用一块验证地理区域，不能据此声称跨空间划分稳定、统计显著或全区域泛化。",
-              "- 当前代理参数没有重新开展全面分布诊断，旧版本参数边界比例不用于解释本轮结果。Nepal无法追溯的采集/预处理细节沿用已记录限制。",
+              "",
               "- 线性头在融合前拼接特征上拟合；不能把它的成败推广为所有可能提取层或全部网络微调的成败。", "",
               "## 文件与复现", "",
-              "- summary.csv：本报告汇总；metrics.csv/json：每次抽样所有指标和混淆矩阵；paired_differences.csv：同样本成对差值。",
-              "- adaptation_samples.csv、splits/、*_validation_samples.csv：标签账本和固定空间身份。",
-              "- adapters/：偏置、阈值、线性权重和训练标准化状态；feature_cache/：每个checkpoint分别缓存的冻结特征。",
-              "- predictions/：每种方法内部验证逐样本输出；station_metrics.csv和station_auc_summary.csv：当前台站组内诊断。",
-              "- protocol_lock.json、run_identity.json、feature_extraction_checks.json、run_manifest.json、verification.json：协议与核对证据。", "",
+              "",
+              "",
+              "",
+              "",
+              "", "",
               "```powershell", f"Set-Location -LiteralPath '{ROOT}'",
-              "& 'D:\\code\\new-real\\.venv\\Scripts\\python.exe' -u -X utf8 tools/run_target_adaptation.py --config params/target_adaptation_aligned_20260915.json",
-              "```", "", "方法依据：[scikit-learn阈值选择](https://scikit-learn.org/stable/modules/classification_threshold.html)；[逻辑回归](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)。实际运行版本记录在run_manifest.json。"]
+              "& 'python' -u -X utf8 tools/run_target_adaptation.py --config params/target_adaptation_aligned_20260915.json",
+              "```", "", ""]
     (out / "实验报告.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     print(f"REPORT {out / '实验报告.md'}", flush=True)
 

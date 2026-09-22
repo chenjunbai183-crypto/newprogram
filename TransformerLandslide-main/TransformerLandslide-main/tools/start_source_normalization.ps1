@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $taskProject = Split-Path -Parent $PSScriptRoot
 $taskRun = Join-Path $taskProject 'checkpoints\nepal_normalization_20260919'
-$taskPython = 'D:\code\new-real\.venv\Scripts\python.exe'
+$taskPython = (Get-Command python -ErrorAction Stop).Source
 $taskStatePath = Join-Path $taskRun 'job_state.json'
 if (Test-Path -LiteralPath $taskStatePath) {
     $taskOldState = Get-Content -LiteralPath $taskStatePath -Raw -Encoding UTF8 | ConvertFrom-Json

@@ -114,7 +114,7 @@ def main():
     }
     (DEST / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = ["# 固定调用集合的调用后 Oracle 仲裁上限", "",
-        "仅使用两地已有 oof_predictions.npz；保留 called 掩码。Brier=(y-p)^2，g=学生损失−实际调用后专家损失。HR=受损调用点数/调用点数；HM=Σ_C max(−g,0)/N；PGM=Σ_C max(g,0)/N。", "",
+        "", "",
         "Oracle 在已调用点中依真实标签选择 Brier 较低的学生/专家输出，未调用点保留学生。四折全部 OOF 点合并统计。", "",
         "|地区|N|调用数|受损调用数|HR|受损点/N|HM|PGM|净收益 PGM−HM|",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -124,10 +124,10 @@ def main():
     for event, r in results.items():
         for method, scores in r["metrics"].items():
             lines.append(f"|{event}|{method}|" + "|".join(f"{scores[k]:.9f}" for k in ("brier", "auc", "f1", "accuracy", "recall")) + "|")
-    lines += ["", "已核验：当前路由 Brier−Oracle Brier=HM；学生 Brier−Oracle Brier=PGM；学生 Brier−当前路由 Brier=PGM−HM。原报告 Brier/AUC/F1/Recall 全部复算一致。", "",
-        "能登实际选中执行与全专家执行概率最多相差一个 float32 ULP，因此主结果在 C 内采用 routed 中保存的实际专家输出；results.json 同时记录 expert_live、expert_reference 的敏感性计算。", "",
-        "Oracle 使用真实标签，仅是固定 C 且只能选学生/专家两种输出的 Brier 上限；不是可部署结果，也不是任意融合模型的普遍上限。AUC/F1 是该 Brier Oracle 的附带指标，非分别优化的上限。调用已发生，拒绝专家输出不会退还调用成本。现有区域为曾使用的空间开发验证区，未访问最终保留区。", "",
-        "精确数值、每折分解、源文件 SHA-256 和核验信息见 results.json。复现：D:/code/new-real/.venv/Scripts/python.exe tools/report_post_selection_oracle.py。"]
+    lines += ["", "", "",
+        "", "",
+        "", "",
+        ""]
     (DEST / "报告.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(results, ensure_ascii=False, indent=2))
 

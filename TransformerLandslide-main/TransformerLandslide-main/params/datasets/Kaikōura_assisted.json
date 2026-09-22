@@ -1,8 +1,8 @@
 {
   "dataprepinargs": {
-    "covar": "D:\\code\\newprogram\\Dataset\\Kaikōura\\covars_extended.npy",
-    "time": "D:\\code\\newprogram\\Dataset\\Kaikōura\\waveform_bank.npy",
-    "response": "D:\\code\\newprogram\\Dataset\\Kaikōura\\labels.npy",
+    "covar": "../../Dataset/Kaikōura/covars_extended.npy",
+    "time": "../../Dataset/Kaikōura/waveform_bank.npy",
+    "response": "../../Dataset/Kaikōura/labels.npy",
     "normalize": true,
     "testsize": 0.1,
     "removezeros": false,
@@ -14,10 +14,10 @@
     "covariate_nonfinite": "zero",
     "time_layout": "NCT",
     "pgv_mode": "legacy",
-    "bundle_root": "D:\\code\\newprogram\\Dataset",
+    "bundle_root": "../../Dataset",
     "bundle_region": "Kaikōura",
-    "sample_ids": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\data_interfaces\\Kaikōura\\sample_ids.npy",
-    "geotechnical": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\checkpoints\\dataset_system\\Kaikōura\\physical_parameters.npz"
+    "sample_ids": "data_interfaces/Kaikōura/sample_ids.npy",
+    "geotechnical": "checkpoints/dataset_system/Kaikōura/physical_parameters.npz"
   },
   "modelparam": {
     "depth": 1,
@@ -56,7 +56,7 @@
   },
   "trainparam": {
     "nepoch": 20,
-    "ckpt": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\checkpoints\\dataset_system\\Kaikōura\\assisted\\best.pt",
+    "ckpt": "checkpoints/dataset_system/Kaikōura/assisted/best.pt",
     "batchsize": 16,
     "valsplit": 0.3,
     "seed": 420,

@@ -244,8 +244,8 @@ def audit_target_precipitation(construction_root, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset-root", type=Path, default=ROOT.parents[1] / "Dataset")
-    parser.add_argument("--construction-root", type=Path, default=Path("D:/code/new-1"))
-    parser.add_argument("--legacy-root", type=Path, default=Path("D:/code/PIKAN-PIDN/PIKAN/Data"))
+    parser.add_argument("--construction-root", type=Path, required=True)
+    parser.add_argument("--legacy-root", type=Path, required=True)
     parser.add_argument("--source-output", type=Path, default=ROOT / "results/cross_event_frozen_20260915")
     parser.add_argument("--output", type=Path, default=ROOT / "results/cross_event_diagnostics_20260915")
     args = parser.parse_args()

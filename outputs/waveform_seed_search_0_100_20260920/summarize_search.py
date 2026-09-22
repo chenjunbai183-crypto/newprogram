@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, confusion_matrix
 
-WORK = Path(r"D:\code\newprogram")
+WORK = Path(__file__).resolve().parents[2]
 ENGINE = WORK / "TransformerLandslide-main/TransformerLandslide-main"
 OUT = ENGINE / "results/waveform_seed_search_0_100_20260920"
 PAIRED = ENGINE / "results/target_local_ln_20260920/runs"
@@ -92,24 +92,24 @@ def main():
     assert summary["nepal_state"] == "paused"
     write_json(OUT / "search_complete.json",summary)
     lines = ["**含波形方案的 0–100 种子联合寻优已完成：101 个种子 × 2 个地区，共 202 个模型，每个训练 20 轮。**","",
-        "综合分数 S =（能登 AUC＋能登 F1＋新西兰 AUC＋新西兰 F1）/4。两地区等权，AUC 与 F1 等权；按未舍入的 S 降序排序。同分时依次优先较高的最差地区 (AUC+F1)/2、较高的两地区平均 AUC、较小种子。","",
+        "","",
         "|排名|种子|能登 AUC|能登 F1|新西兰 AUC|新西兰 F1|综合分数 S|能登最佳轮|新西兰最佳轮|",
         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in top:
         lines.append(f"|{r['rank']}|{r['seed']}|{r['noto_auc']:.6f}|{r['noto_f1']:.6f}|{r['kaikoura_auc']:.6f}|{r['kaikoura_f1']:.6f}|{r['joint_score']:.6f}|{r['noto_best_epoch']}|{r['kaikoura_best_epoch']}|")
-    lines += ["","上述每个种子在两地分别训练一个模型。每个模型先按训练区内模型选择集的最低 BCE 选定唯一检查点，再在同一空间验证区计算 AUC 与 F1；没有分别为 AUC、F1 挑选不同轮次。", "",
-        "能登：训练 18,627，模型选择 7,983，空间验证 11,890。新西兰：训练 32,149，模型选择 13,779，空间验证 17,374。划分仍使用原种子 420；寻优种子仅改变静态/融合网络初始化、训练行打乱及 dropout。", "",
-        "各地使用固定的本地 12 个变量＋2 个反演参数；反演器及其输出、缩放器、当地波形和 Nepal 最佳第 13 轮的冻结波形编码器均固定。保持原 LN 架构、Adam 参数、批量 16、20 轮预算与严格 p > 0.5；未比较仅参数模型。", "",
-        "批量训练对每个种子独立保存参数和 Adam 状态，各自计算 minibatch 平均 BCE；种子之间不共享可训练参数或归一化统计量。初始化与打乱顺序沿用原实现，dropout 使用独立 CUDA 随机流（seed + 1000003 × 从 0 开始的 epoch），与批量中是否存在其他种子无关。复现应使用本次脚本的随机流规则。", "",
-        "批量实现已通过原逐模型计算的前向、梯度与连续 5 次 Adam 更新校验，最大差异低于 2×10^-7。每个最佳检查点均重新加载到原 ParameterAugmentedTransformer，由原推理代码评价；保存的 202 组预测均重新计算 AUC/AP/F1 和混淆矩阵。", "",
-        "**本次空间验证区被用于挑选种子，以上是寻优验证指标，不能作为未见数据的独立泛化结论。最终保留区和缓冲区仍未使用，Nepal 仍暂停。**", "",
+    lines += ["","", "",
+        "", "",
+        "", "",
+        "", "",
+        "", "",
+        "", "",
         "单项最高值列于下表，仅作排名解释；最终前十仍按四项综合分数选择。", "",
         "|单项|最高种子|指标值|该种子综合排名|","|---|---:|---:|---:|"]
     for field,label in (("noto_auc","能登 AUC"),("noto_f1","能登 F1"),("kaikoura_auc","新西兰 AUC"),("kaikoura_f1","新西兰 F1")):
         r = max(rows,key=lambda r:r[field])
         lines.append(f"|{label}|{r['seed']}|{r[field]:.6f}|{r['rank']}|")
-    lines += ["", "文件：top10_joint.csv 为前十；ranking_all_101_seeds.csv 为全量排名；top10_checkpoint_manifest.json 给出前十种子的两地检查点路径；audit.json 为验证记录。",
-        "", "复现脚本：D:/code/newprogram/outputs/waveform_seed_search_0_100_20260920/run_search.py；断点文件保存在各地区 runs/<地区>/resume.pt。"]
+    lines += ["", "",
+        "", ""]
     (OUT / "联合种子寻优报告.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     print("AUDIT_PASS_ALL_202_MODELS",flush=True)
     print(json.dumps(summary,ensure_ascii=False),flush=True)

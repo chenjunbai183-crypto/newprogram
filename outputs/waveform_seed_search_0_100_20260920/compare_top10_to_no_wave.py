@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, confusion_matrix
 
-WORK = Path(r"D:\code\newprogram")
+WORK = Path(__file__).resolve().parents[2]
 ENGINE = WORK / "TransformerLandslide-main/TransformerLandslide-main"
 SEARCH = ENGINE / "results/waveform_seed_search_0_100_20260920"
 NO_WAVE = ENGINE / "results/target_parameter_only_ln_20260920"
@@ -92,7 +92,7 @@ def main():
     pd.DataFrame(tables).to_csv(OUT / "指标对比表.csv",index=False,encoding="utf-8-sig")
     pd.DataFrame(changes).to_csv(OUT / "指标差值_百分点.csv",index=False,encoding="utf-8-sig")
     pd.DataFrame(delta).to_csv(OUT / "metric_differences_full_precision.csv",index=False,encoding="utf-8-sig")
-    lines = ["含波形为所选 10 个种子的均值 ± 标准差（ddof=1）；无波形沿用此前结果。两方案在相同空间验证样本上评价，固定严格 p > 0.5。", "",
+    lines = ["", "",
         "|地区|方案|"+"|".join(LABELS)+"|", "|---|---|"+"|".join(["---:"]*len(FIELDS))+"|"]
     for r in tables:
         lines.append("|"+"|".join(r[k] for k in ["地区","方案",*LABELS])+"|")
@@ -100,7 +100,7 @@ def main():
         "|地区|"+"|".join("Δ"+v for v in LABELS)+"|", "|---|"+"|".join(["---:"]*len(FIELDS))+"|"]
     for r in changes:
         lines.append("|"+"|".join(r[k] for k in ["地区",*LABELS])+"|")
-    lines += ["", "种子："+"、".join(map(str,seeds))+"。能登验证样本 11,890 条，新西兰 17,374 条。",
+    lines += ["", "种子："+"、".join(map(str,seeds))+"。验证样本数量见本次运行记录。",
         "", "含波形统计来自综合排名前十的种子，属于寻优后的空间验证结果；最终保留区未使用。"]
     (OUT / "指标对比表.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     print("VERIFIED_20_SELECTED_PREDICTION_SETS_AND_2_BASELINES")

@@ -15,11 +15,11 @@ import sys
 import time
 import traceback
 
-WORK = Path(r"D:\code\newprogram")
+WORK = Path(__file__).resolve().parents[2]
 ENGINE = WORK / "TransformerLandslide-main/TransformerLandslide-main"
 SOURCE_RUN = ENGINE / "checkpoints/nepal_ln_repair_20260920"
 SOURCE = ENGINE / "results/ln_repair_interim_20260920T163203/assisted_best_snapshot.pt"
-SOURCE_SHA = "4dca1d2ec415bfcc88c33336f85ac7fa6cf0ec7d0346a22eefcf32a69d6b985f"
+SOURCE_SHA = os.environ.get("NEWPROGRAM_SOURCE_SHA256")
 SPATIAL = ENGINE / "results/target_adaptation_aligned_20260915"
 REFERENCE = ENGINE / "results/cross_event_aligned_20260915/predictions"
 OUT = ENGINE / "results/target_local_ln_20260920"
@@ -100,7 +100,7 @@ def prepare(event, folder, smoke):
         pd.DataFrame({"array_row_index": rows, "sample_id": split_lookup.loc[rows, "sample_id"].to_numpy()}).to_csv(
             folder / f"{name}_ids.csv", index=False, encoding="utf-8")
     protocol = {"created_utc": now(), "event": event, "seed": 420,
-        "source_checkpoint": str(SOURCE), "source_sha256": SOURCE_SHA, "source_epoch_one_based": 13,
+        "source_checkpoint": str(SOURCE), "source_sha256": SOURCE_SHA, "source_epoch_one_based": None,
         "source_transfer_scope": "encoders only; frozen including dropout eval mode",
         "target_waveforms": "own event waveform bank, encoded with frozen Nepal weights",
         "target_initialized_from_scratch": ["inverse", "const_tower", "const_output", "mlp", "classifier"],
@@ -214,7 +214,7 @@ def run(event, smoke=False):
     torch.set_num_threads(2)
     device = torch.device("cuda")
     started = time.monotonic()
-    assert sha256_file(SOURCE) == SOURCE_SHA
+    assert SOURCE_SHA and sha256_file(SOURCE) == SOURCE_SHA, "Set NEWPROGRAM_SOURCE_SHA256 to the independently verified source checkpoint SHA-256."
     assert read(SOURCE_RUN / "job_state.json")["state"] == "paused"
     source_files = [*sorted((ENGINE / "src").glob("*.py")),
                     *sorted((WORK / "MLP-PINN/mlp_pinn").glob("*.py")),
@@ -362,7 +362,7 @@ def run(event, smoke=False):
             records.append({"event": event, "model": name, "partition": "spatial_evaluation",
                             **metric_record(labels[positions["spatial_evaluation"]], a[key][p], .5)})
     assert {str(p): sha256_file(p) for p in source_files} == hashes
-    assert sha256_file(SOURCE) == SOURCE_SHA
+    assert SOURCE_SHA and sha256_file(SOURCE) == SOURCE_SHA, "Set NEWPROGRAM_SOURCE_SHA256 to the independently verified source checkpoint SHA-256."
     verification.update(final_parity=final_parity, encoder_sha256=encoder_hash,
         encoder_identical_before_after=True, source_files_unchanged=True, static_and_fusion_updated=True,
         target_scalers_fit_on_optimization_only=True, only_nepal_encoders_loaded=True,

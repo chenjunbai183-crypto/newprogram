@@ -4,7 +4,10 @@
   "dataset_version": "qgis-static-aligned-20260915",
   "previous_run": "results/cross_event_frozen_20260915",
   "output_dir": "results/cross_event_aligned_20260915",
-  "regions": ["noto", "Kaikōura"],
+  "regions": [
+    "noto",
+    "Kaikōura"
+  ],
   "device": "cuda",
   "threshold": 0.5,
   "cached_batch_size": 256,

@@ -1,41 +1,67 @@
-# Local datasets and generated artifacts
-/Dataset/
-**/Data/
-**/data_interfaces/
-**/checkpoints/
-**/results/
-**/Plots/
-**/migration/
-**/tmp/
-**/backup/
-**/source_before/
+# Local datasets, generated outputs, reports and run records
+Dataset/
+Data/
+data_interfaces/
+checkpoints/
+results/
+Plots/
+migration/
+tmp/
+backup/
+source_before/
+/outputs/**
+/data_alignment/*/
+/data_alignment/*.json
+/data_alignment/*.md
+!outputs/ln_interim_generalization_20260920/
+!/outputs/ln_interim_generalization_20260920/evaluate_snapshot.py
+!outputs/ln_parameter_audit_20260920/
+!/outputs/ln_parameter_audit_20260920/audit_ln_parameters.py
+!outputs/noto_generalization_analysis_20260919/
+!/outputs/noto_generalization_analysis_20260919/audit_existing.py
+!outputs/noto_generalization_analysis_20260919/
+!/outputs/noto_generalization_analysis_20260919/probe_fusion.py
+!outputs/target_local_ln_20260920/
+!/outputs/target_local_ln_20260920/run_target_local.py
+!outputs/target_local_ln_20260920/
+!/outputs/target_local_ln_20260920/summarize_results.py
+!outputs/target_parameter_only_ln_20260920/
+!/outputs/target_parameter_only_ln_20260920/run_parameter_only.py
+!outputs/target_parameter_only_ln_20260920/
+!/outputs/target_parameter_only_ln_20260920/summarize_ablation.py
+!outputs/waveform_gain_diagnosis_20260920/
+!/outputs/waveform_gain_diagnosis_20260920/diagnose_waveform_gain.py
+!outputs/waveform_seed_search_0_100_20260920/
+!/outputs/waveform_seed_search_0_100_20260920/batched_core.py
+!outputs/waveform_seed_search_0_100_20260920/
+!/outputs/waveform_seed_search_0_100_20260920/compare_top10_to_no_wave.py
+!outputs/waveform_seed_search_0_100_20260920/
+!/outputs/waveform_seed_search_0_100_20260920/preflight.py
+!outputs/waveform_seed_search_0_100_20260920/
+!/outputs/waveform_seed_search_0_100_20260920/run_search.py
+!outputs/waveform_seed_search_0_100_20260920/
+!/outputs/waveform_seed_search_0_100_20260920/summarize_search.py
 
-# Keep only source scripts from historical output/alignment locations
-/outputs/**/*
-!/outputs/**/
-!/outputs/**/*.py
-!/outputs/**/*.ps1
-!/outputs/**/*.sh
-!/outputs/**/*.bat
-/data_alignment/**/*
-!/data_alignment/**/
-!/data_alignment/**/*.py
-!/data_alignment/**/*.ps1
-!/data_alignment/**/*.sh
-!/data_alignment/**/*.bat
-
-# Python environments and generated packaging
+# Environments, caches, packaging and editor state
 .venv/
 venv/
+env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 build/
 dist/
 *.egg-info/
+*.whl
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Data tables, arrays, geospatial files and weights
+# Data, model, archive, figure and report formats
 *.csv
 *.tsv
 *.parquet
@@ -61,7 +87,7 @@ dist/
 *.gpkg
 *.geojson
 *.nc
-*.sqlite
+*.sqlite*
 *.db
 *.zip
 *.7z
@@ -72,18 +98,35 @@ dist/
 *.jpg
 *.jpeg
 *.svg
+*.docx
+*.xlsx
+*.pptx
 *.log
 
-# Local credentials and editor state
+# Local credentials and machine-specific overrides
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 *.p12
-credentials.json
-secrets.json
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+*.pfx
+*.jks
+credentials*
+secrets*
+*.local.json
+*.local.toml
+.netrc
+.npmrc
+.pypirc
+.ssh/
+.aws/
+.azure/
+
+# Generated experiment metadata
+metrics*.json
+predictions*.json
+*results*.json
+*report*.json
+metadata.json
+wandb/
+mlruns/

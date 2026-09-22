@@ -1,36 +1,41 @@
-# 地震滑坡预测与收益路由实验代码
+# 地震滑坡预测与计算收益路由
 
-这是 `newprogram` 项目的代码快照，整理于 2026-09-22。保留原有目录层级，便于继续使用已有相对导入与配置。
+这是当前项目的脱敏源码发布版。包含 PyTorch 波形与静态特征模型、MLP-PINN 参数反演、目标域适配、空间划分、收益路由和测试。
 
-## 包含内容
-
-- `TransformerLandslide-main/TransformerLandslide-main/`：PyTorch 波形专家、静态学生、目标域适配、均值收益路由、One-shot gain profiling、成本校准、空间划分与实验验证代码。
-- `MLP-PINN/`：物理参数反演模块。
-- `data_alignment/`：数据对齐与检查脚本。
-- `outputs/`：只保留实验脚本；部分训练与加载代码依赖这些相对路径。
-- 原有配置、测试、说明文档与 6 个 Notebook。Notebook 不包含运行输出或附件。
-
-当前实验入口包括 `tools/train_repartition_transfer.py`、`tools/complete_repartition_transfer.py`、`tools/run_cost_calibrated_gain.py` 和 `tools/search_noto_oneshot_seeds.py`，均位于主项目目录中。历史模块作为代码快照的一部分保留，具体实验以相应脚本和配置为准。
-
-## 本地准备
+## 安装
 
 Python 3.10 或更高版本，在仓库根目录执行：
 
-```powershell
+```sh
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+# 激活虚拟环境后：
 python -m pip install -e ./MLP-PINN
 python -m pip install -e ./TransformerLandslide-main/TransformerLandslide-main
 cd TransformerLandslide-main/TransformerLandslide-main
 python -m src --help
 ```
 
-Notebook、绘图和地理分析的可选依赖见主项目的 `requirements-notebooks.txt`。详细数据接口与原始训练入口见[主项目说明](TransformerLandslide-main/TransformerLandslide-main/README.md)、[参数系统](TransformerLandslide-main/TransformerLandslide-main/PARAMETER_SYSTEM.md)和[数据集接入说明](TransformerLandslide-main/TransformerLandslide-main/DATASET_INTEGRATION.md)。
+绘图、地理分析和 Notebook 的可选依赖见主工程的 `requirements-notebooks.txt`。
 
-## 数据与实验产物
+## 目录
 
-本仓库不包含数据集、波形数组、空间矢量/栅格、标签表、模型权重、缓存、实验预测与结果目录。运行训练前，需要在本地准备对应数据；重放已有实验或执行种子搜索，还需要恢复相应基础模型与实验产物。
+- `MLP-PINN/`：物理参数反演模块。
+- `TransformerLandslide-main/TransformerLandslide-main/src/`：模型、训练、推理和路由。
+- 主工程的 `tools/`、`params/`、`tests/`：运行工具、配置模板和合成输入测试。
+- `data_alignment/`：数据接口对齐与验证脚本。
+- `outputs/`：历史训练流程引用的少量 Python 源码；不包含运行产物。
+- 六个 Notebook：只保留说明和代码，运行输出、附件与机器元数据均已清理。
 
-部分历史脚本和配置使用原机器的绝对路径或既有结果路径，使用时需按本地环境调整。历史文档中指向 `results/`、`migration/` 等实验产物的链接，在此代码仓库中可能不存在。
+## 数据准备与运行
 
-`CODE_SNAPSHOT.json` 记录复制文件及 SHA-256，便于核对来源；除 Notebook 清理运行输出外，原代码与配置保持不变。各子项目的原许可证保留在对应 `LICENSE` 中。
+数据、标签、波形、地理文件、模型权重和实验结果需在本地自行准备。详见[数据接口](TransformerLandslide-main/TransformerLandslide-main/DATASET_INTEGRATION.md)、[参数反演系统](TransformerLandslide-main/TransformerLandslide-main/PARAMETER_SYSTEM.md)和[主工程入口](TransformerLandslide-main/TransformerLandslide-main/README.md)。
+
+配置内的相对路径以主工程目录为基准。历史运行目录名是输入/输出位置模板，不表示本仓库提供了相应数据或已经完成了实验。依赖已有模型的历史流程必须先准备匹配的检查点、划分与本地运行记录。
+
+含源模型完整性校验的历史训练脚本要求设置 `NEWPROGRAM_SOURCE_SHA256`，值应来自独立核验的本地源模型；发布版不携带原实验模型指纹。
+
+## 发布范围
+
+排除数据集、逐样本记录、训练权重、预测、指标文件、实验图表、报告、备份、缓存、环境文件和凭据。删除含固定实验成绩的专用制图脚本；其余报告工具仅从本地运行产物计算表格，固定历史解读段落已清理。保留模型结构、训练超参数、接口名称、合成测试输入与原许可证。
+
+`CODE_SNAPSHOT.json` 只记录发布文件的相对路径和 SHA-256。`.gitignore` 限制常见产物和敏感文件再次进入仓库。此更新清理当前源码版本；既有 Git 提交历史不会随普通更新自动删除。

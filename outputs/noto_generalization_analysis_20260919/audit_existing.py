@@ -1,7 +1,7 @@
 """Read-only diagnosis of the current aligned frozen cross-event experiment.
 
 Never trains, changes dataset values, or reads/predicts target final holdouts.
-Writes new diagnostics beside this script. Run with the existing new-real venv.
+Writes new diagnostics beside this script. Run with the activated project environment.
 """
 from pathlib import Path
 import hashlib

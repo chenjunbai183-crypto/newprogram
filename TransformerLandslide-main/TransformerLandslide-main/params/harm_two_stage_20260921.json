@@ -2,25 +2,74 @@
   "baseline_config_path": "params/original_student_gain_20260921.json",
   "baseline_output_dir": "results/original_student_gain_20260921",
   "output_dir": "results/harm_two_stage_20260921",
-  "regions": ["noto", "Kaikōura"],
+  "regions": [
+    "noto",
+    "Kaikōura"
+  ],
   "random_state": 420,
-  "gain_model": {"n_estimators": 64, "min_samples_leaf": 12, "max_depth": 6, "random_state": 420, "n_jobs": 1},
-  "harm_model": {"n_estimators": 64, "min_samples_leaf": 12, "max_depth": 6, "random_state": 420, "n_jobs": 1},
-  "post_model": {"n_estimators": 64, "min_samples_leaf": 12, "max_depth": 6, "random_state": 420, "n_jobs": 1},
+  "gain_model": {
+    "n_estimators": 64,
+    "min_samples_leaf": 12,
+    "max_depth": 6,
+    "random_state": 420,
+    "n_jobs": 1
+  },
+  "harm_model": {
+    "n_estimators": 64,
+    "min_samples_leaf": 12,
+    "max_depth": 6,
+    "random_state": 420,
+    "n_jobs": 1
+  },
+  "post_model": {
+    "n_estimators": 64,
+    "min_samples_leaf": 12,
+    "max_depth": 6,
+    "random_state": 420,
+    "n_jobs": 1
+  },
   "minimum_brier_gain": 0.01,
   "post_threshold": 0.0,
-  "harm_budgets": [null, 0.0025, 0.005, 0.01, 0.02],
-  "protection_region": {"definition": "original_label_free_10km_spatial_block", "block_size_m": 10000.0, "denominator": "all_deployment_rows_in_this_fold_and_region"},
-  "cost": {"version": "original_student_gain_20260921_saved_profile", "profile_filename": "cost_profile.json", "lambda_cost": "legacy_equivalent_kappa_times_Cref_div_N", "kappa": "minimum_brier_gain_div_profiled_row_ms", "warm_groups": [], "reprofile": false},
+  "harm_budgets": [
+    null,
+    0.0025,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "protection_region": {
+    "definition": "original_label_free_10km_spatial_block",
+    "block_size_m": 10000.0,
+    "denominator": "all_deployment_rows_in_this_fold_and_region"
+  },
+  "cost": {
+    "version": "original_student_gain_20260921_saved_profile",
+    "profile_filename": "cost_profile.json",
+    "lambda_cost": "legacy_equivalent_kappa_times_Cref_div_N",
+    "kappa": "minimum_brier_gain_div_profiled_row_ms",
+    "warm_groups": [],
+    "reprofile": false
+  },
   "dual_iterations": 32,
   "dual_step_size": 20.0,
   "feasibility_tolerance": 1e-12,
   "numerical_tolerance": 1e-10,
-  "execution_atol": 3e-6,
-  "execution_rtol": 2e-5,
+  "execution_atol": 3e-06,
+  "execution_rtol": 2e-05,
   "execution_mode": "replay",
-  "benchmark": {"enabled": false, "device": "cpu", "threads": 2, "batch_size": 256, "warmup": 1, "repeats": 3},
-  "smoke": {"fold_ids": [0]},
+  "benchmark": {
+    "enabled": false,
+    "device": "cpu",
+    "threads": 2,
+    "batch_size": 256,
+    "warmup": 1,
+    "repeats": 3
+  },
+  "smoke": {
+    "fold_ids": [
+      0
+    ]
+  },
   "select_best_budget": false,
   "final_holdout_access": false
 }

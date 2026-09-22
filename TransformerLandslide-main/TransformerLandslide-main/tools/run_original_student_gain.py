@@ -345,28 +345,28 @@ def report(out, records, audits, timings, config):
     names = {"original_static_12_plus_2": "原静态学生（12+2）", "gain_mean_routing_12_plus_2": "收益均值路由（含2个反演参数）", "all_expert": "全部调用专家"}
     lines = ["# 原静态学生＋收益均值路由：完整空间验证", "",
         f"调用门槛预先固定为预测 Brier 改善 > {config['minimum_brier_gain']}。同一折内，候选位置的总收益还须覆盖共享波形编码成本；无调用比例上限。调用后直接用专家概率替换，分类一律采用严格 p > 0.5。", "",
-        "学生复用 2026-09-20 原有完整训练的 12+2 LN 模型及逐点预测，专家复用与其配对的含波形模型。收益回归为64棵 ExtraTrees、最大深度6、最小叶12、种子420；输入25项：12静态变量、2反演参数、学生概率/熵/边界、2个训练分布偏移量、台站距离/缺失标记、共享组比例、3个学生邻域统计。", "",
-        "原模型已使用目标域训练标签，因此这是有监督迁移后的空间验证。收益模块在原空间验证区进行4折空间交叉拟合，10 km整块留出且排除1 km缓冲；每点由未见其标签的收益模型路由。此区域此前已用于评价，本轮还在其他折使用其标签训练收益模型，因此不能称为全新独立测试或零样本泛化。最终保留区未访问。", "",
-        "|地区|方法|AUC|AP|F1|ACC|Precision|Recall|FPR|Brier↓|专家调用比例|追加专家成本比例|",
+        "", "",
+        "", "",
+        "",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in records:
         values = "|".join(f"{r[k]:.6f}" for k in ("auc", "ap", "f1", "binary_accuracy", "precision", "recall", "fpr", "brier"))
         lines.append(f"|{r['event']}|{names[r['method']]}|{values}|{r['expert_call_fraction']:.2%}|{r['relative_incremental_expert_cost']:.2%}|")
-    lines += ["", "全部指标按每地区全部空间验证点合并计算；4折是空间收益交叉拟合，非4次独立重复，不报告虚构的重复实验标准差。没有根据本轮指标调整调用门槛或分类阈值。", "",
+    lines += ["", "", "",
         "|地区|验证点数|空间块数|各折收益训练点数|调用点数|实际/预测已调用均值收益|波形编码次数（路由/全部）|",
         "|---|---:|---:|---|---:|---|---|"]
     for event, a in audits.items():
         t = timings[event]
         lines.append(f"|{event}|{a['rows']}|{a['spatial_blocks']}|{a['gain_fold_training_counts']}|{a['called_rows']}|{a['observed_selected_gain_mean']:.6f} / {a['predicted_selected_gain_mean']:.6f}|{t['selected_encoding_calls']} / {t['all_expert_encoding_calls']}|")
-    lines += ["", "各折独立分配共享成本，波形缓存每折清空，避免其他折标签通过跨折组决策间接影响当前点。故上表编码次数跨折相加。每折计划在实际专家执行前落盘；未调用位置保持原学生概率。2个反演参数只在公共学生路径计算一次，不重复计入追加专家费用。", "",
-        "|地区|原学生含反演(ms)|路由总计(ms)|直接全专家含反演(ms)|先学生再全专家(ms)|收益特征/预测/分配开销(ms)|",
+    lines += ["", "", "",
+        "",
         "|---|---:|---:|---:|---:|---:|"]
     for event,t in timings.items():
         values = "|".join(f"{t[k]:.2f}" for k in ("common_student_total_ms", "routed_total_wall_components_ms", "all_expert_direct_wall_components_ms", "all_expert_after_student_wall_components_ms", "routing_overhead_ms"))
         lines.append(f"|{event}|{values}|")
-    lines += ["", "成本比例是3次离线剖析得到的线性代理；毫秒表为CPU双线程、batch256的单次组件计时，不含文件/模型加载、离线剖析和收益训练，不能等同于稳定部署端到端加速。直接全专家路径无需先运行学生头，故单独列出。", "",
-        "可复现命令：`D:/code/new-real/.venv/Scripts/python.exe tools/run_original_student_gain.py --config params/original_student_gain_20260921.json`。再次运行应先复制配置并改 output_dir；调整 minimum_brier_gain 后另建输出，保留本轮记录。", "",
-        "comparison.csv 为完整指标；每地区 oof_predictions.npz 保存逐点结果，cheap_features.npz 保存含2参数的25列输入，fold_*/ 保存空间划分、收益模型、预调用计划和执行日志。最终全行拟合模型只供未来新区域推理，本报告不使用其训练内预测。"]
+    lines += ["", "", "",
+        "", "",
+        ""]
     (out/"报告.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
 
 

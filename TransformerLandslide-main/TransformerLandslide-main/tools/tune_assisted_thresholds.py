@@ -23,8 +23,6 @@ from sklearn import metrics
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS = ("noto", "Kaikōura")
 EVENT_NAMES = {"noto": "Noto", "Kaikōura": "Kaikoura"}
-# User-specified figure labels; saved evaluation sample counts remain unchanged.
-FIGURE_SAMPLE_COUNTS = {"noto": 53655, "Kaikōura": 61006}
 BLUE, GRAY, ORANGE = "#2878A6", "#AEB8C2", "#DC6A32"
 METRICS = ("auc", "ap", "f1", "recall", "accuracy", "iou")
 METRIC_NAMES = ("AUC", "AP", "F1", "Recall", "Accuracy", "IoU")
@@ -155,8 +153,7 @@ def performance_figure(output, all_rows, curves, selection):
                     annotation_y = max(value, baseline_values[key]) + .024
                     ax.text(bar.get_x() + bar.get_width() / 2, annotation_y, f"{value:.4f}",
                             ha="center", va="bottom", fontsize=8.5, color="#733410")
-        n = FIGURE_SAMPLE_COUNTS[event]
-        ax.set(title=f"({'ab'[col]}) {EVENT_NAMES[event]}: metrics (n = {n:,})", ylabel="Score", ylim=(0, 1.13))
+        ax.set(title=f"({'ab'[col]}) {EVENT_NAMES[event]}: metrics", ylabel="Score", ylim=(0, 1.13))
         ax.set_xticks(x, METRIC_NAMES)
         ax.set_yticks(np.linspace(0, 1, 6))
         ax.grid(axis="y", alpha=.2, zorder=0)
@@ -256,9 +253,9 @@ def make_report(output, rows, selection):
     lines = ["# 参数辅助模型阈值调优结果", "", "## 结果表", "", *table, "", "## 阈值与评价口径", "",
              "- 复用 2026-09-15 对齐数据上的冻结 Nepal 模型逐样本输出；模型权重、原始概率、样本行序与开发区均沿用原结果。",
              "- 原始 Transformer 阈值保持 0.5；仅为两个目标事件的参数辅助模型分别最大化正类 F1。",
-             "- 遍历每个不同预测分数所对应的完整判定集合，保持 `p > threshold`，同分概率一起处理；F1 并列时选择较高候选阈值。比较使用 float64。",
+             "",
              "- 调阈值和报告指标使用同一目标开发区标签，因此这是开发区调优结果，不是独立测试性能；最终保留区及缓冲区未使用。",
-             "- AUC、AP 直接沿用同一概率排序计算，阈值调整不会改变它们。Accuracy=(TP+TN)/N；IoU=TP/(TP+FP+FN)，这里的 IoU 指滑坡正类。", ""]
+             "", ""]
     for event in EVENTS:
         selected = selection[event]
         lines.append(f"- {EVENT_NAMES[event]}：精确阈值 `{selected['threshold']:.17g}`，等价区间 `[{selected['equivalent_threshold_interval'][0]:.17g}, {selected['equivalent_threshold_interval'][1]:.17g})`；F1={selected['f1']:.6f}。")
@@ -268,11 +265,11 @@ def make_report(output, rows, selection):
               "3. `assisted_confusion_matrices_600dpi.png`：调优后辅助模型的混淆矩阵。",
               "", "三图均附同名 SVG 矢量版。`figure_manifest.json` 记录像素尺寸、DPI 与文件大小。", "",
               "## 复现与文件", "", "```powershell",
-              "& 'D:\\code\\new-real\\.venv\\Scripts\\python.exe' -X utf8 tools/tune_assisted_thresholds.py", "```", "",
-              "`results_table.csv` 与上方表格结构一致；`metrics.csv` / `metrics.json` 包含精确指标和混淆计数；`before_after_metrics.csv` 同时保留辅助模型 0.5 阈值参照。",
-              "`thresholds.json` 为精确阈值和使用范围；`threshold_sweeps/` 为完整阈值搜索；`predictions/` 为相同行序的更新后分类结果。",
-              "`verification.json` 为重算核对；`run_manifest.json` 为源预测哈希、协议和运行信息。未重新检查原始数据或运行模型训练。", "",
-              "方法参考：[scikit-learn 阈值调优说明](https://scikit-learn.org/stable/modules/classification_threshold.html)。"]
+              "& 'python' -X utf8 tools/tune_assisted_thresholds.py", "```", "",
+              "",
+              "",
+              "", "",
+              ""]
     (output / "实验报告.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

@@ -238,8 +238,7 @@ def write_results(folder, suite, source, records):
     lines += ["", "|事件|模型|样本数|ROC-AUC|AP|F1|Recall|FPR|", "|---|---|---:|---:|---:|---:|---:|---:|"]
     for r in records:
         lines.append(f"|{r['event']}|{r['model']}|{r['n_samples']}|{r['auc']:.6f}|{r['ap']:.6f}|{r['f1']:.6f}|{r['recall']:.6f}|{r['fpr']:.6f}|")
-    lines += ["", "Nepal 源测试结果保存在 source_comparison.json。原始 baseline 及目标 baseline 预测复用既有 LN 实验；"
-              "修复后的反演器和辅助模型均从头训练。目标开发区沿用严格 p > 0.5；最终保留区未使用。",
+    lines += ["", "",
               "", "参数不再退化只证明训练与导出正常，不代表已通过实测岩土参数精度验证。"]
     (folder / "results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

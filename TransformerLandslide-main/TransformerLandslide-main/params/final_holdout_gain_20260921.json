@@ -2,21 +2,80 @@
   "output_dir": "results/final_holdout_gain_20260921/run01",
   "retrained_run": "results/full_transfer_oneshot_20260921/run01",
   "baseline_config": "params/full_transfer_mean_20260921.json",
-  "regions": ["noto", "Kaikōura"],
+  "regions": [
+    "noto",
+    "Kaikōura"
+  ],
   "gain_pool_partition": "internal_validation",
   "evaluation_partition": "final_holdout",
-  "expected_test_rows": {"noto": 12445, "Kaikōura": 16247},
-  "methods": ["random", "spatial_random", "representation_only", "state_spatial", "no_shared_optimization", "representative_shared"],
-  "budgets": [0.05, 0.10, 0.20, 0.30, 0.40, 0.60],
-  "seeds": [42, 43, 44],
+  "expected_test_rows": {
+    "noto": 12445,
+    "Kaikōura": 16247
+  },
+  "methods": [
+    "random",
+    "spatial_random",
+    "representation_only",
+    "state_spatial",
+    "no_shared_optimization",
+    "representative_shared"
+  ],
+  "budgets": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
   "full_seed": 420,
   "primary_method": "representative_shared",
-  "primary_budgets": [0.30, 0.40],
-  "selection": {"projection_bits": 6, "projection_seed": 420, "robust_clip": 4.0, "coverage_power": 0.5, "maximum_enumerated_groups": 12},
+  "primary_budgets": [
+    0.3,
+    0.4
+  ],
+  "selection": {
+    "projection_bits": 6,
+    "projection_seed": 420,
+    "robust_clip": 4.0,
+    "coverage_power": 0.5,
+    "maximum_enumerated_groups": 12
+  },
   "unseen_waveform_setup_cost": "median of the event's original development-only calibrated setup costs",
   "feature_context": "each map separately: original internal-validation map for training, entire unlabeled final-holdout map for deployment; frozen student scalers",
-  "benchmark": {"device": "cpu", "threads": 2, "batch_size": 256, "warmup": 1, "repeats": 3, "seeds": [42], "budgets": [0.30, 0.40], "methods": ["representative_shared", "representation_only", "random", "spatial_random", "full"]},
-  "lifetime_deployments": [1, 5, 10, 50, 100],
+  "benchmark": {
+    "device": "cpu",
+    "threads": 2,
+    "batch_size": 256,
+    "warmup": 1,
+    "repeats": 3,
+    "seeds": [
+      42
+    ],
+    "budgets": [
+      0.3,
+      0.4
+    ],
+    "methods": [
+      "representative_shared",
+      "representation_only",
+      "random",
+      "spatial_random",
+      "full"
+    ]
+  },
+  "lifetime_deployments": [
+    1,
+    5,
+    10,
+    50,
+    100
+  ],
   "final_holdout_authorization": "User explicitly requested final-holdout evaluation: 就是要使用最终保留区. This overrides earlier no-access protocol for prediction/scoring only.",
   "final_labels_for_fitting_selection_or_tuning": false,
   "freeze_both_events_before_any_final_label_access": true,

@@ -80,13 +80,9 @@ def summarize(out):
                 better.append(method)
         lines.append(f'- {event}：' + ("、".join(better) + "的AUC/AP均更高、Brier及追加成本代理均更低，未支持完整结构优势。"
             if better else "未发现上述四项均优于完整策略的所列对照；仍需判断成本接近程度与结构归因，不能据此认定成功。"))
-    lines += ["", "调用落入额外波形组会增加启动费用，可以结合逐折组数与位置数分析成本变化。"
-        "至于策略为何学到这种计划，可能涉及有限组级变化、训练集合与外层部署集合的规模差异、以及随机策略转硬阈值的偏差。"
-        "这些仍是待检验解释，不能从本轮指标断言。",
-        "", "原均值收益路由仍作为有效基线；新模块的判断以全部固定操作点和消融为依据。"
-        "后续如继续，应围绕完整部署批次的组激活学习与预先设定的等成本曲线检验，不能靠外层评价结果反复挑阈值。",
-        "", "完整设计见工程根目录 STRUCTURED_ROUTING.md；全部对照见同目录 实验报告.md。"
-        "逐折成本/组激活诊断见 structure_diagnostics.json；这些诊断不回流训练。"]
+    lines += ["", "",
+        "", "",
+        "", ""]
     (out / "首轮结论.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     (out / "structure_diagnostics.json").write_text(json.dumps(details, ensure_ascii=False, indent=2), encoding="utf-8")
     return details

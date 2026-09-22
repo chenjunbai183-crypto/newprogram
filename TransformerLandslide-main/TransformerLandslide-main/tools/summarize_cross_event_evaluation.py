@@ -152,7 +152,7 @@ def report(output, manifest, records, deltas, proxies):
     lines = ["# 冻结 Nepal 模型的 Noto / Kaikōura 跨事件实验", "",
              "四组推理已完成，模型训练更新次数为 0。所有主结果来自锁定的目标开发区，阈值沿用 Nepal 的 **p > 0.5**。", "",
              "## 1. 主要结果", "",
-             "| 事件 | 模型 | N | AUC | AP | F1 | Precision | Recall | Accuracy | IoU | FPR |",
+             "",
              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     keys = ("auc", "ap", "f1", "precision", "recall", "binary_accuracy", "binary_io_u", "fpr")
     for row in records:
@@ -163,28 +163,28 @@ def report(output, manifest, records, deltas, proxies):
     lines += ["", "| 事件 | ΔAUC | ΔAP | ΔF1 | ΔRecall | ΔFPR |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
     for row in deltas:
         lines.append(f"| {row['event']} | " + " | ".join(f"{row[k]:+.6f}" for k in ("auc", "ap", "f1", "recall", "fpr")) + " |")
-    lines += ["", "差值为辅助版减原始版。Precision 在没有正类预测时按现有 sklearn 规则记为 0。AP 使用 average_precision_score，并非梯形积分 PR-AUC。", "",
-              "**本轮结论：两个模型在目标开发区都出现明显退化，尚不支持把辅助版当作已具备跨事件优势的教师。** Noto 的辅助版 AUC 和 F1 下降，AP 略升；Kaikōura 的辅助版 AUC/AP 上升，但最高概率仍低于 0.5，所有样本都预测为负类，召回率为 0。FPR 低在这里伴随着大量漏报，不能单独视作改善。", "",
-              "四组 AUC 均低于 0.5，AP 均低于各自开发区正类比例；现象并非只涉及阈值。没有根据目标标签反转概率、重新定阈值、校准或训练。", "",
+    lines += ["", "", "",
+              "", "",
+              "", "",
               "## 2. 固定空间划分", "",
-              "只用经纬度、既有 10 km 块编号及块内样本数：按原始投影坐标北向、再东向降序排列完整块，累计保留至少 20% 样本。开发区与保留块边界之间排除 1 km 缓冲样本。划分不使用标签或模型输出，首次运行前写入带哈希的锁文件。", "",
+              "", "",
               "| 事件 | 开发区 | 缓冲区 | 最终保留区 | 最终块数 | 开发/保留样本最小距离 |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
     for event, info in manifest["split_summary"].items():
         c = info["counts"]
         lines.append(f"| {event} | {c['development']:,} | {c['buffer']:,} | {c['final_holdout']:,} | {info['final_blocks']} | {info['minimum_development_final_sample_distance_m']:.1f} m |")
-    lines += ["", "Noto 使用 EPSG:6675，Kaikōura 使用 EPSG:2193；索引文件坐标均为 EPSG:4326，经度在前。最终保留区和缓冲区没有预测或计分。本次结果已用于诊断，因此明确属于开发评价。空间隔离不代表台站波形独立：Noto 开发区使用 7 条共享记录，Kaikōura 开发区使用 3 条，数据包后者全域共有 6 条。", "",
+    lines += ["", "", "",
               "## 3. 模型、预处理与有效性核查", "",
-              "- 从同一 Nepal 实验目录加载 baseline/best.pt、assisted/best.pt 和 inverse_parameters.pt，均为 float32 冻结推理；BatchNorm 使用保存的统计量，Dropout 关闭。", 
-              "- PINN 只接收目标开发区的 12 项静态数值特征，使用 checkpoint 中的 Nepal 均值/方差转换；目标表不包含 Landslide 标签。输出按 phi（rad）、c/t（kPa/m）顺序传入辅助模型。",
-              "- 静态 Transformer 输入沿用实际 bundle 训练路径的原始 12 列；波形仅从 [N,3,6513] 转为 [N,6513,3] 并转 float32。保存配置中的旧 normalize=true 字段在该 bundle 路径中没有实际变换，不能据此新增标准化。",
-              "- 辅助参数使用 checkpoint 中的 Nepal 优化训练区均值/标准差，已逐项核对；没有在目标数据 fit 标准化器或缺失值处理器。数据包内必要输入均有限值。",
+              "",
+              "",
+              "",
+              "",
               "- 当前 PINN 为不含岩性的 12 数值特征版本；两地缺少 GLG，不补造地质类别，也不使用旧的含岩性估计器。",
               f"- 两个 Transformer 的 Nepal 测试 ID 和顺序完全一致（{source['source_test_samples']:,} 行）；PINN 拟合 {source['inverse_fit_samples']:,}、内部选择 {source['inverse_selection_samples']:,} 行，均属于 Transformer 优化训练区，与外层验证/测试集交集为 0。",
-              "- 两个 checkpoint 各抽取 64 个 Nepal 测试样本重新前向，均与原保存概率一致（允许 float32 数值误差）。全部 4,973 行源域保存预测的 ID/标签也已核对。",
-              f"- 每个模型单独缓存共享波形的编码，使用完整 6513 点及全部注意力键。Noto 每版验证 38 行、Kaikōura 每版验证 34 行，覆盖每条开发区台站记录；与原始完整 forward 的最大概率差为 {max_error:.3g}。",
-              "- 重新从导出的 CSV/NPZ 核对所有样本 ID、行号、标签、logits、概率、预测和混淆矩阵；四组全部指标重算通过。模型权重、运行统计及源域文件哈希均未变化。", "",
+              "",
+              f"- 每个模型单独缓存共享波形的编码，使用完整 6513 点及全部注意力键。验证范围由本次运行记录确定；与原始完整 forward 的最大概率差为 {max_error:.3g}。",
+              "", "",
               "## 4. 已观察到的输入与参数分布差异", "",
-              "以下是观察到的分布差异，不能单凭它们确定因果，也不能据此擅自换算单位。Nepal 原始降水统计窗口、曲率算法、NDVI 产品日期、土壤深度及部分单位仍缺少源资料确认。", "",
+              "", "",
               "| 项目 | Nepal 优化训练区 | Noto 开发区 | Kaikōura 开发区 |", "| --- | ---: | ---: | ---: |"]
     profiles = {event: pd.read_csv(output / "diagnostics" / f"{event}_feature_shift.csv").set_index("feature") for event in checks}
     for feature, label in (("Prc_m", "Prc_m 中位数（原存储值）"), ("Bdod_m", "Bdod_m 中位数（原存储值）")):
@@ -193,27 +193,27 @@ def report(output, manifest, records, deltas, proxies):
               "| 事件 | phi 等于网络下界 0.5 rad 的比例 | c/t 等于 0 的比例 |", "| --- | ---: | ---: |"]
     for row in proxies:
         lines.append(f"| {row['event']} | {row['phi_at_network_lower_bound_fraction']:.3%} | {row['cohesion_per_thickness_zero_fraction']:.3%} |")
-    lines += ["", "代理参数大量落在网络输出下界，说明需要优先检查估计器在当前目标输入上的可靠性。0.5 rad 是当前网络实现的下界（约 28.65°），不是独立测得的目标土体摩擦角。", "",
-              "波形层面，目标数据为速度 m/s、E/N/U、100 Hz、6513 点，但有效频带只有 0.25–1.5 Hz；Nepal 的原始采集方向/单位和有效频带只有既有解释，缺少原始采集资料独立核实。因此本轮属于现有交付输入下的直接迁移诊断，不能宣称输入物理定义已全部一致。", "",
-              "Kaikōura 的开发区负类为 40,985 个构造弱负标签；其严格标签为 -1。指标使用交付的普通 0/1 标签，并保留 strict_label 与 constructed_negative 字段供后续审计。", "",
-              "**建议下一步先核查输入定义与代理参数的跨域可靠性，再决定适配路线。当前结果不足以支持立即开展教师蒸馏。** 本次没有新增训练、蒸馏、消融或置信区间实验。", "",
+    lines += ["", "", "",
+              "", "",
+              "", "",
+              "", "",
               "## 5. 文件与复现", "",
               "- metrics.csv / metrics.json：四组主指标。",
               "- assisted_minus_baseline.csv：同事件、同样本的成对指标差值。",
-              "- predictions/*_development.csv 与 NPZ：事件、ID、空间块、标签、两版概率与 logits、phi、c/t；CSV 额外包含位置、弱标签和台站字段。",
+              "",
               "- parameters/*_development.npz：本次用冻结 Nepal PINN 在目标开发区实际生成的参数。",
-              "- splits/*.csv、spatial_split_lock.json：全样本的空间分区，仅包含位置和身份，不导出保留区标签。",
-              "- source_audit.json、preprocessing.json、input_compatibility.json、execution_checks.json、verification.json：有效性、预处理、输入语义与推理验证。",
+              "",
+              "",
               "- diagnostics/：12 特征分布差异、参数与分数分布、10 km 块指标。",
               "- run_identity.json、run_manifest.json：代码、模型、数据哈希与运行版本。",
               "- roc_pr_curves.png / SVG、spatial_partitions.png：曲线与空间划分图。", "",
               "在 TransformerLandslide-main/TransformerLandslide-main 目录执行：", "", "```powershell",
-              "D:\\python\\python.exe -u -X utf8 tools/run_cross_event_evaluation.py",
-              "D:\\python\\python.exe -u -X utf8 tools/summarize_cross_event_evaluation.py",
-              "D:\\python\\python.exe -u -X utf8 -m unittest discover -s tests -p test_cross_event.py -v", "```", "",
-              "第一次仅固定划分可加 --prepare-only。重跑会验证原有划分和运行配置；参数或输入变化会拒绝覆盖，需保留已锁定空间划分并使用独立输出目录。汇总脚本只读取已保存预测，不重新推理。", "",
+              "python -u -X utf8 tools/run_cross_event_evaluation.py",
+              "python -u -X utf8 tools/summarize_cross_event_evaluation.py",
+              "python -u -X utf8 -m unittest discover -s tests -p test_cross_event.py -v", "```", "",
+              "", "",
               "## 6. 指标与协议参考", "",
-              "沿用训练预处理、只 transform 目标输入以及把开发数据与最终测试数据分开的依据见 [scikit-learn 数据泄漏与一致预处理说明](https://scikit-learn.org/stable/common_pitfalls.html)。固定判定规则见 [分类阈值说明](https://scikit-learn.org/stable/modules/classification_threshold.html)。AP 定义见 [average_precision_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html)。"]
+              ""]
     (output / "实验报告.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

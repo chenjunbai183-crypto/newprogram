@@ -26,7 +26,7 @@ from src.dataset_bundle import sha256_file, STATIC_FEATURES
 OUT = ENGINE / "results/waveform_seed_search_0_100_20260920"
 PAIRED = ENGINE / "results/target_local_ln_20260920"
 SOURCE = ENGINE / "results/ln_repair_interim_20260920T163203/assisted_best_snapshot.pt"
-SOURCE_SHA = "4dca1d2ec415bfcc88c33336f85ac7fa6cf0ec7d0346a22eefcf32a69d6b985f"
+SOURCE_SHA = os.environ.get("NEWPROGRAM_SOURCE_SHA256")
 NEPAL = ENGINE / "checkpoints/nepal_ln_repair_20260920"
 
 
@@ -58,7 +58,7 @@ def prepare(event, folder, smoke):
     if identity_path.exists():
         assert read(identity_path) == hashes, "Inputs changed since search preparation."
     write_json(identity_path, hashes)
-    assert sha256_file(SOURCE) == SOURCE_SHA
+    assert SOURCE_SHA and sha256_file(SOURCE) == SOURCE_SHA, "Set NEWPROGRAM_SOURCE_SHA256 to the independently verified source checkpoint SHA-256."
     assert read(NEPAL / "job_state.json")["state"] == "paused"
     source_protocol = read(paired / "protocol.json")
     wave_payload = read_checkpoint(paired / "assisted/best.pt")
@@ -155,7 +155,7 @@ def run_event(event, smoke):
     protocol = {"event":event, "seeds":seeds, "epochs":epochs, "batch_size":batch_size,
         "counts":{k:len(v) for k,v in data["groups"].items()}, "fixed_split_seed":420,
         "inverter": "reuse fixed target-local best inverter", "inverter_generator_sha256":data["inverse_meta"]["generator_sha256"],
-        "waveform_encoder": "frozen Nepal repaired epoch 13", "source_sha256":SOURCE_SHA,
+        "waveform_encoder": "frozen source encoder", "source_sha256":SOURCE_SHA,
         "seed_changes": ["static and fusion initialization", "training row shuffle", "dropout masks"],
         "fixed": ["all data partitions", "inverted parameters", "scalers", "waveform encoder", "architecture", "optimizer hyperparameters", "training budget", "threshold"],
         "dropout_rng": "independent CUDA uniform streams, generator seed = experiment seed + 1000003 * zero-based epoch; keep uniform >= 0.2",

@@ -1,9 +1,9 @@
 {
-  "baseline_params": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\params\\datasets\\Kaikōura_baseline.json",
-  "pinn_features": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\data_interfaces\\Kaikōura\\pinn_features.csv",
-  "sample_ids": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\data_interfaces\\Kaikōura\\sample_ids.npy",
+  "baseline_params": "params/datasets/Kaikōura_baseline.json",
+  "pinn_features": "data_interfaces/Kaikōura/pinn_features.csv",
+  "sample_ids": "data_interfaces/Kaikōura/sample_ids.npy",
   "id_column": "sample_id",
-  "output_dir": "D:\\code\\newprogram\\TransformerLandslide-main\\TransformerLandslide-main\\checkpoints\\dataset_system\\Kaikōura",
+  "output_dir": "checkpoints/dataset_system/Kaikōura",
   "inverse": {
     "model": {
       "depth": 12,

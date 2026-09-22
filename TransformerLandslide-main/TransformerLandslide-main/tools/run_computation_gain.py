@@ -263,11 +263,11 @@ def report(out, records, data, config):
     focus = frame[(frame.method.isin(['gain_mean','gain_guarded','transfer_guarded'])) &
                   (frame.budget_fraction==config['live_fraction'])]
     lines = ['# 追加计算收益路由：探索性结果','',
-        '学生：仅 Nepal 31,329 个优化样本训练的 12 静态变量逻辑回归。专家：Nepal 第 13 轮参数辅助 Transformer 固定快照。',
-        '学生和专家都未用目标事件标签拟合。收益监督来自目标开发区的真实 Brier 损失差，收益模型与校正使用 4 组空间交叉拟合和 1 km 缓冲。',
+        "",
+        "",
         '同一目标事件内部验证区沿用既有划分，曾被此前实验查看，因此本结果属于开发证据。最终保留区未预测、未评分。','',
         '调用后规则固定为专家替换；所有政策只用调用前廉价特征。负收益保持为负。',
-        '25% 表示专家追加计算的估计预算上限；首次波形编码与逐行 PINN/融合预测分别计费。它不包含学生与路由开销，也不等于端到端加速比例。','',
+        "",'',
         '|事件|方法|本地/另一事件标签|Brier 均值±SD|Brier 改善|调用比例|估计成本比例|',
         '|---|---|---:|---:|---:|---:|---:|']
     for event in config['regions']:
@@ -277,20 +277,20 @@ def report(out, records, data, config):
         for (method,budget,other), group in focus[focus.event==event].groupby(['method','label_budget','other_event_labels']):
             lines.append(f'|{event}|{method}|{budget}/{other}|{group.brier.mean():.6f}±{group.brier.std(ddof=1):.6f}|{group.realized_gain.mean():.6f}|{group.called_fraction.mean():.2%}|{group.cost_fraction.mean():.2%}|')
     lines += ['', '均值±SD来自种子 42/43/44 的三次标签抽样，ddof=1；不是三折交叉验证或事件泛化置信区间。',
-        '完整 metrics.csv 包括随机、熵、直接收益、保守收益、另一事件收益迁移及残差迁移，在 0/10/25/50/100% 成本上限的所有预设结果。未按评价成绩挑选预算、种子或专家。',
+        "",
         '', '## 适用范围与限制', '',
-        '- 本地增益估计使用 200/500 个目标标签，属于少标签适配。other_event_gain 对当前事件用 0 个标签，但使用另一目标事件标签；不能宣称是纯 Nepal 零目标标签学习。',
+        "",
         '- transfer_guarded 使用另一事件收益先验，加本地残差，并按已观察空间块数收缩；两地标签预算分别记录。',
         '- 保守校正为交叉拟合块均误差惩罚，加廉价特征支持距离衰减；事件偏移下没有分布无关收益保证。',
-        '- 共享波形缓存会改变其他位置后续调用的边际成本。当前规则只替换被选中位置，不向邻域传播专家输出，因此没有冒充已建模的预测干预效应。',
+        "",
         '- 台站代理波形不是每个位置的新观测。cheap_features 加入台站距离和邻域学生预测，仍需未来事件验证。',
         '- 常数代价阈值与共享成本贪心是可复现基线；这些实现本身不构成已证明的新颖性或论文创新。',
-        '- 输入读取/模型装载、离线标签生成与计时标定不计入部署专家预算；development_compute.json、timings.json 与 live_execution.json 分别记录开发计算和运行开销。',
+        "",
         '', '## 复现与核验', '',
         '`python tools/run_computation_gain.py --config params/computation_gain_20260921.json`',
         '`python tools/verify_computation_gain.py --output results/computation_gain_20260921`',
         '重跑需在复制配置中指定新的 output_dir，保护既有结果。模型和全部输入哈希记录在 protocol.json。',
-        '', '学习调用策略与代价敏感学习已有研究基础，参见 [Mozannar & Sontag, ICML 2020](https://proceedings.mlr.press/v119/mozannar20b.html)。这里的研究价值需要通过稀疏观测、跨事件迁移和共享成本的消融来验证。']
+        '', ""]
     (out/'报告.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 

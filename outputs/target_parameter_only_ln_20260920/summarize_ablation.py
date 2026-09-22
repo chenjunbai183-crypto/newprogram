@@ -7,7 +7,7 @@ import pandas as pd
 import torch
 from sklearn.metrics import roc_auc_score, average_precision_score, confusion_matrix
 
-WORK = Path(r"D:\code\newprogram")
+WORK = Path(__file__).resolve().parents[2]
 ENGINE = WORK / "TransformerLandslide-main/TransformerLandslide-main"
 BASE = ENGINE / "results/target_local_ln_20260920"
 OUT = ENGINE / "results/target_parameter_only_ln_20260920"
@@ -82,9 +82,9 @@ def main():
     pd.DataFrame(records).to_csv(OUT / "comparison.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(differences).to_csv(OUT / "waveform_gain.csv", index=False, encoding="utf-8-sig")
     lines = ["**两地仅参数消融实验已完成；Nepal 保持暂停。**", "",
-        "仅参数模型输入各目标域自己的 12 个变量与 2 个反演参数（φ、c/t），共 14 项。与使用 Nepal 波形编码器的方案相比，仅参数模型删除波形编码器及后续第一层的波形输入连接，保留相同的静态塔、512 维静态输出、128→128 分类隐藏层和 dropout。", "",
-        "复用上一组本地反演结果，不重新训练反演器。两组采用完全相同的训练/选模/空间验证样本、归一化统计量、共有权重初始值、种子 420、Adam 设置、批量 16 和 20 轮训练预算；均以模型选择集 BCE 最小轮评价空间验证区，固定严格 p > 0.5。", "",
-        "仅参数模型从头训练，没有加载训练后的静态或分类权重。第一分类层只保留种子 420 的原始静态权重列，共有层的权重逐元素一致；前向和梯度均已核对其与零波形特征网络一致。", "",
+        "", "",
+        "", "",
+        "", "",
         "|地区|训练样本|模型选择样本|空间验证样本|仅参数最佳轮|含波形最佳轮|",
         "|---|---:|---:|---:|---:|---:|"]
     for event, s in summary.items():
@@ -106,10 +106,10 @@ def main():
     for event, s in summary.items():
         for label, r in zip(("仅参数", "含波形"), s["metrics"]):
             lines.append(f"|{names[event]}|{label}|{r['tn']}|{r['fp']}|{r['fn']}|{r['tp']}|")
-    lines += ["", "仅参数模型有 108,641 个训练参数；含波形模型有 942,305 个训练参数及 76 个冻结编码器参数。差异主要是移除 6,513 个波形特征到 128 维隐藏层的连接；共有静态层及其初始权重保持不变。", "",
-        "这是单个固定种子、同预算、同空间验证区的模型消融结果，没有进行跨种子显著性检验。此空间验证区此前已用于实验评价；最终保留区和缓冲区仍未使用。未创建监控或恢复 Nepal 训练。", "",
-        "文件：comparison.csv 为两组指标；waveform_gain.csv 为差值；runs/<地区>/ 为检查点、逐轮记录和预测；audit.json 为审计结果。", "",
-        "仅参数检查点使用本实验的 ParameterOnlyLN 类。可从 D:/code/newprogram/outputs/target_parameter_only_ln_20260920/run_parameter_only.py 导入 load_parameter_only(path, device) 加载。"]
+    lines += ["", "", "",
+        "", "",
+        "", "",
+        ""]
     (OUT / "波形消融对比报告.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     print("AUDIT_PASS")
     print((OUT / "波形消融对比报告.md").read_text(encoding="utf-8"))

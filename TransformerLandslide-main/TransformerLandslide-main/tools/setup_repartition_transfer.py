@@ -95,7 +95,7 @@ def main():
         final = dict(final_template)
         final.update(output_dir=str(dest/"final"), retrained_run=str(dest), baseline_config=str(dest/"baseline_config.json"),
             expected_test_rows={e:events[e]["counts"]["final_holdout"] for e in EVENTS},
-            split_seed=seed, final_holdout_authorization="User authorized new region partitions and complete target retraining: 按照你说的做",
+            split_seed=seed, final_holdout_authorization="",
             feature_context="new gain-pool map for training; new final map for deployment; scalers fit only to new optimization rows")
         write_json(dest / "final_config.json", final)
         locks[str(seed)] = dict(events=events, geography_sha256=sha256_file(geography/"protocol_lock.json"),

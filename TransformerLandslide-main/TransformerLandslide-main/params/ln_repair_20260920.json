@@ -16,7 +16,10 @@
     "pga_scale": 9.81,
     "fail_on_degenerate": true,
     "zero_gradient_patience": 8,
-    "min_parameter_std": [0.000001, 0.00001]
+    "min_parameter_std": [
+      1e-06,
+      1e-05
+    ]
   },
   "protocol_note": "Physical head priors fixed before retraining: phi 0-60 degrees, center 35; q positive with scale and center 10 kPa/m. No target-label selection. Preserve historical empirical coefficients and hard physical bounds; only PGA conversion is made consistent with g=9.81. Retrain inverse 100 epochs and assisted Transformer 20 epochs, reuse the existing LN baseline."
 }

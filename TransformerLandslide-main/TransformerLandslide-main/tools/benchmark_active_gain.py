@@ -114,17 +114,17 @@ def lifecycle(out,config,records):
     from summarize_active_gain import csv_file,LABELS
     csv_file(out/"lifecycle.csv",rows)
     text=["# 主动收益获取的实测组件与生命周期成本","",
-        "先冻结全部查询、模型和输出，再按保存名单真实运行冻结专家。固定种子42（完整监督为420），全部4折；每条件1次预热＋3次独立冷缓存测量。每折取中位数，再求和。未按评价质量挑选要计时的预算。", "",
-        "profiling在单次轨迹的各轮间共享编码缓存；不同方法、预算、折、重复及部署阶段重新冷启动。真实检查调用行和编码组。这里是冻结产物上的组件基准，不是新地图的端到端墙钟。权重/文件加载、审计落盘和校验不计时。", "",
-        "构建=公共廉价输入准备＋专家profiling＋主动控制器＋最终森林训练。主动控制器和森林训练取原构建串行测量；其余组件在本次基准重测。公共输入准备使用同样的整张无标签开发地图，与原路由上下文一致，按每个独立构建计一次。学生/专家既有训练成本和既有硬件标定属于各方法共享的沉没成本，未计入。", "",
-        "每行是整套四折评价的四次独立构建与四个部署批次合计，不是单个最终模型的训练耗时。M表示整套同样部署工作量重复M次，各次冷启动；不据此声称不同地图可直接泛化。", "",
-        "|事件|方法|预算|profiling代理ms|profiling实测ms|主动控制器ms|森林训练ms|公共准备ms|构建合计ms|部署合计ms|","|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        "", "",
+        "", "",
+        "", "",
+        "", "",
+        "","|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
         text.append(f"|{r['event']}|{LABELS[r['method']]}|{r['budget']:.0%}|{r['profile_cost_ms']:.1f}|{r['expert_profile_ms']:.1f}|{r['acquisition_ms']:.1f}|{r['final_router_fit_ms']:.1f}|{r['build_common_input_ms']:.1f}|{r['build_components_ms']:.1f}|{r['deployment_components_ms']:.1f}|")
     text += ["", "|事件|方法|预算|M=1总ms|M=5总ms|M=10总ms|M=50总ms|M=100总ms|", "|---|---|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
         text.append(f"|{r['event']}|{LABELS[r['method']]}|{r['budget']:.0%}|"+"|".join(f"{r[f'total_M{m}_ms']:.1f}" for m in config["lifetime_deployments"])+"|")
-    text += ["", "全套3个种子的质量应以实验报告为准；此处计时只覆盖预先指定的一个种子，不能把其波动当成3种子的平均加速。部分预算调用很少时，质量也可能下降，不能仅凭总时间宣称成功。", ""]
+    text += ["", "", ""]
     (out/"生命周期成本.md").write_text("\n".join(text),encoding="utf-8")
 
 

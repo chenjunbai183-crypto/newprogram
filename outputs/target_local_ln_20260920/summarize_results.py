@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-WORK = Path(r"D:\code\newprogram")
+WORK = Path(__file__).resolve().parents[2]
 ENGINE = WORK / "TransformerLandslide-main/TransformerLandslide-main"
 OUT = ENGINE / "results/target_local_ln_20260920"
 sys.path[:0] = [str(ENGINE), str(WORK / "MLP-PINN")]
@@ -82,16 +82,16 @@ def main():
     write_json(OUT / "metrics.json", records)
     pd.DataFrame(records).to_csv(OUT / "metrics.csv", index=False, encoding="utf-8-sig")
     write_json(OUT / "summary.json", summaries)
-    lines = ["**目标域独立训练已完成；Nepal 仍暂停在完成第 16/20 轮之后。**", "",
-        "两地各自用本地 12 个变量训练 LN 反演器，生成 φ（rad）和 c/t（kPa/m）。只继承并冻结 Nepal 最佳第 13 轮模型的波形编码器；其输入仍为各目标域自己的波形。静态分支及融合分类器重新初始化，使用本地 12+2 个变量训练。", "",
-        "该架构波形编码器有 76 个参数；其余 942,305 个静态/融合参数在各目标域重新训练。采用原 LN 结构、Adam、学习率与衰减设置；反演批量 32、分类器批量 16。反演训练正类权重为 5，分类器仍使用原来的无类别加权 BCE。", "",
-        "每地反演训练 100 轮、融合分类器 20 轮，种子 420。分类器以训练区内模型选择集的最小 BCE 选取检查点；表中空间验证区没有参与拟合、缩放器估计、检查点选择或阈值调节。", "",
+    lines = ["**本地目标域训练汇总。**", "",
+        "", "",
+        "", "",
+        "", "",
         "|地区|分类器训练|模型选择|空间验证|反演拟合/选择|反演最佳轮|融合最佳轮|",
         "|---|---:|---:|---:|---:|---:|---:|"]
     for event, s in summaries.items():
         c = s["protocol"]["counts"]
         lines.append(f"|{names[event]}|{c['classifier_optimization']:,}|{c['classifier_selection']:,}|{c['spatial_evaluation']:,}|{c['inverse_fit']:,}/{c['inverse_selection']:,}|{s['inverse']['best_epoch_one_based']}|{s['state']['best_classifier_epoch_one_based']}|")
-    lines += ["", "空间验证使用原 10 km 分块和 1 km 缓冲划分。能登有 6 个验证块，新西兰有 25 个验证块；最终保留区和缓冲区均未使用。所有 F1、Precision、Recall 均固定严格 p > 0.5。", "",
+    lines += ["", "", "",
         "|地区|模型|空间验证样本|ROC-AUC|AP|F1|Precision|Recall|FPR|",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     model_names = {"local_inverse_frozen_nepal_waveform_local_fusion": "本次本地反演＋冻结 Nepal 波形＋本地融合",
@@ -100,7 +100,7 @@ def main():
         for model in ("frozen_nepal_baseline", "frozen_nepal_repaired_best13", "local_inverse_frozen_nepal_waveform_local_fusion"):
             r = next(r for r in s["metrics"] if r["model"] == model and r["partition"] == "spatial_evaluation")
             lines.append(f"|{names[event]}|{model_names[model]}|{r['n_samples']:,}|{r['auc']:.6f}|{r['ap']:.6f}|{r['f1']:.6f}|{r['precision']:.6f}|{r['recall']:.6f}|{r['fpr']:.6f}|")
-    lines += ["", "上述旧结果均重新限制到完全相同的空间验证样本。此前整块开发集（40,132 / 64,132 条）的指标不直接混入此表。本次使用了目标域训练标签，属于有监督目标域迁移，不能称为零样本泛化。", "",
+    lines += ["", "", "",
         "|地区|评估部分|样本数|BCE|ROC-AUC|AP|F1|",
         "|---|---|---:|---:|---:|---:|---:|"]
     partition_names = {"classifier_optimization": "训练集（最佳检查点、关闭 dropout）", "classifier_selection": "模型选择集", "spatial_evaluation": "空间验证区"}
@@ -113,10 +113,10 @@ def main():
         inv = s["inverse"]
         v = inv["partitions"]["spatial_evaluation"]
         lines.append(f"|{names[event]}|{inv['selection_loss']:.6f}|{v['min_phi_q'][0]:.6f}—{v['max_phi_q'][0]:.6f}|{v['std_phi_q'][0]:.6f}|{v['min_phi_q'][1]:.6f}—{v['max_phi_q'][1]:.6f}|{v['std_phi_q'][1]:.6f}|")
-    lines += ["", "参数范围取同一空间验证区；标准差为总体标准差（ddof=0）。输出已通过非退化检查，但没有物理参数真值，因此不将变化范围解释为物理反演精度。PGA 仍以 g 输入、按 9.81 转换到 SI；坡度输入为度、φ 输出为弧度，c/t 单位为 kPa/m。", "",
-        "独立审计已核对：三类缩放器只拟合其允许训练行；源波形编码器逐张量完全一致；静态与融合层确实更新；缓存输出和梯度与完整计算一致；保存预测重新计算 AUC/AP/F1 和混淆矩阵；检查点确为模型选择 BCE 最低轮。", "",
+    lines += ["", "", "",
+        "", "",
         "空间验证区此前已有实验结果，因此这里是探索性空间验证，不是未见的最终测试。仅运行单个固定种子，未估计跨种子误差或置信区间。", "",
-        "详细文件：metrics.csv、metrics.json、summary.json、audit.json，以及 runs/<地区>/ 下的模型、逐轮日志、划分与预测。复现脚本为 D:/code/newprogram/outputs/target_local_ln_20260920/run_target_local.py。"]
+        ""]
     (OUT / "报告.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     print("AUDIT_PASS", json.dumps(audits, ensure_ascii=False))
     print((OUT / "报告.md").read_text(encoding="utf-8"))

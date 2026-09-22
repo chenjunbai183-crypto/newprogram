@@ -39,10 +39,10 @@ def lifecycle(out,config,records):
     write_json(out/"lifecycle.json",rows)
     csv_file(out/"lifecycle.csv",rows)
     text=["# 一次性收益获取：真实组件与生命周期成本", "",
-        "查询名单和路由器先冻结，再真实执行专家。固定种子42，完整监督为420。每条件1次预热＋3次独立冷缓存重复；各折取中位数后相加。所有表都是四个独立构建/部署批次的合计，不是一个最终模型的单次训练。", "",
-        "构建=公共廉价输入准备+专家profiling+选择器+最终收益森林训练。选择器/森林时间来自本轮串行构建；公共路径、真实专家和部署路径在此基准测量。公共输入包含整张原开发地图的反演、学生和无标签邻域特征，与原调用合同一致。排除模型/文件加载、审计I/O、独立校验和已存在基模型的训练成本；这是组件基准，不是新地图端到端计时。", "",
-        "旧iterative策略的30%/40%预算按原代码、原种子本轮重新运行，最终查询集、收益预测和调用名单必须逐点等于历史记录；没有优化它的参数或策略。其选择器时间也是本轮重测。新方法每轨迹只做一次专家查询，旧方法按原各轮顺序执行并复用轮间编码缓存；方法/折/重复之间缓存独立。", "",
-        "|事件|方法|预算|专家profiling代理ms|真实profiling ms|选择器ms|森林训练ms|公共准备ms|构建总ms|部署组件ms|",
+        "", "",
+        "", "",
+        "", "",
+        "",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
         text.append(f"|{r['event']}|{LABELS[r['method']]}|{r['budget']:.0%}|{r['profile_cost_ms']:.2f}|{r['expert_profile_ms']:.2f}|{r['acquisition_ms']:.2f}|{r['final_router_fit_ms']:.2f}|{r['build_common_input_ms']:.2f}|{r['build_components_ms']:.2f}|{r['deployment_components_ms']:.2f}|")
@@ -53,7 +53,7 @@ def lifecycle(out,config,records):
     for r in rows:
         if r["method"] in ("representative_shared","iterative_reference"):
             text.append(f"|{r['event']}|{LABELS[r['method']]}|{r['budget']:.0%}|"+"|".join(f"{r[f'total_M{m}_ratio_to_full']:.4f}" for m in config["lifetime_deployments"])+"|")
-    text += ["", "M表示相同四折部署工作量重复M次、每次冷启动。质量均值来自3个查询种子，而此处计时只用预先指定种子42；不能将计时种子的偶然质量当作3种子结论。更快但质量下降的方案不能认定成功。", ""]
+    text += ["", "", ""]
     (out/"生命周期成本.md").write_text("\n".join(text),encoding="utf-8")
 
 

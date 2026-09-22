@@ -144,30 +144,30 @@ def plot(out,config,stats,historical):
 
 def report(out,config,stats,historical,endpoints):
     text=["# 一次性共享成本代表性收益获取实验", "",
-        "仅构建期的查询集合变化；学生、专家、25维部署特征、64棵收益森林规格和原均值规划器冻结。选样没有gain warm start，没有bootstrap，没有未查询专家答案。每个可行轨迹只提交一次完整查询名单。", "",
+        "", "",
         f"模式={config['mode']}，事件={config['regions']}，外层折={config['fold_ids']}，查询种子={config['seeds']}。每个种子拼接各折输出后计算指标，再给种子间均值±样本SD(ddof=1)；不是折间SD或置信区间。", "",
-        "原10 km完整空间块、1 km缓冲和最终保留区边界保持不变。此前这些开发区已用于多轮探索，因此结果不构成全新独立验证。5%/10%预算低于首次组激活费，不可行；预算指共享费用比例，不是查询点数比例。", "",
+        "", "",
         "## 主方法预算曲线", "", "|事件|预算|实际成本比例|查询点比例|AUC|Brier|F1|Brier改善保留率|控制器ms|", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in (r for r in stats if r["method"] in ("representative_shared","full")):
         if r["status"]!="ok":
             text.append(f"|{r['event']}|{r['budget']:.0%}|0%|0%|不可行|不可行|不可行|NA|NA|")
         else:
             text.append(f"|{r['event']}|{r['budget']:.0%}|{r['actual_profile_fraction_mean']:.2%}|{r['queried_fraction_mean']:.2%}|{fmt(r,'auc',6)}|{fmt(r,'brier',6)}|{fmt(r,'f1',6)}|{fmt(r,'brier_retention',4)}|{fmt(r,'acquisition_ms',2)}|")
-    text += ["", "Brier保留率=(Brier学生−Brier当前)/(Brier学生−Brier完整路由)，不截断，也不替代原始指标。100%是公共完整监督参照，只拟合一次，不虚构3次独立重复。", "",
+    text += ["", "", "",
         "## 全部新对照和消融", "", "|事件|预算|方法|AUC|AP|Brier|F1|调用率|控制器ms|", "|---|---:|---|---:|---:|---:|---:|---:|---:|"]
     for r in sorted((r for r in stats if r["status"]=="ok"),key=lambda r:(r["event"],r["budget"],r["method"])):
         text.append(f"|{r['event']}|{r['budget']:.0%}|{LABELS[r['method']]}|{fmt(r,'auc',6)}|{fmt(r,'ap',6)}|{fmt(r,'brier',6)}|{fmt(r,'f1',6)}|{r['call_rate_mean']:.2%}|{fmt(r,'acquisition_ms',2)}|")
     if historical:
         text += ["", "## 30%/40%与上一轮的直接比较", "",
-            "相同学生/专家/外层划分/费用。旧Random有128行共享Q0，新Random没有warm start；协议差异明确保留。旧控制器ms来自上一轮串行测量；若执行实时基准，其中30%/40%迭代策略会按原代码重新执行并逐点核验，另报本轮计时。", "",
+            "", "",
             "|事件|预算|方法|AUC|Brier|Brier改善保留率|控制器ms|", "|---|---:|---|---:|---:|---:|---:|"]
         rows=[r for r in [*stats,*historical] if r["budget"] in (.3,.4) and r["method"] in ("representative_shared","random","spatial_random","iterative_reference","old_random")]
         for r in sorted(rows,key=lambda r:(r["event"],r["budget"],r["method"])):
             text.append(f"|{r['event']}|{r['budget']:.0%}|{LABELS[r['method']]}|{fmt(r,'auc',6)}|{fmt(r,'brier',6)}|{fmt(r,'brier_retention',4)}|{fmt(r,'acquisition_ms',2)}|")
     text += ["", "## 成本与解释边界", "",
-        "控制器计时包括稳健缩放、投影/分层、排序和组组合枚举，没有免费预计算复用；不含审计落盘。所有成本表为四折独立构建/部署的合计工作量。专家profiling代理、选择器实测和最终森林训练分项在summary.csv；真实专家执行、部署组件及M=1/5/10/50/100生命周期另见生命周期成本.md。", "",
-        "离散覆盖单元是固定近似；它不是连续k-center或完整facility-location目标。一次选样并不保证每个预算都恢复完整收益，也不保证覆盖分数越高，AUC/Brier就越好。外层成绩不反向选择投影维数、覆盖指数或预算。", "",
-        "完整逐点查询/预测、森林、选择日志和来源哈希保留在事件/折目录。verification.json核验一次查询、费用、空间隔离、覆盖目标、真实gain、森林重载及原均值规划器。", ""]
+        "", "",
+        "", "",
+        "", ""]
     (out/"实验报告.md").write_text("\n".join(text),encoding="utf-8")
 
 

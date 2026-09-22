@@ -199,7 +199,7 @@ def main():
     write_json(OUT/"base_training_times.json",training)
     find=lambda e,m,b:next(r for r in aggregated if (r["event"],r["method"],r["budget"])==(e,m,b))
     lines=["# 两目标地区重新分区与完整目标域重训", "",
-        "本轮改变适配区、收益监督区和最终留出区的整块分配规则，保留模型结构、训练设置、25 维收益特征和原均值路由。三个划分种子全部纳入，不按测试成绩替换区块或选择种子。", "",
+        "", "",
         "## 结果摘要", ""]
     conclusions=[]
     for event in EVENTS:
@@ -218,11 +218,11 @@ def main():
         lines += [f"- {EVENT_NAMES[event]}：Full Mean 在 {winners}/3 个划分的 Brier 优于学生，在 {auc_winners}/3 个划分的 AUC 优于学生。40% One-shot 在 {valid} 个保留率可定义的划分中，有 {retained} 个达到至少 95% 的平均 Brier 改善保留率。"]
     write_json(OUT/"conclusions.json",conclusions)
     lines += ["", "## 结论边界", "",
-        "重新分区解决了能登最明显的训练覆盖缺口：最终区未知波形组比例由 93.49% 降到 0%–3.29%，全量专家在三个新最终区的 Brier 均优于学生。能登 Full Mean 在其中两个划分产生正收益；这两个划分上，40% One-shot 分别保留 103.87% 和 96.21% 的 Brier 改善。第三个划分的 Full Mean 因共享组启动成本没有调用专家，保留率不定义，但 30%/40% One-shot 仍优于学生。", "",
-        "因此，能登支持“较少收益监督可以得到有用路由”，也部分支持 40% profiling 接近 Full；但不能写成三个划分都恢复完整路由收益。按三个划分等权平均，30% One-shot 的 AUC/Brier 为 0.7785/0.1994，优于 Full 的 0.7619/0.2068，但其平均专家调用率为 56.21%，高于 Full 的 23.30%，部署代价不同。", "",
-        "凯库拉不支持原来的收益保留主张：三个 Full Mean 都没有调用专家，因而 Full 与学生完全相同。30%/40% One-shot 仅产生约 1.18%/1.13% 的平均调用率，Brier 相对学生平均改善约 0.00036/0.00035；这只能视为很小的探索性变化，不能称为保留了完整路由收益。", "",
-        "代表性 one-shot 也没有稳定支配简单对照。能登 30% 时 Spatial Random 的平均 AUC/Brier 为 0.7833/0.1990，和 proposed 的 0.7785/0.1994 相当；40% 时各方法的 AUC、Brier 排序也不一致。因此，本轮最可靠的发现是区域划分与适配覆盖对结果有决定性影响，而不是当前 one-shot 选择规则已经稳定优于简单采样。", ""]
-    lines += ["", "以下均值±标准差：先在每个空间划分内平均三个查询种子，再对三个划分的均值等权汇总，标准差 ddof=1。学生、专家和 Full 每个划分只有一套模型。划分相互重叠，这些标准差描述划分敏感性，不是三个独立事件的不确定度。", ""]
+        "", "",
+        "", "",
+        "", "",
+        "", ""]
+    lines += ["", "", ""]
     for event in EVENTS:
         lines += [f"## {EVENT_NAMES[event]}：新划分主对照", ""]
         rows=[]
@@ -243,59 +243,59 @@ def main():
             rows.append([EVENT_NAMES[event],seed,s["n_samples"],fmt(s["positives"]/s["n_samples"],digits=2,percent=True),fmt(s["auc_mean"]),fmt(f["auc_mean"]),fmt(a["auc_mean"],a["auc_sd"]),
                 fmt(s["brier_mean"]),fmt(f["brier_mean"]),fmt(a["brier_mean"],a["brier_sd"]),fmt(a["brier_improvement_retained_mean"],a["brier_improvement_retained_sd"],2,True)])
     lines+=table(["地区","划分种子","测试数","测试正类比例","学生 AUC","Full AUC","40% AUC（查询均值±SD）","学生 Brier","Full Brier","40% Brier","40% 保留率"],rows)+[""]
-    lines += ["## 旧协议与新协议（测试位置不同）", "", "此表展示协议变化后的总体表现，不单独作为模型因果改进证据。原北部连续留出属于更强的地域外推，新方案主要检验有代表性适配覆盖下的独立区块泛化。", ""]
+    lines += ["## 旧协议与新协议（测试位置不同）", "", "", ""]
     lines+=table(["地区","方法","旧最终区 AUC","新 AUC","旧最终区 Brier","新 Brier"],[
         [EVENT_NAMES[r["event"]],NAMES[r["method"]]+(f" {r['budget']:.0%}" if r["method"]=="representative_shared" else ""),
          fmt(r["old_auc"]),fmt(r["new_auc"],r["new_auc_split_sd"]),fmt(r["old_brier"]),fmt(r["new_brier"],r["new_brier_split_sd"])] for r in oldnew])+[""]
-    lines += ["原内部验证参照如下。原路由数值来自内部空间折外预测，新数值来自每个新划分的最终区；它们可以用于观察量级，不能当作同一测试集上的配对改善。", ""]
+    lines += ["", ""]
     lines+=table(["地区","方法","原内部 AUC","新最终区 AUC","原内部 Brier","新最终区 Brier"],[
         [EVENT_NAMES[r["event"]],NAMES[r["method"]]+(f" {r['budget']:.0%}" if r["method"]=="representative_shared" else ""),
          fmt(r["previous_internal_auc"]),fmt(r["new_auc"],r["new_auc_split_sd"]),fmt(r["previous_internal_brier"]),fmt(r["new_brier"],r["new_brier_split_sd"])]
         for r in oldnew if r["method"] in ("full","representative_shared")])+[""]
     lines += ["## 新旧共同测试位置上的对照", "",
-        "交集在计分前仅按几何划分确定，两套对应模型都没有把这些位置用于训练或检查点选择。两套系统均用其已冻结的整图预测取交集计分。能登交集只有 1–2 个区块，不能据此推断整个原北部测试区都已恢复。", ""]
+        "", ""]
     lines+=table(["地区","新划分种子","共同样本/区块","旧 Full AUC","新 Full AUC","旧 Full Brier","新 Full Brier"],[
         [EVENT_NAMES[r["event"]],r["split_seed"],f"{r['n_common_rows']}/{r['n_common_blocks']}",fmt(r["old_auc"]),fmt(r["new_auc"]),fmt(r["old_brier"]),fmt(r["new_brier"])]
         for r in common_results if r["method"]=="full"])+[""]
     lines += ["## 实际优化样本的覆盖与空间划分", "",
-        "下表以实际 classifier_optimization 样本为参照，区别于只统计适配候选池。组覆盖表示至少存在同组优化样本，不代表该组监督数量充分，也不代表完整多变量分布一致。", ""]
+        "", ""]
     coverage=read(OUT/"optimization_coverage.json")
     lines+=table(["地区","划分","实际优化数","收益池数","最终区数","测试未知波形组比例","降雨超出优化范围","降雨 KS","缓冲剔除"],[
         [EVENT_NAMES[r["event"]],r["scheme"],r["optimization_rows"],r["gain_rows"],r["final_rows"],
          fmt(r["final_unseen_group_fraction"],digits=2,percent=True),fmt(r["final_precipitation_outside_fit_minmax"],digits=2,percent=True),
          fmt(r["precipitation_ks"],digits=3),fmt(r["buffered_out_fraction"],digits=2,percent=True)] for r in coverage])+["",
-        "能登小组 6 只有 285 个样本和 2 个原始区块，仍不能满足三个角色的充分覆盖；凯库拉划分 44 的小组 4 实际优化样本仅 5 个。这些少量组没有因覆盖不足被删掉。", "",
+        "", "",
         "![原划分与三个新划分](spatial_partitions.png)", ""]
     lines += ["## Full Mean 的零调用诊断", "",
-        "路由先要求单点预测收益大于 0.01，再要求同一波形组的总预测盈余足以支付共享冷启动编码成本。因此，存在大于 0.01 的位置并不保证该组被激活。下表中的收益均以 Brier 减少为正。", ""]
+        "", ""]
     lines+=table(["地区","划分","收益池真实收益均值","最终区全量专家真实收益","最终预测收益均值","预测 >0.01","Full 调用率","诊断"],[
         [EVENT_NAMES[r["event"]],r["split_seed"],fmt(r["gain_pool_observed_gain_mean"],digits=5),
          fmt(r["final_full_expert_gain_mean"],digits=5),fmt(r["final_predicted_gain_mean"],digits=5),
          fmt(r["final_fraction_predicted_above_001"],digits=2,percent=True),fmt(r["full_call_rate"],digits=2,percent=True),
          "组收益不足以支付启动成本" if r["positive_threshold_rows_but_no_group_activation"] else "已激活调用"] for r in router_diagnostics])+["",
-        "凯库拉三个划分分别仍有 6.89%、20.28%、11.41% 的位置预测收益超过 0.01，但没有任何波形组的总盈余通过共享固定成本约束。能登划分 44 同样如此。这是原均值规划器在新收益分布下的结果，未修改阈值或成本。", ""]
+        "", ""]
     lines += ["## 实际执行计时", "",
-        "CPU 2 线程，每个划分用查询种子 42（Full 固定 420），预热 1 次、重复 3 次、冷波形缓存。下面先对重复取中位数，再对三个划分汇总。实际只执行被查询/调用的专家位置，并与冻结完整专家输出逐点核对。", ""]
+        "", ""]
     lines+=table(["地区","方法/预算","选择器 ms","专家 profiling s","森林拟合 s","路由构建 s","部署 s","构建/Full"],[
         [EVENT_NAMES[r["event"]],NAMES[r["method"]]+(f" {r['budget']:.0%}" if r["method"]!="full" else ""),
          fmt(1000*r["controller_s_mean"],1000*r["controller_s_sd"],2),fmt(r["expert_profile_s_mean"],r["expert_profile_s_sd"],3),
          fmt(r["gain_fit_s_mean"],r["gain_fit_s_sd"],3),fmt(r["build_s_mean"],r["build_s_sd"],3),
          fmt(r["deployment_s_mean"],r["deployment_s_sd"],3),fmt(r["build_ratio_to_full_mean"],r["build_ratio_to_full_sd"],3)]
         for r in cost_summary if r["method"] in ("full","representative_shared")])+["",
-        "构建成本为选择器、实际专家 profiling 和最终森林拟合的增量成本，不包括所有方案共用的基模型训练、收益池廉价特征生成或模型加载。部署时间为组件中位数之和。预算分母为固定的共享组成本代理，不是样本数比例。", "",
-        "基模型训练耗时单列于 base_training_times.json；本轮多个独立目标模型在 GPU 上并发训练，训练墙钟时间不能当作隔离性能基准。CPU profiling/部署计时在全部训练进程结束后进行。生命周期 M=1/5/10/50/100 的逐划分增量费用见 lifecycle_by_split.csv。", "",
+        "", "",
+        "", "",
         "## 评价合同与审计", "",
-        "- 10 km 整块、1 km 缓冲；划分仅使用坐标、波形映射与 12 维静态特征，名义比例 60/20/20，缓冲后实际样本量分别报告。",
-        "- 三个空间种子 42/43/44；基模型训练种子始终 420，反演/专家/学生为 100/20/20 epochs。检查点只按适配池内原有 30% 选择集的 BCE 选取；源 Nepal 编码器冻结。",
-        "- 原 25 维廉价特征（包括 shared_group_fraction）、ExtraTrees 64 树、深度 6、叶节点至少 12 样本、收益阈值 0.01、分类阈值 p>0.5 均未改变。",
-        "- 每个划分保留原六种 one-shot 对照和 5/10/20/30/40/60% 成本预算、三个查询种子，再加 Full。两地三个划分共 654 条路由轨迹，含学生/专家共 666 条计分记录。",
-        "- 小预算若不足以支付任何波形组的启动成本，轨迹按原规则退回学生，不宣称已训练有效收益模型。逐轨迹 status、查询数和汇总可行性字段保留；曲线中的这类端点应按学生回退解释。",
-        "- 每个模型只使用该划分合法的训练标签；重复划分之间允许角色轮换。所有六套模型及全部最终预测冻结后才开始本轮最终计分，没有根据最终成绩重选划分或调参。",
-        "- 这是旧测试诊断后重新设计的探索性重复空间留出，不能称为从未查看过的确认性测试，也不是零样本目标域迁移。共享同一波形的区块可以跨角色；本实验没有评估完全未知台站/波形的泛化。",
-        "- Full 对学生的 Brier 改善非正时，保留率不定义；任一划分不定义时，不给出跨全部三划分的保留率均值。各划分分母和原始指标保留。",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
         "- 全量专家预测作为隐藏监督池；选样函数不读取收益真值。选样后仿真读取指定监督，并另行测量实际选中位置的冷缓存专家执行。",
         "- 原数据、原划分、原训练结果未覆盖。独立复核重建了选样、收益拟合、共享成本调用决策和评分。", "",
-        "完整原始记录见 all_metrics_by_split_query.csv；同划分查询波动见 within_split_summary.csv；跨划分汇总见 across_split_summary.csv。", "",
+        "", "",
         "![质量与 profiling 成本](quality_vs_cost.png)", ""]
     (OUT/"重新分区完整实验报告.md").write_text("\n".join(lines),encoding="utf-8")
 

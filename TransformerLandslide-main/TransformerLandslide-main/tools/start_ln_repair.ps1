@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $taskProject = Split-Path -Parent $PSScriptRoot
 $taskRun = Join-Path $taskProject 'checkpoints\nepal_ln_repair_20260920'
-$taskPython = 'D:\code\new-real\.venv\Scripts\python.exe'
+$taskPython = (Get-Command python -ErrorAction Stop).Source
 $taskPreflight = Join-Path $taskRun 'preflight.json'
 if (-not (Test-Path -LiteralPath $taskPreflight)) { throw 'Run run_ln_repair.py --preflight first.' }
 if ((Get-Content -LiteralPath $taskPreflight -Raw -Encoding UTF8 | ConvertFrom-Json).status -ne 'passed') {

@@ -21,7 +21,6 @@ import numpy as np
 
 PROJECT = Path(__file__).resolve().parents[1]
 TRANSFORMER = PROJECT / "TransformerLandslide-main/TransformerLandslide-main"
-SOURCE = Path("D:/code/new-real/Dataset/qgis_nepal_alignment/output/20260915T101710710098Z_compute")
 FEATURES = ["Est_m", "Nrt_m", "HC_m", "VC_m", "Slp_m", "Prc_m", "NDVI_m",
             "PGA_Usgs", "Sand_m", "Silt_m", "Clay_m", "Bdod_m"]
 CHANGED = [0, 1, 4, 5, 8, 9, 10]
@@ -372,7 +371,7 @@ def apply_update(root, source, metadata, plans, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=SOURCE)
+    parser.add_argument("--source", type=Path, required=True, help="Local QGIS release directory")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     root, source = (PROJECT / "Dataset").resolve(), args.source.resolve()

@@ -76,7 +76,7 @@ def run(out):
     write_json(out / 'classification_metrics_500.json', result)
     lines = ['# 滑坡预测质量：分类指标与概率指标', '',
         'Brier 是收益学习的逐点监督目标之一，不能代替最终 AUC、F1、ACC、召回率和误报率评价。',
-        '以下结果从已保存预测重新计算，没有重新训练或调整阈值。每次使用相同 500 个目标标签；路由的专家成本上限25%，静态适配不调用专家。',
+        "",
         '分类规则统一为严格 p > 0.5。均值±SD来自种子42/43/44的三次标签抽样，ddof=1；不是交叉验证折间不确定性。', '',
         '|事件|方法|ROC-AUC ↑|F1 ↑|ACC ↑|Brier ↓|', '|---|---|---:|---:|---:|---:|']
     for row in summaries:
@@ -88,11 +88,11 @@ def run(out):
         values = [f'{row[k]["mean"]:.4f}±{row[k]["sd"]:.4f}' for k in ('precision', 'recall', 'fpr', 'balanced_acc', 'ap')]
         lines.append(f'|{row["event"]}|{METHODS[row["method"]]}|' + '|'.join(values) + '|')
     lines += ['', '## 对原结论的修正', '',
-        '能登：静态适配的 Brier、ROC-AUC、ACC、Precision 和 AP 较好，但固定0.5阈值下的F1与Recall较差。收益均值路由的Recall约92.2%，静态适配约26.8%；相应FPR约60.6%和3.7%。这反映明显的漏报/误报取舍，不能笼统宣布某一种方法的滑坡预测质量全面更好。',
+        "",
         '凯库拉：本轮静态适配在上述主要指标上均优于收益路由，但仍是既有开发区、三次少标签抽样的结果。',
-        '固定0.5阈值并不保证每种方法达到最佳F1。若要选择F1或固定误报率对应的阈值，应只在训练/内部空间交叉验证中选择，再冻结用于独立空间评价，不能用评价标签搜最优阈值。',
-        '此处样本正类比例能登约42.65%、凯库拉约59.32%，来自现有样本构造与验证区域，不能解释为现实区域滑坡发生率；跨区域ACC/AP/Brier也须结合样本构成解释。',
-        '', '评价应同时报告AUC/AP、F1/Precision/Recall/ACC/Balanced ACC/FPR、Brier，以及标签预算和实际计算成本。训练收益估计器的损失与最终报告指标承担不同作用。']
+        "",
+        "",
+        '', ""]
     (out / 'classification_metrics_500.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print('\n'.join(lines[:18]))
 

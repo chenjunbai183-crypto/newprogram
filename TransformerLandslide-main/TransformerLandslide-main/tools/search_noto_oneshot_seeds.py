@@ -310,9 +310,9 @@ def finish(out,protocol):
             for key in ("auc","brier","f1","call_rate"):
                 assert reproduction[key]==original[key]
     lines=["# 能登 One-shot 查询种子 0–1000 寻优", "",
-        "搜索对象：One-shot 30% 和 40%，校准成本权重＋从收益森林移除 shared_group_fraction。只改变查询采样种子；森林种子固定 420，空间划分固定 42/43/44，基础模型不重训。", "",
-        "每个预算独立按三个最终保留区的等权平均 AUC 降序排序，AUC 相同按平均 Brier 升序，再按平均 F1 降序、种子升序。统计为三个空间划分的均值±样本标准差（ddof=1）。", "",
-        "这些是使用最终保留区筛选出的 best-of-1001 探索性结果，存在选择偏差，不是独立泛化成绩。全部 6006 条结果一并保留。每个候选的 λ 仍仅使用自身查询集 Q 的开发空间 OOF 选择。专家概率复用冻结输出，未重复进行波形推理或新的耗时测试。", ""]
+        "", "",
+        "", "",
+        "", ""]
     for budget in protocol["budgets"]:
         lines += [f"## {budget:.0%} profiling 预算：前五名", ""]
         lines += table(["排名","查询种子","AUC","Brier","F1","调用率","零调用划分"],[
@@ -325,7 +325,7 @@ def finish(out,protocol):
         [f'{r["budget"]:.0%}',r["rank"],r["seed"],r["split_seed"],f'{r["auc"]:.6f}',f'{r["brier"]:.6f}',
          f'{r["call_rate"]:.2%}',"纯学生" if r["policy_kind"]=="student" else f'{r["alpha"]:g}']
         for r in top_splits.sort_values(["budget","rank","split_seed"]).to_dict("records")])
-    lines += ["", "完整排序见 all_seeds_ranked.csv；所有逐划分结果见 all_split_results.csv；最优模型、查询位置、调用计划和预测见 winner_artifacts。"]
+    lines += ["", ""]
     (out/"能登种子寻优前五名.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     check(out)
     write(out/"completion.json",dict(status="complete",completed_utc=now(),seed_jobs=1001,split_evaluations=6006,

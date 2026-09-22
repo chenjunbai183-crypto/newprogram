@@ -1,1519 +1,910 @@
 {
-  "snapshot_date": "2026-09-22",
-  "source_project": "newprogram",
-  "scope": "Source code, configuration and documentation only; no datasets or experiment artifacts",
+  "snapshot_date": "2026-09-23",
+  "scope": "Sanitized source, configuration templates and tests only",
   "files": [
     {
+      "path": ".gitattributes",
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "272b5df8c95b324c22ebfd17ef61e5a4d2f301235abb445e0f0ad8fb76f8f34e"
+    },
+    {
       "path": "MLP-PINN/.gitignore",
-      "bytes": 75,
-      "sha256": "f28f5bb87836d00245d48100f003905babb2966b72fce78bf127f29ae65772c7",
-      "source_sha256": "f28f5bb87836d00245d48100f003905babb2966b72fce78bf127f29ae65772c7",
-      "notebook_outputs_cleared": false
+      "sha256": "2d59e56a6042ccbbdcda01c27e70426479a8377627fa08cccd5c45513f5aa3bb"
     },
     {
       "path": "MLP-PINN/LICENSE",
-      "bytes": 7169,
-      "sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328",
-      "source_sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328",
-      "notebook_outputs_cleared": false
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
     },
     {
       "path": "MLP-PINN/README.md",
-      "bytes": 4851,
-      "sha256": "942ddb837768262733aac9cf106abba678c9643c8168296c91b713d87e324772",
-      "source_sha256": "942ddb837768262733aac9cf106abba678c9643c8168296c91b713d87e324772",
-      "notebook_outputs_cleared": false
+      "sha256": "f47e96ca630c46368f60d127d5c85d5eaddfc7247bded98e53e6b03b0e36dc6a"
     },
     {
       "path": "MLP-PINN/mlp_pinn/__init__.py",
-      "bytes": 571,
-      "sha256": "107db3ecac79ede25577c046e55a7273efcfab3d53e861ff9847e15e5bdbe359",
-      "source_sha256": "107db3ecac79ede25577c046e55a7273efcfab3d53e861ff9847e15e5bdbe359",
-      "notebook_outputs_cleared": false
+      "sha256": "c0c767e597be9af99ddf572ec0e9f733cb16beb2cb715a8ab1a4a301bb1cf750"
     },
     {
       "path": "MLP-PINN/mlp_pinn/__main__.py",
-      "bytes": 1564,
-      "sha256": "d13aee08bb9783559a26efa642428ac57d1cfbc4e46382c9a93c762276f6008d",
-      "source_sha256": "d13aee08bb9783559a26efa642428ac57d1cfbc4e46382c9a93c762276f6008d",
-      "notebook_outputs_cleared": false
+      "sha256": "086b9dfadd9e64dd7553fc9327bac2db898066bdc18b66baa53404eec3ac6031"
     },
     {
       "path": "MLP-PINN/mlp_pinn/data.py",
-      "bytes": 9351,
-      "sha256": "16361d717d6ac36d5cd7c356e14fe8867acec2e931c987840a663a27885b9152",
-      "source_sha256": "16361d717d6ac36d5cd7c356e14fe8867acec2e931c987840a663a27885b9152",
-      "notebook_outputs_cleared": false
+      "sha256": "29abfed25371e4d66c0cfef5dcd08c96c489c858240df15954ad215f65a3b8ab"
     },
     {
       "path": "MLP-PINN/mlp_pinn/health.py",
-      "bytes": 2937,
-      "sha256": "f94c90fd9c7a6192566c39b526b6d7e6bdc84cd1a56c9057418886d0857ceb32",
-      "source_sha256": "f94c90fd9c7a6192566c39b526b6d7e6bdc84cd1a56c9057418886d0857ceb32",
-      "notebook_outputs_cleared": false
+      "sha256": "f94c90fd9c7a6192566c39b526b6d7e6bdc84cd1a56c9057418886d0857ceb32"
     },
     {
       "path": "MLP-PINN/mlp_pinn/inversion.py",
-      "bytes": 21918,
-      "sha256": "6979668b593c50e3512a8553c14385010915857182d08370f4d6041281622959",
-      "source_sha256": "6979668b593c50e3512a8553c14385010915857182d08370f4d6041281622959",
-      "notebook_outputs_cleared": false
+      "sha256": "db9ae7c945899f04d9ea48eee646f2458227db0d92dce4bcaeb293bbbd283b9f"
     },
     {
       "path": "MLP-PINN/mlp_pinn/model.py",
-      "bytes": 7433,
-      "sha256": "d430ccb02a2671b8d265d4ca4fe4ae5814ed5b39ae1a95e936aa2dc4d41ed155",
-      "source_sha256": "d430ccb02a2671b8d265d4ca4fe4ae5814ed5b39ae1a95e936aa2dc4d41ed155",
-      "notebook_outputs_cleared": false
+      "sha256": "244ab1f56ea77e9a061b6ac38bf9200d33195850d7041c0dcf5b7ec4b06f84f4"
     },
     {
       "path": "MLP-PINN/pyproject.toml",
-      "bytes": 553,
-      "sha256": "d3e28b5787397bd7c9ba77464b9cb511277e9e3b3e1bb6be1e12ed4f54b28998",
-      "source_sha256": "d3e28b5787397bd7c9ba77464b9cb511277e9e3b3e1bb6be1e12ed4f54b28998",
-      "notebook_outputs_cleared": false
+      "sha256": "89556fd67895f81f6f97b926900d3ebc7d7941f62635c2fea252478af5d14336"
     },
     {
-      "path": "README_数据对齐与实验.md",
-      "bytes": 14436,
-      "sha256": "4d5c5cb5b56c23a25984347e05d977d78bba155a0a970f82ee6efdd4b0f6eb7a",
-      "source_sha256": "4d5c5cb5b56c23a25984347e05d977d78bba155a0a970f82ee6efdd4b0f6eb7a",
-      "notebook_outputs_cleared": false
+      "path": "README.md",
+      "sha256": "15887c134b4ffde785fe88384fe0e29876c7654a886d119b2a0090a5ae1d129a"
     },
     {
       "path": "TransformerLandslide-main/README.md",
-      "bytes": 574,
-      "sha256": "a1954dbdf71d01aeb1064e975005ab623dc4d9ff98507ad26f9801c5745c0526",
-      "source_sha256": "a1954dbdf71d01aeb1064e975005ab623dc4d9ff98507ad26f9801c5745c0526",
-      "notebook_outputs_cleared": false
+      "sha256": "2d6ab0a9dd735f2f1c09cb123f386e18d51ceac64f509738b4913cd98541eb7a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/.gitignore",
-      "bytes": 133,
-      "sha256": "e3a25680678dc3dcb27ed7119b4238ac143af6e032be3fa05d656774dbb6c35a",
-      "source_sha256": "e3a25680678dc3dcb27ed7119b4238ac143af6e032be3fa05d656774dbb6c35a",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/ACTIVE_GAIN_ACQUISITION.md",
-      "bytes": 7720,
-      "sha256": "a37427b7594014ff7816fdf99198c00fcc9e52e090142de119d6b35c34c06d7b",
-      "source_sha256": "a37427b7594014ff7816fdf99198c00fcc9e52e090142de119d6b35c34c06d7b",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/COMPUTATION_GAIN.md",
-      "bytes": 7159,
-      "sha256": "01a0bb684c897579d291f26f5029f9f3f0c45834420193166663cd2c4c80e880",
-      "source_sha256": "01a0bb684c897579d291f26f5029f9f3f0c45834420193166663cd2c4c80e880",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/CROSS_EVENT_DIAGNOSTICS.md",
-      "bytes": 2094,
-      "sha256": "a6714628218f770c9a91fcbdec43a719d177471a60b82083a71705801ed39a9c",
-      "source_sha256": "a6714628218f770c9a91fcbdec43a719d177471a60b82083a71705801ed39a9c",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/CROSS_EVENT_EVALUATION.md",
-      "bytes": 2696,
-      "sha256": "61349779699d6bccf2fc419aa6e6ba46422b59606bae86000381de0b846aa5cc",
-      "source_sha256": "61349779699d6bccf2fc419aa6e6ba46422b59606bae86000381de0b846aa5cc",
-      "notebook_outputs_cleared": false
+      "sha256": "e5e1271412887ede2abb72993db116a400b0be0a6b42d88fc3becee2862729d4"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/DATASET_INTEGRATION.md",
-      "bytes": 7608,
-      "sha256": "046309763edc3235213b0803d81bf8745ed6da44ffed22e52960eac22eaea0ec",
-      "source_sha256": "046309763edc3235213b0803d81bf8745ed6da44ffed22e52960eac22eaea0ec",
-      "notebook_outputs_cleared": false
+      "sha256": "0a4f96a2deba3dd89ddd650f534d15f6e9c1b11ebee6f319c660ac5337f6d90f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/EvalBenchmark.ipynb",
-      "bytes": 6088,
-      "sha256": "2b4f0f9e4d2cb899dd34ad8ba60826ac52b247927a709bd7fd4f4c0ac307a2b1",
-      "source_sha256": "2b4f0f9e4d2cb899dd34ad8ba60826ac52b247927a709bd7fd4f4c0ac307a2b1",
-      "notebook_outputs_cleared": true
+      "sha256": "eaf3694835a388782264ccf743510039ebf5b3974d1a2717eb5727af595f7920"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/ExplainModels.ipynb",
-      "bytes": 3553,
-      "sha256": "44a0925c2229454d7e51613e275f11846621a2039412e91536d4b06204fcf264",
-      "source_sha256": "44a0925c2229454d7e51613e275f11846621a2039412e91536d4b06204fcf264",
-      "notebook_outputs_cleared": true
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/FULL_TRANSFER_REPLICATION.md",
-      "bytes": 4272,
-      "sha256": "14d83506fb088788ce0f554d5f1a12cfbd0de66813ebc17efcc347e5005d7eb3",
-      "source_sha256": "14d83506fb088788ce0f554d5f1a12cfbd0de66813ebc17efcc347e5005d7eb3",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/HARM_TWO_STAGE.md",
-      "bytes": 10352,
-      "sha256": "0236628ab42dbb5a30895e757500829b32a59c3c712a9ba7fc7ab97803767b69",
-      "source_sha256": "0236628ab42dbb5a30895e757500829b32a59c3c712a9ba7fc7ab97803767b69",
-      "notebook_outputs_cleared": false
+      "sha256": "2290774c580f8fb3e2b36288ddfe8a4f050d8236b0494e381796696f57a83306"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/LICENSE",
-      "bytes": 1068,
-      "sha256": "6d2691a3bdf3736d60871500608c45c4de26ed8f93525237c87877ac3453b505",
-      "source_sha256": "6d2691a3bdf3736d60871500608c45c4de26ed8f93525237c87877ac3453b505",
-      "notebook_outputs_cleared": false
+      "sha256": "6d2691a3bdf3736d60871500608c45c4de26ed8f93525237c87877ac3453b505"
     },
     {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/MIGRATION_REPORT.md",
-      "bytes": 6089,
-      "sha256": "5d7596ba61a122a124d90062fd3186cb5a52a752f670b6a81b56cb136b01011e",
-      "source_sha256": "5d7596ba61a122a124d90062fd3186cb5a52a752f670b6a81b56cb136b01011e",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/ONE_SHOT_GAIN_PROFILING.md",
-      "bytes": 7295,
-      "sha256": "845ff8453225edc0b8bc96692e5e9af69c34a76fe73678ead1532fc1ad8d37fa",
-      "source_sha256": "845ff8453225edc0b8bc96692e5e9af69c34a76fe73678ead1532fc1ad8d37fa",
-      "notebook_outputs_cleared": false
+      "path": "TransformerLandslide-main/TransformerLandslide-main/PAPER_EXPERIMENTS.md",
+      "sha256": "2e45ae6eb30b1acf597452915adc71bbee1f2cd9bf39ce2d426127ef37443c85"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/PARAMETER_SYSTEM.md",
-      "bytes": 10118,
-      "sha256": "2f7c75aa6a64a87e30377adb62c7aaa79f7be547916caff0731aaa4ab9a0ca5c",
-      "source_sha256": "2f7c75aa6a64a87e30377adb62c7aaa79f7be547916caff0731aaa4ab9a0ca5c",
-      "notebook_outputs_cleared": false
+      "sha256": "ae0cff052914f1c9c87c12484de06884c6adc0aa16ac9a4fbd4192e26ea86837"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/PlotExplanations.ipynb",
-      "bytes": 3791,
-      "sha256": "661cdab07f7708b32ed64ea82f3742d942208a5d06501d5512aeb493f61d0178",
-      "source_sha256": "661cdab07f7708b32ed64ea82f3742d942208a5d06501d5512aeb493f61d0178",
-      "notebook_outputs_cleared": true
+      "sha256": "e0633fd9eb2b46b280674d187b36377942e1ba6a8e31229a27b73fcb9fcb71b8"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/README.md",
-      "bytes": 12728,
-      "sha256": "34bbd44e125aad5a078dea64dd8b60eadb6d91568c1de94a587e98c5b6b44af4",
-      "source_sha256": "34bbd44e125aad5a078dea64dd8b60eadb6d91568c1de94a587e98c5b6b44af4",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/STRUCTURED_ROUTING.md",
-      "bytes": 11388,
-      "sha256": "701ccde1e9c08368e1affdbfd8ebc50d57047e845dea71ad73b8dcdfa3a3cdcb",
-      "source_sha256": "701ccde1e9c08368e1affdbfd8ebc50d57047e845dea71ad73b8dcdfa3a3cdcb",
-      "notebook_outputs_cleared": false
+      "sha256": "45101c68bb6333f36be65dda155cc3e787435dcf191e6d2cccdcd3f5ffc40029"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/SizeEvaluation.ipynb",
-      "bytes": 4241,
-      "sha256": "a9709ca197fd3ed3a58992adc79b014d83170c9b3a749291fe737b602020f17c",
-      "source_sha256": "a9709ca197fd3ed3a58992adc79b014d83170c9b3a749291fe737b602020f17c",
-      "notebook_outputs_cleared": true
+      "sha256": "837b30bdd297934ba2ced5ae6382235892c0ea5884a930b5eaa55c787f2719c2"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/StatiModels.ipynb",
-      "bytes": 3644,
-      "sha256": "2a2b58719c3242bffb228cff7113e0a7c8ba39a9a25fdce32001afbe36cd0473",
-      "source_sha256": "2a2b58719c3242bffb228cff7113e0a7c8ba39a9a25fdce32001afbe36cd0473",
-      "notebook_outputs_cleared": true
+      "sha256": "d2b236dc3f5caf4565e3807c31d6705eeac66af151cbbb4fbe9b120f9a0af472"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/TransformerModels.ipynb",
-      "bytes": 3686,
-      "sha256": "c135cf9c62e96644eda0b8ab71aee55bf3832a6bbd3a7d02f02eace974d995f2",
-      "source_sha256": "c135cf9c62e96644eda0b8ab71aee55bf3832a6bbd3a7d02f02eace974d995f2",
-      "notebook_outputs_cleared": true
+      "sha256": "82939e14e3ea4abbd69204691ffdff4dea02fbeec8843fd84cf9bed79c88a076"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/active_gain_20260921.json",
-      "bytes": 1254,
-      "sha256": "9b47cf2a0af7517fa14df1a5ca1e147af3e99694a555af8baf82bc4268972e34",
-      "source_sha256": "9b47cf2a0af7517fa14df1a5ca1e147af3e99694a555af8baf82bc4268972e34",
-      "notebook_outputs_cleared": false
+      "sha256": "99b41989e78eb0cebc423a434c5b332bac247f1d33bf860997a67e827cff0152"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/computation_gain_20260921.json",
-      "bytes": 1327,
-      "sha256": "85b92440b3f19c5eaaeef73ea99819f7707bd065a47c6c1f3cff9604e98e68cf",
-      "source_sha256": "85b92440b3f19c5eaaeef73ea99819f7707bd065a47c6c1f3cff9604e98e68cf",
-      "notebook_outputs_cleared": false
+      "sha256": "670c811820b50b21760d9b91f7c688ad707a4bb85b526cf0e2f8c96bd1626a55"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/cross_event_aligned_20260915.json",
-      "bytes": 466,
-      "sha256": "bbffa3c46659882e6aaf618802c76c636dea0c1534ec4e0c2780ddf3f4b95cf8",
-      "source_sha256": "bbffa3c46659882e6aaf618802c76c636dea0c1534ec4e0c2780ddf3f4b95cf8",
-      "notebook_outputs_cleared": false
+      "sha256": "d3937e2cab8d50b4b06069e0d7c18798a33c2f9fa670853a8ed67be3c64fdacb"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/cross_event_frozen_20260915.json",
-      "bytes": 393,
-      "sha256": "032bbb8c47aa95cccbeeab4c766216d933a0783f23bc61c3e90d98679f540d0d",
-      "source_sha256": "032bbb8c47aa95cccbeeab4c766216d933a0783f23bc61c3e90d98679f540d0d",
-      "notebook_outputs_cleared": false
+      "sha256": "a1a54ab4b207ee3fb5b92d1e2f8f7918331dce77f6914f3e163170b453c2d935"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/Kaikōura_assisted.json",
-      "bytes": 2194,
-      "sha256": "df79bd8b67dc1bcf68eeb6d28102d5979daa21d68943e638ecec68b73c01c397",
-      "source_sha256": "df79bd8b67dc1bcf68eeb6d28102d5979daa21d68943e638ecec68b73c01c397",
-      "notebook_outputs_cleared": false
+      "sha256": "04ee7b94334faddced13702fd221f144475a0416d12f18198d8896bb1ebfe541"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/Kaikōura_baseline.json",
-      "bytes": 2020,
-      "sha256": "4abd86c6a077ae13e2271b82b8919a626baf1f4d6ca49ad17bfdd48ed1cc9c55",
-      "source_sha256": "4abd86c6a077ae13e2271b82b8919a626baf1f4d6ca49ad17bfdd48ed1cc9c55",
-      "notebook_outputs_cleared": false
+      "sha256": "36df81ddc01403de3535c7c88886971c4e62a1d2d77c6ba64a843543039cc2c4"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/Kaikōura_system.json",
-      "bytes": 950,
-      "sha256": "40bac4497cf554b62b2df5db757485378d856e075d06768dc58f0392ae161e74",
-      "source_sha256": "40bac4497cf554b62b2df5db757485378d856e075d06768dc58f0392ae161e74",
-      "notebook_outputs_cleared": false
+      "sha256": "cbb4f7128de0da2ce75745e49654b1f8d672b64067b3dc66806275d9c9d57e01"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/Nepal_assisted.json",
-      "bytes": 2161,
-      "sha256": "c2d590ffa9307622a0fc41e41a4a48c96c651e71c239a10051d935d55d5c4237",
-      "source_sha256": "c2d590ffa9307622a0fc41e41a4a48c96c651e71c239a10051d935d55d5c4237",
-      "notebook_outputs_cleared": false
+      "sha256": "054e469b0bfa3439758829b0f8e6dd0b41f4ac0bc8914cc79d06dcc04aef7db2"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/Nepal_baseline.json",
-      "bytes": 1991,
-      "sha256": "ed33576ef26eb395e96fc1992b7b38115916c390bf85be113f5aa5e9afa02983",
-      "source_sha256": "ed33576ef26eb395e96fc1992b7b38115916c390bf85be113f5aa5e9afa02983",
-      "notebook_outputs_cleared": false
+      "sha256": "adec2614acc819db45e377b3cfb5bc5f65851c85e576526702462f5be38e753b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/Nepal_system.json",
-      "bytes": 934,
-      "sha256": "87ce3c847bdc9685aff979270db539f4475d28a94ea3f078356b3dc291def6ba",
-      "source_sha256": "87ce3c847bdc9685aff979270db539f4475d28a94ea3f078356b3dc291def6ba",
-      "notebook_outputs_cleared": false
+      "sha256": "4cbbc81a516b669229fb4b3dac98c2ffb10c6caeeea5ce4323c120ceaf87f446"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/noto_assisted.json",
-      "bytes": 2159,
-      "sha256": "901db3e9842568c8bd6330f6a59f91d60f58d8f9e182c54573e7656fbf5f090a",
-      "source_sha256": "901db3e9842568c8bd6330f6a59f91d60f58d8f9e182c54573e7656fbf5f090a",
-      "notebook_outputs_cleared": false
+      "sha256": "686b893fd8dedf8e1880d25bf2a9278bd72c5497e60d4fee5ecc06991e4af2fd"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/noto_baseline.json",
-      "bytes": 1990,
-      "sha256": "a56a3e70bb1e0daa60a0998393b44f65bf16cbd31bffa1698f6b20fcbd795b88",
-      "source_sha256": "a56a3e70bb1e0daa60a0998393b44f65bf16cbd31bffa1698f6b20fcbd795b88",
-      "notebook_outputs_cleared": false
+      "sha256": "5a6db30a0d23027cc877890c0d56d0fcde9b852f21a9d159f46a0db3d226c970"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets/noto_system.json",
-      "bytes": 930,
-      "sha256": "f961f2de52085a88dab96379c6715f19d638acf4c0087ea133013b0931a41ef8",
-      "source_sha256": "f961f2de52085a88dab96379c6715f19d638acf4c0087ea133013b0931a41ef8",
-      "notebook_outputs_cleared": false
+      "sha256": "c888cac7e68df49a1f03611b28fa0ff2596990a2627746abd52229c8c47b7a1e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/Kaikōura_assisted.json",
-      "bytes": 2230,
-      "sha256": "39ea19688aeeb277758f4bf92bb55ceb9ef6d7f709b823575f9d60d23d3489cc",
-      "source_sha256": "39ea19688aeeb277758f4bf92bb55ceb9ef6d7f709b823575f9d60d23d3489cc",
-      "notebook_outputs_cleared": false
+      "sha256": "d53d3889441892a4da68dcb9c01569a6786e56fbca05389e0f061829e652a38a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/Kaikōura_baseline.json",
-      "bytes": 2039,
-      "sha256": "7423b86ee308846db611e9dcb19d0789d1b0bc7b07e54c1db75ae3a81d2d522f",
-      "source_sha256": "7423b86ee308846db611e9dcb19d0789d1b0bc7b07e54c1db75ae3a81d2d522f",
-      "notebook_outputs_cleared": false
+      "sha256": "d0c92ef05ac07fb35efa9e53a30fe5945b06ea949a0107a6e650f995e662baa6"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/Kaikōura_system.json",
-      "bytes": 1052,
-      "sha256": "da2325d3637316afad818a6243a4b8fef2a5c13bac01fc1596846f5232340f91",
-      "source_sha256": "da2325d3637316afad818a6243a4b8fef2a5c13bac01fc1596846f5232340f91",
-      "notebook_outputs_cleared": false
+      "sha256": "aa460ecc02501da60144557a6aea60777d2f6a1b288e0a40f53854a4bb709132"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/Nepal_assisted.json",
-      "bytes": 2197,
-      "sha256": "49dbd4c661bff8944d15df0fbe6b0292d2d0e4139051324153fbe09321e06f4c",
-      "source_sha256": "49dbd4c661bff8944d15df0fbe6b0292d2d0e4139051324153fbe09321e06f4c",
-      "notebook_outputs_cleared": false
+      "sha256": "4456a988adc8218d34519e37dad58a64e2263893bfd3f211708df7a0cc26b493"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/Nepal_baseline.json",
-      "bytes": 2010,
-      "sha256": "2206bf1e1c42873e85a0dd151c05102977704ce28ce3f16749b807f0d40c3d98",
-      "source_sha256": "2206bf1e1c42873e85a0dd151c05102977704ce28ce3f16749b807f0d40c3d98",
-      "notebook_outputs_cleared": false
+      "sha256": "c69379cca072dfa125a5a9bd36d1fbd8cc05b7231f2dbe7fe579f353f1b0ed0f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/Nepal_system.json",
-      "bytes": 1036,
-      "sha256": "f6df0c89681b35e2136ed04c3df041e024c97b8ce0be23e1640e6ca0419d1517",
-      "source_sha256": "f6df0c89681b35e2136ed04c3df041e024c97b8ce0be23e1640e6ca0419d1517",
-      "notebook_outputs_cleared": false
+      "sha256": "f43103fb32efb3bd35cdd7143a9e77506c5a58c59c1ffb76f86985e5dfe9c3c1"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/noto_assisted.json",
-      "bytes": 2195,
-      "sha256": "6e58b9939f9f10fe6fd19d33e0b7428a597e8d937bbaa333df46897fda78e48c",
-      "source_sha256": "6e58b9939f9f10fe6fd19d33e0b7428a597e8d937bbaa333df46897fda78e48c",
-      "notebook_outputs_cleared": false
+      "sha256": "20e2ca885bf849b1318edd6ea3b130361889efe427a4e65125db0ce78393e178"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/noto_baseline.json",
-      "bytes": 2009,
-      "sha256": "a5bbf7450b7804b2df5ab2908133a3baff5e63d0381813a6ab46f7a2e7cb10ae",
-      "source_sha256": "a5bbf7450b7804b2df5ab2908133a3baff5e63d0381813a6ab46f7a2e7cb10ae",
-      "notebook_outputs_cleared": false
+      "sha256": "276be18089eaa185c1a0a68c74df6b4de0fef4100b565d249594ed8912eac21d"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/datasets_aligned_20260915/noto_system.json",
-      "bytes": 1032,
-      "sha256": "79fc5758948db61855844917f03e6ba79295b7d72aa9e6b8f0fd74374b80888a",
-      "source_sha256": "79fc5758948db61855844917f03e6ba79295b7d72aa9e6b8f0fd74374b80888a",
-      "notebook_outputs_cleared": false
+      "sha256": "e70dfba4554e4928fffd3a7ee1c9ebfc7af556d855e69feae65b746d5928d213"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/final_holdout_gain_20260921.json",
-      "bytes": 1805,
-      "sha256": "977d9600692dc23da81d12e808a18abcb721974269ceeb9c1ff91f081bf372a9",
-      "source_sha256": "977d9600692dc23da81d12e808a18abcb721974269ceeb9c1ff91f081bf372a9",
-      "notebook_outputs_cleared": false
+      "sha256": "f78f94c46d2739e5e8fca8dacc92f5dc72de071e7e1ca2d1f70dcc32e60f173f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/full_transfer_mean_20260921.json",
-      "bytes": 1239,
-      "sha256": "896ba9d3ad958d476996b39e816461fba65ae4dea48e6c45e6278285833a86c9",
-      "source_sha256": "896ba9d3ad958d476996b39e816461fba65ae4dea48e6c45e6278285833a86c9",
-      "notebook_outputs_cleared": false
+      "sha256": "ef2e0ff8e6f6b9fee625a942ffa062aafc4ca64a53213aca827997166407bf3b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/harm_two_stage_20260921.json",
-      "bytes": 1530,
-      "sha256": "2dc6e4745d886028e675183a9f6789474711bf542b495580508b5a3793868c85",
-      "source_sha256": "2dc6e4745d886028e675183a9f6789474711bf542b495580508b5a3793868c85",
-      "notebook_outputs_cleared": false
+      "sha256": "1b0186117911c7119572510d5f4e85d64dc05bfa0ff91bb5ec2c900980f8f2e8"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/ln_repair_20260920.json",
-      "bytes": 1040,
-      "sha256": "a1f53fe40998fec2d3ebd2f42581876263354bdcb0b2735959f65f1a52819cdc",
-      "source_sha256": "a1f53fe40998fec2d3ebd2f42581876263354bdcb0b2735959f65f1a52819cdc",
-      "notebook_outputs_cleared": false
+      "sha256": "a9b145833c241bb2bc0819c2308bfc191fcbbc06845ea6c57e3c1137c811f380"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/normalization_20260919.json",
-      "bytes": 319,
-      "sha256": "c91fbae63deca9cebd690328dac7d7b64d7d44d290d1ca872a29150c0c207eee",
-      "source_sha256": "c91fbae63deca9cebd690328dac7d7b64d7d44d290d1ca872a29150c0c207eee",
-      "notebook_outputs_cleared": false
+      "sha256": "dafb5c2c60c94ba0aa0b4657cff21e88bfe456d3cc7bd503a8e85d5c9dcf78d8"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/one_shot_gain_20260921.json",
-      "bytes": 1395,
-      "sha256": "8a7cc69b7be0ed2a53a9c7e5591cb7dd18dd08d7a8bbf41e00624d704b64c174",
-      "source_sha256": "8a7cc69b7be0ed2a53a9c7e5591cb7dd18dd08d7a8bbf41e00624d704b64c174",
-      "notebook_outputs_cleared": false
+      "sha256": "cf68788ad92aef52d277ae5cde5b50744aefa24414326de769374b67eb485179"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/original_student_gain_20260921.json",
-      "bytes": 874,
-      "sha256": "d2b68aaa4752435707c4590aa83825c25de6143d094d2165e4bbde2d0bdd1af5",
-      "source_sha256": "d2b68aaa4752435707c4590aa83825c25de6143d094d2165e4bbde2d0bdd1af5",
-      "notebook_outputs_cleared": false
+      "sha256": "8d37b1b9eb5779b7caffd93266caadf360c067f295ecb01823973e1f02c9ca99"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/params.json",
-      "bytes": 1565,
-      "sha256": "1e156a228275337f1d983f44dc8287315785a1d1b1bc194823a0c62a2c322535",
-      "source_sha256": "1e156a228275337f1d983f44dc8287315785a1d1b1bc194823a0c62a2c322535",
-      "notebook_outputs_cleared": false
+      "sha256": "0046fb7fa85d0e6dffa8bff3cf9951875856b092e3cc01576fcf49d5d42417d0"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsANN.json",
-      "bytes": 1423,
-      "sha256": "6e58558f0a09426444868eceb1884b4203aab10bf0f6d98f8029886e8b1bcbee",
-      "source_sha256": "6e58558f0a09426444868eceb1884b4203aab10bf0f6d98f8029886e8b1bcbee",
-      "notebook_outputs_cleared": false
+      "sha256": "3329a1fc9a70dec1dc90905dd6cc232210bcfd62f4e0ba9b5f596c164091ec72"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsArias.json",
-      "bytes": 1403,
-      "sha256": "c952fbfe04fdd7eb6bdd507f3b3ed96068296055411335ec1de581fcbdf97d05",
-      "source_sha256": "c952fbfe04fdd7eb6bdd507f3b3ed96068296055411335ec1de581fcbdf97d05",
-      "notebook_outputs_cleared": false
+      "sha256": "518457db503a99934e734d4256ab5e2c26ddefeac8c0417be4dab3349035fb6e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsCombined.json",
-      "bytes": 1571,
-      "sha256": "42c7f7126184e59d685e2aafa07d5eb0443c1520951a2d288be3c8a4a420a9fc",
-      "source_sha256": "42c7f7126184e59d685e2aafa07d5eb0443c1520951a2d288be3c8a4a420a9fc",
-      "notebook_outputs_cleared": false
+      "sha256": "800c79af4dbc8758edbf0a01cdcad16fb6144b7d11fa7f9cb81b0e727dd06a9b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsFilter.json",
-      "bytes": 1670,
-      "sha256": "61448e577d0011f00fc762f0a36af4d459eec180c810455f7a027949cc84677d",
-      "source_sha256": "61448e577d0011f00fc762f0a36af4d459eec180c810455f7a027949cc84677d",
-      "notebook_outputs_cleared": false
+      "sha256": "079db06abf8bd4d209d9a5003df74f0eb0b830288a8b27d598a9f665b3935124"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsPGV.json",
-      "bytes": 1417,
-      "sha256": "150e00243a3e302417be7d29b09fca5b2f8ab3f7e798835277123cf73aed6c21",
-      "source_sha256": "150e00243a3e302417be7d29b09fca5b2f8ab3f7e798835277123cf73aed6c21",
-      "notebook_outputs_cleared": false
+      "sha256": "ee80f52fc1eb940fbf0725e923e2a860b3ee16487e2866d6340ebdd5b4afc115"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsParameterSystem.json",
-      "bytes": 577,
-      "sha256": "2d79d2d052ab0fe050482bf3c501eeba7b60166ba31b18468762bb88640f4e0d",
-      "source_sha256": "2d79d2d052ab0fe050482bf3c501eeba7b60166ba31b18468762bb88640f4e0d",
-      "notebook_outputs_cleared": false
+      "sha256": "88e12764a061ae61ef9e9fd84407348f0c42fcea1013d0a8d6d4aeb6e5455b2c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsTerrain.json",
-      "bytes": 1311,
-      "sha256": "bf09cef9be2021d35a26d527d6c93dc9bf36dd7dd623bf84a1a428eab53c1122",
-      "source_sha256": "bf09cef9be2021d35a26d527d6c93dc9bf36dd7dd623bf84a1a428eab53c1122",
-      "notebook_outputs_cleared": false
+      "sha256": "cd1ae85d55f9e068215fcf11aa6cb0233066c3efe03ce96eb1f747cd8943048c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsUSGS.json",
-      "bytes": 1391,
-      "sha256": "acd148971b65394bc6b6e32d7b4426942d351c09b97e0e4c8266c0bc8c1f3fea",
-      "source_sha256": "acd148971b65394bc6b6e32d7b4426942d351c09b97e0e4c8266c0bc8c1f3fea",
-      "notebook_outputs_cleared": false
+      "sha256": "1a01f787f9f36f920cd9802aaa34fabe851c4b9fb7871eda47d1112b7f73a209"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/paramsWithPINN.json",
-      "bytes": 1704,
-      "sha256": "9007ea4a54cc8066f5c231294a18a306abc7a916e2161db0f748a4e9132051a0",
-      "source_sha256": "9007ea4a54cc8066f5c231294a18a306abc7a916e2161db0f748a4e9132051a0",
-      "notebook_outputs_cleared": false
+      "sha256": "465a30c941a8b09e9a14e3281d5b998addd2dfda624c1589c1c21a9354ad2e59"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/structured_routing_20260921.json",
-      "bytes": 1142,
-      "sha256": "6ce1cad8b20ac4bccfac3c5437bfc479f2ba3f58f3d1327720d69a717787578e",
-      "source_sha256": "6ce1cad8b20ac4bccfac3c5437bfc479f2ba3f58f3d1327720d69a717787578e",
-      "notebook_outputs_cleared": false
+      "sha256": "2387b71ae4e35b8f772418677e3d51e32a17bd18d2de5cb77e5a245356664fce"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/params/target_adaptation_aligned_20260915.json",
-      "bytes": 902,
-      "sha256": "902740fdaeeb9fd6c7cba350dea9c468a3a6906d42004aa253519a253a98cfbe",
-      "source_sha256": "902740fdaeeb9fd6c7cba350dea9c468a3a6906d42004aa253519a253a98cfbe",
-      "notebook_outputs_cleared": false
+      "sha256": "38e4cebf0b0beb9c7fbd0c383e1680d08456681121a721c6ecf3b6a4e7e8456a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/pyproject.toml",
-      "bytes": 736,
-      "sha256": "9a6cfa9bcba18ccec29b51b6aae52b5b42aa4782556206d361aeb9525a2805e6",
-      "source_sha256": "9a6cfa9bcba18ccec29b51b6aae52b5b42aa4782556206d361aeb9525a2805e6",
-      "notebook_outputs_cleared": false
+      "sha256": "401306b472f1653ed3483d8328f954c0cd4e97604d3aab7bcd3f293dfe23fea6"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/requirements-notebooks.txt",
-      "bytes": 166,
-      "sha256": "7d280ffcbeee0c8867eef81a525bd8d175ef8c4a5403984af189cee18a4c1b81",
-      "source_sha256": "7d280ffcbeee0c8867eef81a525bd8d175ef8c4a5403984af189cee18a4c1b81",
-      "notebook_outputs_cleared": false
+      "sha256": "2d91abbaa4e5bdbe8045e6546fa82a91bc411c4c4631699ab639fab5797b06b9"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/requirements.txt",
-      "bytes": 69,
-      "sha256": "5bd2b335d608d321b518099cddbb577977e0dfcf593c659dad73d4f05fda5b5b",
-      "source_sha256": "5bd2b335d608d321b518099cddbb577977e0dfcf593c659dad73d4f05fda5b5b",
-      "notebook_outputs_cleared": false
+      "sha256": "3286458944b4a1b322253715887fc7da4febb44051de7f6f0c267e142c4b602f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/__init__.py",
-      "bytes": 217,
-      "sha256": "9d561828316415e0cf8f2fedb2b0b747e6f797d73840a4a4f5d9f0c0aa33893e",
-      "source_sha256": "9d561828316415e0cf8f2fedb2b0b747e6f797d73840a4a4f5d9f0c0aa33893e",
-      "notebook_outputs_cleared": false
+      "sha256": "315a35600b54b6c2551384d1139d2074375ed0ac9a0460610884efccdd860eb0"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/__main__.py",
-      "bytes": 4965,
-      "sha256": "d1027a1d637279b741d10862fc66d2eef5d984aae18fdc543aa49086302ac137",
-      "source_sha256": "d1027a1d637279b741d10862fc66d2eef5d984aae18fdc543aa49086302ac137",
-      "notebook_outputs_cleared": false
+      "sha256": "00756661ab904e8f0521df5b37c68b11109851edae955d0c92ec28f4dac28aef"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/active_gain.py",
-      "bytes": 10773,
-      "sha256": "5d9832121bd766ce2fecb85b604143734cc6c81805ba46580524804aed80db5c",
-      "source_sha256": "5d9832121bd766ce2fecb85b604143734cc6c81805ba46580524804aed80db5c",
-      "notebook_outputs_cleared": false
+      "sha256": "5d9832121bd766ce2fecb85b604143734cc6c81805ba46580524804aed80db5c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/active_gain_oracle.py",
-      "bytes": 2589,
-      "sha256": "a8eeeafe363b7b71553d8854d04dd3134b96f94332bffb0f94e86adcbcd33093",
-      "source_sha256": "a8eeeafe363b7b71553d8854d04dd3134b96f94332bffb0f94e86adcbcd33093",
-      "notebook_outputs_cleared": false
+      "sha256": "a8eeeafe363b7b71553d8854d04dd3134b96f94332bffb0f94e86adcbcd33093"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/annmodel.py",
-      "bytes": 765,
-      "sha256": "3e3f820cdc2e0f85505abde8840e74d9e261bb78cc9557a6e66a6d2bb94bc293",
-      "source_sha256": "3e3f820cdc2e0f85505abde8840e74d9e261bb78cc9557a6e66a6d2bb94bc293",
-      "notebook_outputs_cleared": false
+      "sha256": "55f55bff49dc5c4bd1d7730044de8852c7b7d15f0b37f26f1361fa2416c11c37"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/bundle_experiments.py",
-      "bytes": 16314,
-      "sha256": "4dec4e824ba2fa96e5e43116b7077ccc52fc3cf9eabe026f0cc417ede13524c5",
-      "source_sha256": "4dec4e824ba2fa96e5e43116b7077ccc52fc3cf9eabe026f0cc417ede13524c5",
-      "notebook_outputs_cleared": false
+      "sha256": "6c0cc34e854276729b89a18b105b5a1f86de4ae871269c3acc57c5fb19e6f22f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/calibrated_mean_routing.py",
-      "bytes": 2454,
-      "sha256": "75006c05d00f99a8ec530e50f26baf87c36dbf850a7aae9dd1fb61c5bcaaaa59",
-      "source_sha256": "75006c05d00f99a8ec530e50f26baf87c36dbf850a7aae9dd1fb61c5bcaaaa59",
-      "notebook_outputs_cleared": false
+      "sha256": "75006c05d00f99a8ec530e50f26baf87c36dbf850a7aae9dd1fb61c5bcaaaa59"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/checkpoint.py",
-      "bytes": 2530,
-      "sha256": "dc1a65099e4e33497029ed4dd0d878031be5626ce233155d9f142da553825d09",
-      "source_sha256": "dc1a65099e4e33497029ed4dd0d878031be5626ce233155d9f142da553825d09",
-      "notebook_outputs_cleared": false
+      "sha256": "c8ee178805465e838e81a0bce66ff60c2e66b1cb4f57ad863c6ffb8d480b8028"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/common.py",
-      "bytes": 7156,
-      "sha256": "eba9b3a16e01bfbbacd764fce50825fe37ee720481424c691895a5c496243ca2",
-      "source_sha256": "eba9b3a16e01bfbbacd764fce50825fe37ee720481424c691895a5c496243ca2",
-      "notebook_outputs_cleared": false
+      "sha256": "58b542058caa3f1c2aeeade9c3538d127d16c0be57154b1e3d365a13dc689dc6"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/computation_gain.py",
-      "bytes": 14388,
-      "sha256": "bc0361cf26853a2995360b374b4c85049a0a27afb1a2c0dc38d65d09aba661dd",
-      "source_sha256": "bc0361cf26853a2995360b374b4c85049a0a27afb1a2c0dc38d65d09aba661dd",
-      "notebook_outputs_cleared": false
+      "sha256": "bc0361cf26853a2995360b374b4c85049a0a27afb1a2c0dc38d65d09aba661dd"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/cross_event.py",
-      "bytes": 39438,
-      "sha256": "17405de015111106f681932488865a88d7ec7445d822f7cd55d95a22b51bd672",
-      "source_sha256": "17405de015111106f681932488865a88d7ec7445d822f7cd55d95a22b51bd672",
-      "notebook_outputs_cleared": false
+      "sha256": "17405de015111106f681932488865a88d7ec7445d822f7cd55d95a22b51bd672"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/dataset_bundle.py",
-      "bytes": 10334,
-      "sha256": "258f2af9a6c783c14d7c0c874e691af930f1ad31d5c695ade0e16b1ac7950cd3",
-      "source_sha256": "258f2af9a6c783c14d7c0c874e691af930f1ad31d5c695ade0e16b1ac7950cd3",
-      "notebook_outputs_cleared": false
+      "sha256": "1ad65b3309c89e244a512c44ebf4811be24522199fc5eaa32a66748096a66a51"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/evaluation.py",
-      "bytes": 3295,
-      "sha256": "07de9c6d1c5c1594dca703832eec0c39e3cbe36cbccb17c63880b50ac62882f8",
-      "source_sha256": "07de9c6d1c5c1594dca703832eec0c39e3cbe36cbccb17c63880b50ac62882f8",
-      "notebook_outputs_cleared": false
+      "sha256": "7bce4f3e8d8280e13fcafda4440cacb61c57c7bb34dab15144f78c1c194d2309"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/experiments.py",
-      "bytes": 10354,
-      "sha256": "5d54acca671a9276299e989c38c90dbc41cf19f9899c33cadd128853f8ff5aed",
-      "source_sha256": "5d54acca671a9276299e989c38c90dbc41cf19f9899c33cadd128853f8ff5aed",
-      "notebook_outputs_cleared": false
+      "sha256": "5b4ab0cfef7178ff0079f99a75c18143c56338d9885af6c90c86567fd482c0de"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/explanations.py",
-      "bytes": 6464,
-      "sha256": "461c17fe06acbc6e058d6b2f23dfdf5181b0733f509a43cdac02d4ae77d1a273",
-      "source_sha256": "461c17fe06acbc6e058d6b2f23dfdf5181b0733f509a43cdac02d4ae77d1a273",
-      "notebook_outputs_cleared": false
+      "sha256": "66f2eb42785b015f36dead95e1398f73665d937fda8d45e64d02329f2cfc789b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/gain_expert.py",
-      "bytes": 5758,
-      "sha256": "9854fa1d60ebdf07c5a3d3de1c5bcdb05d775b390f01682c317bf9bd6fdde57d",
-      "source_sha256": "9854fa1d60ebdf07c5a3d3de1c5bcdb05d775b390f01682c317bf9bd6fdde57d",
-      "notebook_outputs_cleared": false
+      "sha256": "9854fa1d60ebdf07c5a3d3de1c5bcdb05d775b390f01682c317bf9bd6fdde57d"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/gain_router.py",
-      "bytes": 2919,
-      "sha256": "8ebe1373f50567542c0707d704aa8c0d68f950aac22ddc02c113c7a875251429",
-      "source_sha256": "8ebe1373f50567542c0707d704aa8c0d68f950aac22ddc02c113c7a875251429",
-      "notebook_outputs_cleared": false
+      "sha256": "8ebe1373f50567542c0707d704aa8c0d68f950aac22ddc02c113c7a875251429"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/harm_data.py",
-      "bytes": 12808,
-      "sha256": "64849514eaf8f0eeff28d3a1438f8bcc60d41e0b41abcf8b9793b867caf36d5b",
-      "source_sha256": "64849514eaf8f0eeff28d3a1438f8bcc60d41e0b41abcf8b9793b867caf36d5b",
-      "notebook_outputs_cleared": false
+      "sha256": "64849514eaf8f0eeff28d3a1438f8bcc60d41e0b41abcf8b9793b867caf36d5b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/harm_evaluation.py",
-      "bytes": 5233,
-      "sha256": "f9f25813855aa55d7d4444338bc83899fff28b4f65ad6346b57c185967dd1689",
-      "source_sha256": "f9f25813855aa55d7d4444338bc83899fff28b4f65ad6346b57c185967dd1689",
-      "notebook_outputs_cleared": false
+      "sha256": "f9f25813855aa55d7d4444338bc83899fff28b4f65ad6346b57c185967dd1689"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/harm_routing.py",
-      "bytes": 17323,
-      "sha256": "597e27c69462815b44a1790ea59574329a1167c7c7d721e9375cf3155106655e",
-      "source_sha256": "597e27c69462815b44a1790ea59574329a1167c7c7d721e9375cf3155106655e",
-      "notebook_outputs_cleared": false
+      "sha256": "597e27c69462815b44a1790ea59574329a1167c7c7d721e9375cf3155106655e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/harm_runtime.py",
-      "bytes": 5882,
-      "sha256": "45fce3be3d41983cbd14bfe4431a523a2ffca81a15d1af4cdcc9e653122adc9b",
-      "source_sha256": "45fce3be3d41983cbd14bfe4431a523a2ffca81a15d1af4cdcc9e653122adc9b",
-      "notebook_outputs_cleared": false
+      "sha256": "45fce3be3d41983cbd14bfe4431a523a2ffca81a15d1af4cdcc9e653122adc9b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/inference.py",
-      "bytes": 1323,
-      "sha256": "0d149356fa624f160c0bc40bfffcbfa2240db77bd9cb825e06c6118aa79bc768",
-      "source_sha256": "0d149356fa624f160c0bc40bfffcbfa2240db77bd9cb825e06c6118aa79bc768",
-      "notebook_outputs_cleared": false
+      "sha256": "0397901435e0406d0eb81ffade75a1c25ad6804104e7fd41b0bf4356e6c6ebbf"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/normalization.py",
-      "bytes": 4070,
-      "sha256": "0889e6fdd465383b04903f21ebf410711b06fc6f3aa4949e128e7c0763747cfe",
-      "source_sha256": "0889e6fdd465383b04903f21ebf410711b06fc6f3aa4949e128e7c0763747cfe",
-      "notebook_outputs_cleared": false
+      "sha256": "0889e6fdd465383b04903f21ebf410711b06fc6f3aa4949e128e7c0763747cfe"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/one_shot_gain.py",
-      "bytes": 9377,
-      "sha256": "3a406d2a01e61d3fdf421e557efad7185f9f41095734c580a9c41063c9821cc9",
-      "source_sha256": "3a406d2a01e61d3fdf421e557efad7185f9f41095734c580a9c41063c9821cc9",
-      "notebook_outputs_cleared": false
+      "sha256": "3a406d2a01e61d3fdf421e557efad7185f9f41095734c580a9c41063c9821cc9"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/src/paper_ablation.py",
+      "sha256": "ce1e1bb9a1bf1cb5cc645b1f49e884e68f77da0d8c65894284cf51144508fef6"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/src/paper_deferral.py",
+      "sha256": "72732a47f0026c17091aa538ceaafc7d76aec41dcfc05ac7f4d54315eb4cb0db"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/src/paper_experiments.py",
+      "sha256": "7083729e08835cd2474d9cdcb3e037f71b7e8cbe34909e0473a182cc6cc4786f"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/src/paper_one_shot.py",
+      "sha256": "2212eb3a86231a2e6aad3d2ed410e1598b1d88b5fbaf3947fab52a86cecfc4ac"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/src/paper_runtime.py",
+      "sha256": "4c7f753d6c1f680c6b133335dfbcf3494c16ac5acb352aefbf42df1b46600b8e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/parameter_features.py",
-      "bytes": 10297,
-      "sha256": "4c0b529d8f684f51ae7af5d7f20dca495022b1b7d742a7678c11f9545d559f50",
-      "source_sha256": "4c0b529d8f684f51ae7af5d7f20dca495022b1b7d742a7678c11f9545d559f50",
-      "notebook_outputs_cleared": false
+      "sha256": "0b67948e9c65f05369b83d6b51ce6def010c457e18c7d48f2b48729322a46e8c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/parameter_gain.py",
-      "bytes": 2395,
-      "sha256": "6384db77174665e35ec1837f90699f888fb472563d88127e97e3cb5be7f7f28a",
-      "source_sha256": "6384db77174665e35ec1837f90699f888fb472563d88127e97e3cb5be7f7f28a",
-      "notebook_outputs_cleared": false
+      "sha256": "6384db77174665e35ec1837f90699f888fb472563d88127e97e3cb5be7f7f28a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/parameter_system.py",
-      "bytes": 9500,
-      "sha256": "74bd6ea495f844fa486bb9af81b8110b621dfe7df08943614e294afa5c4a213e",
-      "source_sha256": "74bd6ea495f844fa486bb9af81b8110b621dfe7df08943614e294afa5c4a213e",
-      "notebook_outputs_cleared": false
+      "sha256": "ff22b318daf361c2f757002f896e4ac9b837d03f31f2ef2995ba821263668b4e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/plotting.py",
-      "bytes": 3884,
-      "sha256": "4ba76a91a7058fc177f4c6b9d464491450b8c3e71bababeb9b67fda4e69ab9e8",
-      "source_sha256": "4ba76a91a7058fc177f4c6b9d464491450b8c3e71bababeb9b67fda4e69ab9e8",
-      "notebook_outputs_cleared": false
+      "sha256": "af4007667f3a29eacd66f5123da42782409f41eee0d50c10bf3ff30dd124f1a3"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/preparedata.py",
-      "bytes": 9771,
-      "sha256": "497b1bc414a529d0b7dbfa82e5f72cb5c132201f25f38e09e2ec83234e2b5a6e",
-      "source_sha256": "497b1bc414a529d0b7dbfa82e5f72cb5c132201f25f38e09e2ec83234e2b5a6e",
-      "notebook_outputs_cleared": false
+      "sha256": "3f54f499b719c1984843a1bae2395b5959707230a892e12165710631b8e85e25"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/structured_routing.py",
-      "bytes": 19494,
-      "sha256": "053880b9895990621c2a6e8034cf97f3352aec1c4928faa1a87b423f0dbe7efc",
-      "source_sha256": "053880b9895990621c2a6e8034cf97f3352aec1c4928faa1a87b423f0dbe7efc",
-      "notebook_outputs_cleared": false
+      "sha256": "053880b9895990621c2a6e8034cf97f3352aec1c4928faa1a87b423f0dbe7efc"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/structured_training.py",
-      "bytes": 4680,
-      "sha256": "cd9a1d907dd0bc4293a7dbd2206114a395d391bae45d3194d69850c83bc306f1",
-      "source_sha256": "cd9a1d907dd0bc4293a7dbd2206114a395d391bae45d3194d69850c83bc306f1",
-      "notebook_outputs_cleared": false
+      "sha256": "cd9a1d907dd0bc4293a7dbd2206114a395d391bae45d3194d69850c83bc306f1"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/target_adaptation.py",
-      "bytes": 9567,
-      "sha256": "17f03c8bc7d763efaaa6c2bf2c4947109a1023a85313a84f0ffde4bc52c29ec7",
-      "source_sha256": "17f03c8bc7d763efaaa6c2bf2c4947109a1023a85313a84f0ffde4bc52c29ec7",
-      "notebook_outputs_cleared": false
+      "sha256": "17f03c8bc7d763efaaa6c2bf2c4947109a1023a85313a84f0ffde4bc52c29ec7"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/traintransformer.py",
-      "bytes": 7245,
-      "sha256": "f286f58ac2617221a904305d1410c7ddb160b931ee85a8a1d8afad16f77cf711",
-      "source_sha256": "f286f58ac2617221a904305d1410c7ddb160b931ee85a8a1d8afad16f77cf711",
-      "notebook_outputs_cleared": false
+      "sha256": "e088c53600f7f7137d1f15318e0fdc516cfce90c422ac12c0d902dccb5d53978"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/src/transformermodel.py",
-      "bytes": 7330,
-      "sha256": "01de4ebf714338c85f05b3ae632432cba0d82cf508395ea1eac9deb6b03322ac",
-      "source_sha256": "01de4ebf714338c85f05b3ae632432cba0d82cf508395ea1eac9deb6b03322ac",
-      "notebook_outputs_cleared": false
+      "sha256": "010f281e316608f4448aedf20bdc5ade6f0d65a5547d884c9659b75347a6084f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_active_gain.py",
-      "bytes": 5248,
-      "sha256": "da6950ba4a1b8a8e92056ca765d2b3998f60f965e3af1135081f9070abf0f67b",
-      "source_sha256": "da6950ba4a1b8a8e92056ca765d2b3998f60f965e3af1135081f9070abf0f67b",
-      "notebook_outputs_cleared": false
+      "sha256": "da6950ba4a1b8a8e92056ca765d2b3998f60f965e3af1135081f9070abf0f67b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_calibrated_mean_routing.py",
-      "bytes": 2653,
-      "sha256": "b5f28902f02f28e22334ce6e60d635c09710918136d42db687e0e889da878271",
-      "source_sha256": "b5f28902f02f28e22334ce6e60d635c09710918136d42db687e0e889da878271",
-      "notebook_outputs_cleared": false
+      "sha256": "b5f28902f02f28e22334ce6e60d635c09710918136d42db687e0e889da878271"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_computation_gain.py",
-      "bytes": 10374,
-      "sha256": "75c5cac0b1a5588891cb9f959be06e1fb9d5e55f87d3356f035c1c760b85c58a",
-      "source_sha256": "75c5cac0b1a5588891cb9f959be06e1fb9d5e55f87d3356f035c1c760b85c58a",
-      "notebook_outputs_cleared": false
+      "sha256": "75c5cac0b1a5588891cb9f959be06e1fb9d5e55f87d3356f035c1c760b85c58a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_cross_event.py",
-      "bytes": 9009,
-      "sha256": "a892318389ec9c0c33daebd8941e2b16fa31e93bc065a09f812fd2a76bf38945",
-      "source_sha256": "a892318389ec9c0c33daebd8941e2b16fa31e93bc065a09f812fd2a76bf38945",
-      "notebook_outputs_cleared": false
+      "sha256": "a892318389ec9c0c33daebd8941e2b16fa31e93bc065a09f812fd2a76bf38945"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_cross_event_diagnostics.py",
-      "bytes": 2741,
-      "sha256": "3fc1cdc9fa14849c2b62ec798f1e9859beccdb5bb52bc9d5e280b9504069af09",
-      "source_sha256": "3fc1cdc9fa14849c2b62ec798f1e9859beccdb5bb52bc9d5e280b9504069af09",
-      "notebook_outputs_cleared": false
+      "sha256": "3fc1cdc9fa14849c2b62ec798f1e9859beccdb5bb52bc9d5e280b9504069af09"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_dataset_bundle.py",
-      "bytes": 11444,
-      "sha256": "9410e44c5927e14882dd68f04cd300cbf4c7ba60ad711061bd5c16cc4281f90f",
-      "source_sha256": "9410e44c5927e14882dd68f04cd300cbf4c7ba60ad711061bd5c16cc4281f90f",
-      "notebook_outputs_cleared": false
+      "sha256": "0aa920d45c2bcb18bbc045e9c5d97ccb36a5a7b2ad0d0f25a3f3dd34f7cdbe15"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_harm_two_stage.py",
-      "bytes": 17516,
-      "sha256": "d15eb856e8655d6c672236472cd757d134422cf9dd6bf0ce11368269ab54eb8e",
-      "source_sha256": "d15eb856e8655d6c672236472cd757d134422cf9dd6bf0ce11368269ab54eb8e",
-      "notebook_outputs_cleared": false
+      "sha256": "d15eb856e8655d6c672236472cd757d134422cf9dd6bf0ce11368269ab54eb8e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_inverse_health.py",
-      "bytes": 6541,
-      "sha256": "4913630eac6c017fa019bea82d4d4b9c9a7e1cdef9cf711748b5d2ecbc6c7cd4",
-      "source_sha256": "4913630eac6c017fa019bea82d4d4b9c9a7e1cdef9cf711748b5d2ecbc6c7cd4",
-      "notebook_outputs_cleared": false
+      "sha256": "4913630eac6c017fa019bea82d4d4b9c9a7e1cdef9cf711748b5d2ecbc6c7cd4"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_one_shot_gain.py",
-      "bytes": 4081,
-      "sha256": "2592b66c4d7ec362e6d78e6fbe14f109da1dea7a87d82414c0dc5df427e7a48b",
-      "source_sha256": "2592b66c4d7ec362e6d78e6fbe14f109da1dea7a87d82414c0dc5df427e7a48b",
-      "notebook_outputs_cleared": false
+      "sha256": "2592b66c4d7ec362e6d78e6fbe14f109da1dea7a87d82414c0dc5df427e7a48b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_optional_outputs.py",
-      "bytes": 2964,
-      "sha256": "6e3501d160d42f4bd87a958e7675f1fc3d138aff5b34c52a534dbf11694092e0",
-      "source_sha256": "6e3501d160d42f4bd87a958e7675f1fc3d138aff5b34c52a534dbf11694092e0",
-      "notebook_outputs_cleared": false
+      "sha256": "f547a60848b0de43e3b2f1e51505743b22a1ffe21b6a531b495a73f8f3c41d1a"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_paper_experiments.py",
+      "sha256": "afbff7b15f4f49828f46e3b8192634345940040a19b35251d61edcc49ac0d0f1"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_parameter_system.py",
-      "bytes": 18544,
-      "sha256": "2ddc9f147a0cb93fc1fe161023809c11ef6985f46f0d296aa12ad7903d8a6eb5",
-      "source_sha256": "2ddc9f147a0cb93fc1fe161023809c11ef6985f46f0d296aa12ad7903d8a6eb5",
-      "notebook_outputs_cleared": false
+      "sha256": "7fd6462926bb8a235fcc02230480364fe0087ff2287ce0741cfcfc61353aec59"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_pytorch.py",
-      "bytes": 18586,
-      "sha256": "78e21b6860eeafc766ba26dbaeedd5a805a01da358c9771f18d9803d2d0a1179",
-      "source_sha256": "78e21b6860eeafc766ba26dbaeedd5a805a01da358c9771f18d9803d2d0a1179",
-      "notebook_outputs_cleared": false
+      "sha256": "5497d2d40634931ab019be15c914c8ef9b936c4ee425f1a96bc4422e8159e51c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_source_normalization.py",
-      "bytes": 8926,
-      "sha256": "2510040c9440af72251e136044e81f3b72f827cede7258958acba651c2baa4a6",
-      "source_sha256": "2510040c9440af72251e136044e81f3b72f827cede7258958acba651c2baa4a6",
-      "notebook_outputs_cleared": false
+      "sha256": "2510040c9440af72251e136044e81f3b72f827cede7258958acba651c2baa4a6"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_structured_routing.py",
-      "bytes": 8801,
-      "sha256": "4151f858aa33bb37caf6943004d6b6890f4929b93491972512c192096a4032e1",
-      "source_sha256": "4151f858aa33bb37caf6943004d6b6890f4929b93491972512c192096a4032e1",
-      "notebook_outputs_cleared": false
+      "sha256": "4151f858aa33bb37caf6943004d6b6890f4929b93491972512c192096a4032e1"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tests/test_target_adaptation.py",
-      "bytes": 2966,
-      "sha256": "f75154469e5a2f4aa6239a636aa41f5c99f7d15b69f11b8067b7d6545c330f64",
-      "source_sha256": "f75154469e5a2f4aa6239a636aa41f5c99f7d15b69f11b8067b7d6545c330f64",
-      "notebook_outputs_cleared": false
+      "sha256": "f75154469e5a2f4aa6239a636aa41f5c99f7d15b69f11b8067b7d6545c330f64"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/analyze_paper_negatives.py",
+      "sha256": "0b9473c00b76b04b038f7609bf1a1dc8aefd7fd7b8fbc3a008e4b7cdd3905e66"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/audit_active_gain_summary.py",
-      "bytes": 5161,
-      "sha256": "ec0f6d6ba5f4e520c824cfeefc0c27c1b7912a39ec96cad04d572321c4883547",
-      "source_sha256": "ec0f6d6ba5f4e520c824cfeefc0c27c1b7912a39ec96cad04d572321c4883547",
-      "notebook_outputs_cleared": false
+      "sha256": "ec0f6d6ba5f4e520c824cfeefc0c27c1b7912a39ec96cad04d572321c4883547"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/audit_cross_event_inputs.py",
-      "bytes": 21766,
-      "sha256": "e7571e7b2376cbd85dac1110f03b139995be136067fd18bc176230f4bb2b090f",
-      "source_sha256": "e7571e7b2376cbd85dac1110f03b139995be136067fd18bc176230f4bb2b090f",
-      "notebook_outputs_cleared": false
+      "sha256": "a41dbcb6f42806b0289ffb1c9e1270229bf4cc223656fe6aea35444cdfcea28a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/benchmark_active_gain.py",
-      "bytes": 11667,
-      "sha256": "4ade67265ac6c163dcc0fdbda5fbbaa5cf5086f5fa7fb707509fbe48c0ccc1ba",
-      "source_sha256": "4ade67265ac6c163dcc0fdbda5fbbaa5cf5086f5fa7fb707509fbe48c0ccc1ba",
-      "notebook_outputs_cleared": false
+      "sha256": "00d7c9c27a82c39965841632d8dcdeb1557d3364edb9daceb3f4c163e6212d5f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/benchmark_one_shot_gain.py",
-      "bytes": 9732,
-      "sha256": "9af26f45423de139910096fd34f3ffc47bc2f67525b49baa7f383ff2c7e9d703",
-      "source_sha256": "9af26f45423de139910096fd34f3ffc47bc2f67525b49baa7f383ff2c7e9d703",
-      "notebook_outputs_cleared": false
+      "sha256": "2a668d54d6258e96a7f0ded0d44bc198f91f801ad2d1e68074972ea9ac6506bf"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/benchmark_osgp_build_time.py",
+      "sha256": "865983ffc59ce00dc729a8bd94373dabf13d01d1a7831ef7041ff3ff2b33da16"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/benchmark_osgp_total_time.py",
+      "sha256": "b769f64d299914c132e0a1d77ac17ce57ed0440446ec71be01da2f29e8095588"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/benchmark_paper.py",
+      "sha256": "0444bbd8aa855be13b1c47c0b0906cd8f55ccd3e069da17508b978792ea9d0e5"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/benchmark_paper_scale.py",
+      "sha256": "d21553a776c63f74aefc29a2357dc63c38824810fc3458e4b951a8e0876ac3dd"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/build_repartition_gain_pool.py",
-      "bytes": 8372,
-      "sha256": "52e9a1fc4f9fd6c868ac2f324cbce29bbab6e6f991d24eb6a5dd710d61a7775a",
-      "source_sha256": "52e9a1fc4f9fd6c868ac2f324cbce29bbab6e6f991d24eb6a5dd710d61a7775a",
-      "notebook_outputs_cleared": false
+      "sha256": "52e9a1fc4f9fd6c868ac2f324cbce29bbab6e6f991d24eb6a5dd710d61a7775a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/check_gain_controls.py",
-      "bytes": 9140,
-      "sha256": "de003f4693ba4ed352ce76d260b9a5a00586535eeb0554154b172309fbe8683a",
-      "source_sha256": "de003f4693ba4ed352ce76d260b9a5a00586535eeb0554154b172309fbe8683a",
-      "notebook_outputs_cleared": false
+      "sha256": "7464ac5e3b987b49fc959348bf64b1d8616d9739dae25756657e775eb6f35e2d"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/check_noto_repartition_feasibility.py",
-      "bytes": 10321,
-      "sha256": "4a4cddcf816878424be9f607c3d9f44d287cd9b92109000ac35eba29b6f6f916",
-      "source_sha256": "4a4cddcf816878424be9f607c3d9f44d287cd9b92109000ac35eba29b6f6f916",
-      "notebook_outputs_cleared": false
+      "sha256": "4a4cddcf816878424be9f607c3d9f44d287cd9b92109000ac35eba29b6f6f916"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/complete_repartition_transfer.py",
-      "bytes": 2341,
-      "sha256": "8ca1de204e160734cab416b8e83c796e3de8f1c20f59b2d2d8eb85fa61fe3653",
-      "source_sha256": "8ca1de204e160734cab416b8e83c796e3de8f1c20f59b2d2d8eb85fa61fe3653",
-      "notebook_outputs_cleared": false
+      "sha256": "8ca1de204e160734cab416b8e83c796e3de8f1c20f59b2d2d8eb85fa61fe3653"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/diagnose_cross_event.py",
-      "bytes": 7186,
-      "sha256": "61128aee6a147b26842cf37b411b204f55d5acd4986bcadf787b2624da2a6026",
-      "source_sha256": "61128aee6a147b26842cf37b411b204f55d5acd4986bcadf787b2624da2a6026",
-      "notebook_outputs_cleared": false
+      "sha256": "61128aee6a147b26842cf37b411b204f55d5acd4986bcadf787b2624da2a6026"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/diagnose_noto_partition.py",
-      "bytes": 19792,
-      "sha256": "3685c4d933c4bb361b89250053ec0a19350bb2d9e593341e4c6bd1a83e0bf451",
-      "source_sha256": "3685c4d933c4bb361b89250053ec0a19350bb2d9e593341e4c6bd1a83e0bf451",
-      "notebook_outputs_cleared": false
+      "sha256": "3685c4d933c4bb361b89250053ec0a19350bb2d9e593341e4c6bd1a83e0bf451"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/diagnose_zero_call.py",
-      "bytes": 26709,
-      "sha256": "1ccb79953b1bbc02797e36b29cf3ffaa16ddc1bb50884898775e7262ee185de2",
-      "source_sha256": "1ccb79953b1bbc02797e36b29cf3ffaa16ddc1bb50884898775e7262ee185de2",
-      "notebook_outputs_cleared": false
+      "sha256": "581a006c25c960461018c6449fb9a655ce420a229b087879c927728701457b5c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/evaluate_repartition_transfer.py",
-      "bytes": 3668,
-      "sha256": "4df587f008e20e2a458bb010c0f27a6f5e5d48afec941d9e6c3dfd3f2ad5ba4c",
-      "source_sha256": "4df587f008e20e2a458bb010c0f27a6f5e5d48afec941d9e6c3dfd3f2ad5ba4c",
-      "notebook_outputs_cleared": false
+      "sha256": "4df587f008e20e2a458bb010c0f27a6f5e5d48afec941d9e6c3dfd3f2ad5ba4c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/finish_retrained_transfer.py",
-      "bytes": 2702,
-      "sha256": "a8e6f47b3ab4a07cbf315b4cba636ee2f82360a7b593d749fd388801a86ea146",
-      "source_sha256": "a8e6f47b3ab4a07cbf315b4cba636ee2f82360a7b593d749fd388801a86ea146",
-      "notebook_outputs_cleared": false
+      "sha256": "a8e6f47b3ab4a07cbf315b4cba636ee2f82360a7b593d749fd388801a86ea146"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/nepal_gpu_preflight.py",
-      "bytes": 6120,
-      "sha256": "71e210ac6d11f73a092f7e149b1bfb871eceff845852f9ce2a1f2c6bf7c87625",
-      "source_sha256": "71e210ac6d11f73a092f7e149b1bfb871eceff845852f9ce2a1f2c6bf7c87625",
-      "notebook_outputs_cleared": false
+      "sha256": "cc17d5c75ef95e60a19ce616f7515ac86262cc982d9cef3fe6f4751d14a8a322"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/plot_nepal_parameter_assisted_results.py",
-      "bytes": 6701,
-      "sha256": "f0a204cb986b8b9624d3683417d5055c13fa02ec5f33ee96b037cfa10b7bed41",
-      "source_sha256": "f0a204cb986b8b9624d3683417d5055c13fa02ec5f33ee96b037cfa10b7bed41",
-      "notebook_outputs_cleared": false
+      "sha256": "f0a204cb986b8b9624d3683417d5055c13fa02ec5f33ee96b037cfa10b7bed41"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/plot_repartition_geography.py",
-      "bytes": 4699,
-      "sha256": "176f57d393937813c1397b162fcaf4adbc14d7cf6c9d0bd1b7d1352205452046",
-      "source_sha256": "176f57d393937813c1397b162fcaf4adbc14d7cf6c9d0bd1b7d1352205452046",
-      "notebook_outputs_cleared": false
+      "sha256": "176f57d393937813c1397b162fcaf4adbc14d7cf6c9d0bd1b7d1352205452046"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/predict_computation_gain.py",
-      "bytes": 7582,
-      "sha256": "473d7fdccc94607441fc72c33a3af557f37a6179b958b74da58f3b88293879d2",
-      "source_sha256": "473d7fdccc94607441fc72c33a3af557f37a6179b958b74da58f3b88293879d2",
-      "notebook_outputs_cleared": false
+      "sha256": "473d7fdccc94607441fc72c33a3af557f37a6179b958b74da58f3b88293879d2"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/prepare_dataset_bundle.py",
-      "bytes": 7008,
-      "sha256": "0986af29872595da2dc13f547402c979a43fa1e9e47a6b9a277a205f6fa7079a",
-      "source_sha256": "0986af29872595da2dc13f547402c979a43fa1e9e47a6b9a277a205f6fa7079a",
-      "notebook_outputs_cleared": false
+      "sha256": "420dfa623a1405c3cc92bfaec0f135737cc48d78ec40676e91c292fedbce931b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/repartition_final_gain.py",
-      "bytes": 32022,
-      "sha256": "739ce1169b6d6595c29c8db6b855f9d1cde58cd0ad9f497e784dc1da2b5cc4c7",
-      "source_sha256": "739ce1169b6d6595c29c8db6b855f9d1cde58cd0ad9f497e784dc1da2b5cc4c7",
-      "notebook_outputs_cleared": false
+      "sha256": "2dfc898681755e18e96512045140b564617f20d45cac302b0bc7740d8c5418a1"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/repartition_target_expert.py",
-      "bytes": 23286,
-      "sha256": "784d1ddb3aa858f778c1892b6d8f1d6b3b6661f20f54c43d7155ba1214efde45",
-      "source_sha256": "784d1ddb3aa858f778c1892b6d8f1d6b3b6661f20f54c43d7155ba1214efde45",
-      "notebook_outputs_cleared": false
+      "sha256": "1fffb280c7c68a0bf0d9d09e71ab07dd120950ee1a9ebde2b6ecf27c839fa325"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_cost_calibrated_gain.py",
-      "bytes": 18298,
-      "sha256": "1a6aa3ab28a635325dbea04536216456c70348b260ed30cea63f97317ec3fe42",
-      "source_sha256": "1a6aa3ab28a635325dbea04536216456c70348b260ed30cea63f97317ec3fe42",
-      "notebook_outputs_cleared": false
+      "sha256": "680400a31667522ba7ef5b212758256b304700c8eb2552c404e0f4ab707cf040"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_final_holdout_gain.py",
-      "bytes": 21606,
-      "sha256": "197e004be9ef8b55543945328350b35c6c4ffcdf9b5b56f15c895963ca90405d",
-      "source_sha256": "197e004be9ef8b55543945328350b35c6c4ffcdf9b5b56f15c895963ca90405d",
-      "notebook_outputs_cleared": false
+      "sha256": "cfcb614072e20b910855de8109de9fa48b9da00c64e8985fcd18de7b1623dc16"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_full_transfer.py",
-      "bytes": 13999,
-      "sha256": "b5e2209f3b1156f60c2c9846b03c21a0075b12d81129e841c32186d608c91a93",
-      "source_sha256": "b5e2209f3b1156f60c2c9846b03c21a0075b12d81129e841c32186d608c91a93",
-      "notebook_outputs_cleared": false
+      "sha256": "d268ab25ca2021cac5ce6f838ab41db947ab923929a2ccd3fd38df0f25f81a28"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_gain_prediction_quality.py",
-      "bytes": 6986,
-      "sha256": "6858d6cb5ead83c685f57098b7350991b9b74e60c494b845e21e141f15b7965d",
-      "source_sha256": "6858d6cb5ead83c685f57098b7350991b9b74e60c494b845e21e141f15b7965d",
-      "notebook_outputs_cleared": false
+      "sha256": "9b9c1438312dba13199c49470b2b8121a63295984b0f6a85d3f86509e0414059"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_one_shot_gain.py",
-      "bytes": 18610,
-      "sha256": "a04e7ea5b7cbff664a16501bb4d1f11182891e3912b42e44cbe3eccd99908d5d",
-      "source_sha256": "a04e7ea5b7cbff664a16501bb4d1f11182891e3912b42e44cbe3eccd99908d5d",
-      "notebook_outputs_cleared": false
+      "sha256": "e44629de6bc51db044041b6ab3838c1020be66ca2497e496008554928aceb11a"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_paper_results.py",
+      "sha256": "f192e72a6fe3bdc43b87053a5c241a078649188166cd2263ea74e443b254d16a"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_paper_supplementary.py",
+      "sha256": "cab5054b7373afdb76b49882a32ef86f4149cb88c9458000c196ca8c602b8cca"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_post_selection_oracle.py",
-      "bytes": 8434,
-      "sha256": "9c0537f23bae17ba69466d49d26d622ea454ff58cd29c4ef2a096aedf23f6eec",
-      "source_sha256": "9c0537f23bae17ba69466d49d26d622ea454ff58cd29c4ef2a096aedf23f6eec",
-      "notebook_outputs_cleared": false
+      "sha256": "c499a934402dd0f1252b7c0afae2dfc0bb39095bc8fc7758173c9472bb9d107e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/report_repartition_transfer.py",
-      "bytes": 27937,
-      "sha256": "749c137ca9d84a451a8a69c287134f3c015406dfdd14dde6344c864ad318e7f6",
-      "source_sha256": "749c137ca9d84a451a8a69c287134f3c015406dfdd14dde6344c864ad318e7f6",
-      "notebook_outputs_cleared": false
+      "sha256": "36a6ac9d5aeb942c0af386a884125d1f6bbe46219648a20c6b6fa315d103d08e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/representative_spatial_split.py",
-      "bytes": 11057,
-      "sha256": "e2268aede7cf7415d6dd2540ab09d25ecc4862cf243b985bce4ecf5c054d7845",
-      "source_sha256": "e2268aede7cf7415d6dd2540ab09d25ecc4862cf243b985bce4ecf5c054d7845",
-      "notebook_outputs_cleared": false
+      "sha256": "4a30791bce9c365221e60580afdbfdfeffef474cecea9a96e7dd0f4abb9560d9"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/rescore_osgp_budget_sweep.py",
+      "sha256": "e4ed5b5e2e0dd59182a17e6fbc7046bb1e700776e7c663891c66b4af0fa44d8a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/resume_repartition_evaluation.py",
-      "bytes": 7296,
-      "sha256": "96f25890bd76d7df6f0c77beecec57b57c979d54a11cd1329692cd92c83e2008",
-      "source_sha256": "96f25890bd76d7df6f0c77beecec57b57c979d54a11cd1329692cd92c83e2008",
-      "notebook_outputs_cleared": false
+      "sha256": "96f25890bd76d7df6f0c77beecec57b57c979d54a11cd1329692cd92c83e2008"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/retrain_transfer_base.py",
-      "bytes": 3982,
-      "sha256": "fbd1c48d322c718e88e8a454a1e4734fd232a01a5132675189ed5286f11789ea",
-      "source_sha256": "fbd1c48d322c718e88e8a454a1e4734fd232a01a5132675189ed5286f11789ea",
-      "notebook_outputs_cleared": false
+      "sha256": "fbd1c48d322c718e88e8a454a1e4734fd232a01a5132675189ed5286f11789ea"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_active_gain.py",
-      "bytes": 14042,
-      "sha256": "a2895f16c10518afbaf5b375fe866996fdb184f11d81ef7e957d0a24aa3fa690",
-      "source_sha256": "a2895f16c10518afbaf5b375fe866996fdb184f11d81ef7e957d0a24aa3fa690",
-      "notebook_outputs_cleared": false
+      "sha256": "a2895f16c10518afbaf5b375fe866996fdb184f11d81ef7e957d0a24aa3fa690"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_aligned_cross_event_evaluation.py",
-      "bytes": 18609,
-      "sha256": "e315584e36a0e4f4c1839ad7624ecbd3aea4e20d8a058ee7b19e6f5d86538d4d",
-      "source_sha256": "e315584e36a0e4f4c1839ad7624ecbd3aea4e20d8a058ee7b19e6f5d86538d4d",
-      "notebook_outputs_cleared": false
+      "sha256": "f66319658110e5a3def68e11763439ae6608f1cff28042d84c18068aa5b2d3bb"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_computation_gain.py",
-      "bytes": 27824,
-      "sha256": "5e81e66126b30691ce103c24f8028d38100255ad6201dda4ee2cb4a343ed578e",
-      "source_sha256": "5e81e66126b30691ce103c24f8028d38100255ad6201dda4ee2cb4a343ed578e",
-      "notebook_outputs_cleared": false
+      "sha256": "a334f6e631bba91a822456af9dd426c6076f979907ba88130a408276b31b0933"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_cost_calibrated_gain.py",
-      "bytes": 30435,
-      "sha256": "d965d414c6437e93fadbecd8e46653601518764139f8856189bb775a87ff4192",
-      "source_sha256": "d965d414c6437e93fadbecd8e46653601518764139f8856189bb775a87ff4192",
-      "notebook_outputs_cleared": false
+      "sha256": "d965d414c6437e93fadbecd8e46653601518764139f8856189bb775a87ff4192"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_cross_event_evaluation.py",
-      "bytes": 2227,
-      "sha256": "41971f8c1221c1017f29cfae124cb5a0d72eaab186b1b78a7dc9f39fca78b044",
-      "source_sha256": "41971f8c1221c1017f29cfae124cb5a0d72eaab186b1b78a7dc9f39fca78b044",
-      "notebook_outputs_cleared": false
+      "sha256": "41971f8c1221c1017f29cfae124cb5a0d72eaab186b1b78a7dc9f39fca78b044"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_final_holdout_gain.py",
-      "bytes": 31483,
-      "sha256": "bfea269130a350ea7989ece4ae9b0e43b46bee74a6196c993b2ccda68a945c5a",
-      "source_sha256": "bfea269130a350ea7989ece4ae9b0e43b46bee74a6196c993b2ccda68a945c5a",
-      "notebook_outputs_cleared": false
+      "sha256": "bfea269130a350ea7989ece4ae9b0e43b46bee74a6196c993b2ccda68a945c5a"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_harm_two_stage.py",
-      "bytes": 23868,
-      "sha256": "3d6b640de97fc9ceeb55f15cb6b6f93153405f58b5ee8e3d1eac4604601c8d7f",
-      "source_sha256": "3d6b640de97fc9ceeb55f15cb6b6f93153405f58b5ee8e3d1eac4604601c8d7f",
-      "notebook_outputs_cleared": false
+      "sha256": "3d6b640de97fc9ceeb55f15cb6b6f93153405f58b5ee8e3d1eac4604601c8d7f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_ln_repair.py",
-      "bytes": 19707,
-      "sha256": "156a891847bf4e2cf7d5a108d49617d9aa16338340cdf46b981674d0b33dd3b1",
-      "source_sha256": "156a891847bf4e2cf7d5a108d49617d9aa16338340cdf46b981674d0b33dd3b1",
-      "notebook_outputs_cleared": false
+      "sha256": "1030e496150cc6f0f24f2d0a48ab0527170cc9fb49873617fbe890d91ed96245"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_nepal_experiment.py",
-      "bytes": 10793,
-      "sha256": "986c8c5722915080b2735190f680c96ebaaaee2a4fddfb74f837e09ebe4656e9",
-      "source_sha256": "986c8c5722915080b2735190f680c96ebaaaee2a4fddfb74f837e09ebe4656e9",
-      "notebook_outputs_cleared": false
+      "sha256": "2284918d781ebb7c91fad288223a7a9ad159916c9ad797b943fded9b5d8f12e6"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_one_shot_gain.py",
-      "bytes": 11067,
-      "sha256": "433200b03cdd069a6018e7f1995919bc540f2b6baf646649c69f2b48e671a612",
-      "source_sha256": "433200b03cdd069a6018e7f1995919bc540f2b6baf646649c69f2b48e671a612",
-      "notebook_outputs_cleared": false
+      "sha256": "433200b03cdd069a6018e7f1995919bc540f2b6baf646649c69f2b48e671a612"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_original_student_gain.py",
-      "bytes": 28964,
-      "sha256": "042135a3ac8de558205ff71d69cc9d1bde1899c30a9397cfd01a6a9b65d11a36",
-      "source_sha256": "042135a3ac8de558205ff71d69cc9d1bde1899c30a9397cfd01a6a9b65d11a36",
-      "notebook_outputs_cleared": false
+      "sha256": "3b7da74fb1afdcea614ee657a32b50a72ab982ce04bb6f259d878c4b6b75dd03"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_osgp_budget_sweep.py",
+      "sha256": "bee18beb3e3dbd0a756bca8108d0ff531f0aaab94c4f3179901d50f2ebd011cd"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_paper_ablations.py",
+      "sha256": "ae99f46f469fbb815c9a27b4fc0e2fa0c6d1ae2fe329b856c0cb8226c1df7bc8"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_paper_baselines.py",
+      "sha256": "c2f6cca74b0da97f87a11270750f25c2de1e3dceca7f55b66d351a2968912ef2"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_paper_no_proxy.py",
+      "sha256": "7921b3167c91a657abd50843559413823562435ba7e8e1cdc55adfc68a26b484"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_paper_routing.py",
+      "sha256": "ed4dac31c789015d2c251ae6e2c9b719697f08159370967952ddaa3bbd64b2e9"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_precipitation_sensitivity.py",
-      "bytes": 11702,
-      "sha256": "01ddc4dd5f8d6a3cbf4c89fcc7bf633ff86c114f133b91057ead044d8be4bc20",
-      "source_sha256": "01ddc4dd5f8d6a3cbf4c89fcc7bf633ff86c114f133b91057ead044d8be4bc20",
-      "notebook_outputs_cleared": false
+      "sha256": "01ddc4dd5f8d6a3cbf4c89fcc7bf633ff86c114f133b91057ead044d8be4bc20"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_retrained_gain_pipeline.py",
-      "bytes": 9866,
-      "sha256": "f76500489f961f25083d333e3e44959f409daf1545eaa7985932c2f1828f38fe",
-      "source_sha256": "f76500489f961f25083d333e3e44959f409daf1545eaa7985932c2f1828f38fe",
-      "notebook_outputs_cleared": false
+      "sha256": "eef8ec780c4715a729408e2971749543ec49c134fcb80f66ad9104709cd88430"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_source_normalization.py",
-      "bytes": 15439,
-      "sha256": "4bf31674f9901b33f7f60c53ead6fea400a5d50e510d8355ff794244cab280fa",
-      "source_sha256": "4bf31674f9901b33f7f60c53ead6fea400a5d50e510d8355ff794244cab280fa",
-      "notebook_outputs_cleared": false
+      "sha256": "4bf31674f9901b33f7f60c53ead6fea400a5d50e510d8355ff794244cab280fa"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_structured_routing.py",
-      "bytes": 17005,
-      "sha256": "8b3dd54a8b5795d143fb8144e8792e0c77ec0be5dedbd99274a43793afd72164",
-      "source_sha256": "8b3dd54a8b5795d143fb8144e8792e0c77ec0be5dedbd99274a43793afd72164",
-      "notebook_outputs_cleared": false
+      "sha256": "e91414018ceefc8db802dc6f6a8fa2a5801b2323feff5e8d0ccf6c4ebdabf5c4"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/run_target_adaptation.py",
-      "bytes": 32125,
-      "sha256": "7ed2469cc4b6f683ab32e5188cdd1797ce3a6180f004e429c323f7dc235f5ff3",
-      "source_sha256": "7ed2469cc4b6f683ab32e5188cdd1797ce3a6180f004e429c323f7dc235f5ff3",
-      "notebook_outputs_cleared": false
+      "sha256": "4592243ddf7bd4c0071847ff358d20ecaed291e12a642dcd585c8fd71a2797c9"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/search_noto_oneshot_seeds.py",
-      "bytes": 21570,
-      "sha256": "9893f2d2fb3a02d1a01c07408c44148415699801a1b7d61b5722f7a6911fb041",
-      "source_sha256": "9893f2d2fb3a02d1a01c07408c44148415699801a1b7d61b5722f7a6911fb041",
-      "notebook_outputs_cleared": false
+      "sha256": "77741a3c0a1055cedb31cb7b1ff66b29eef522367a0ae7a51562004961559cc1"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/setup_repartition_transfer.py",
-      "bytes": 8076,
-      "sha256": "df29f3c1687c4ff3c2744aa8be9c7f41bcd06d8f57efdf3359f2aca31c7abe76",
-      "source_sha256": "df29f3c1687c4ff3c2744aa8be9c7f41bcd06d8f57efdf3359f2aca31c7abe76",
-      "notebook_outputs_cleared": false
+      "sha256": "b33fa3f9a8487000198755891dbd61c343dfd04b16e8f62b430102717c495fa5"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/smoke_test.py",
-      "bytes": 9171,
-      "sha256": "cd4cfc3bfff6c5069bedda2b104ec34f9973dd186bdae9c4cfd9205cc12225db",
-      "source_sha256": "cd4cfc3bfff6c5069bedda2b104ec34f9973dd186bdae9c4cfd9205cc12225db",
-      "notebook_outputs_cleared": false
+      "sha256": "f6601b9de7047d3371d00810db5090635edc9bc031808030dbdfd0ecc69872a4"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/start_ln_repair.ps1",
-      "bytes": 2302,
-      "sha256": "f2403de9886c14387b349e0fe2853e005b7e33896bd0422adf5afacef139ca29",
-      "source_sha256": "f2403de9886c14387b349e0fe2853e005b7e33896bd0422adf5afacef139ca29",
-      "notebook_outputs_cleared": false
+      "sha256": "d6dc1e0ebd38380a412610f843cd10c0b665cdcca767d266f35aa8cd4fcfa042"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/start_source_normalization.ps1",
-      "bytes": 2238,
-      "sha256": "24f45996df241a05b698fbf316575cb6fd76d7d54983ee0d846c071aead79964",
-      "source_sha256": "24f45996df241a05b698fbf316575cb6fd76d7d54983ee0d846c071aead79964",
-      "notebook_outputs_cleared": false
+      "sha256": "a036bd5013009aa63d754dcf3356e14ae7761f64727a78d161992bb978ccda61"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/summarize_active_gain.py",
-      "bytes": 12319,
-      "sha256": "99cae07e2dc6e7d53971c4eb4e1aa45f7ab94100aa294eac7f5626b0bb560e4e",
-      "source_sha256": "99cae07e2dc6e7d53971c4eb4e1aa45f7ab94100aa294eac7f5626b0bb560e4e",
-      "notebook_outputs_cleared": false
+      "sha256": "c37ad45d09ae59c87adfae296f439f91e96f2d9d3583ca297087234c91948c10"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/summarize_computation_gain.py",
-      "bytes": 8100,
-      "sha256": "04025ea27a95fd69977a1013fbc282b8af9bfe1f2114842c39a3353b5a8f1853",
-      "source_sha256": "04025ea27a95fd69977a1013fbc282b8af9bfe1f2114842c39a3353b5a8f1853",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/summarize_cross_event_diagnostics.py",
-      "bytes": 29134,
-      "sha256": "b10bf231724a84a68a8a70ac1d06f1a14f0d4d71c8e4b9148d5ca013508aab29",
-      "source_sha256": "b10bf231724a84a68a8a70ac1d06f1a14f0d4d71c8e4b9148d5ca013508aab29",
-      "notebook_outputs_cleared": false
+      "sha256": "bb3a0e8b94f762a694a12b8712f1af581bbf5b7963ab8be5acb8181e99e64717"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/summarize_cross_event_evaluation.py",
-      "bytes": 22038,
-      "sha256": "ab93c76b0b8a6b3469be6b2d66f02bc53f6ba98687c636b172d2bd5bb5eae8fc",
-      "source_sha256": "ab93c76b0b8a6b3469be6b2d66f02bc53f6ba98687c636b172d2bd5bb5eae8fc",
-      "notebook_outputs_cleared": false
+      "sha256": "f60dd4119e86af0752fa257c5e5d6cd7808b1385d397f6f40b79d8287a133cfe"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/summarize_one_shot_gain.py",
-      "bytes": 13359,
-      "sha256": "31fe1d2cefeab9b4f890c1a2b34948136fe1cd4984679244ba9573e32f1cab34",
-      "source_sha256": "31fe1d2cefeab9b4f890c1a2b34948136fe1cd4984679244ba9573e32f1cab34",
-      "notebook_outputs_cleared": false
+      "sha256": "b8e268f2c9ffb49be0b4d6dd02bb561c410d2848716d7b2d6f80bc32a55de660"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/summarize_retrained_gain.py",
-      "bytes": 6011,
-      "sha256": "acd7fbd546f5859a82d2c657e3b569f6b4f5a0881f5042ecfd6eb460e911fd0f",
-      "source_sha256": "acd7fbd546f5859a82d2c657e3b569f6b4f5a0881f5042ecfd6eb460e911fd0f",
-      "notebook_outputs_cleared": false
+      "sha256": "505bff2b24165123557756803753d518721546d00088886d659d9ebbd2925e5d"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/summarize_structured_routing.py",
-      "bytes": 7538,
-      "sha256": "365601157cd74aac8b34ac8aec186c0faace763d54c99bf33f6e6168074c3d11",
-      "source_sha256": "365601157cd74aac8b34ac8aec186c0faace763d54c99bf33f6e6168074c3d11",
-      "notebook_outputs_cleared": false
+      "sha256": "89770c7fba746cb3f619421d1d738d06b792e2c683996dd06be208cf2f328570"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/train_repartition_transfer.py",
-      "bytes": 3049,
-      "sha256": "9910a6e308216581ace3e2a202ffe8c62f2384286c6bc695633489a9e75d5af3",
-      "source_sha256": "9910a6e308216581ace3e2a202ffe8c62f2384286c6bc695633489a9e75d5af3",
-      "notebook_outputs_cleared": false
+      "sha256": "9910a6e308216581ace3e2a202ffe8c62f2384286c6bc695633489a9e75d5af3"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/tune_assisted_thresholds.py",
-      "bytes": 26268,
-      "sha256": "ecf5a251c8f43bd844dc790994509ac1009d4af55f7720c7c5d46ebb48b3c127",
-      "source_sha256": "ecf5a251c8f43bd844dc790994509ac1009d4af55f7720c7c5d46ebb48b3c127",
-      "notebook_outputs_cleared": false
+      "sha256": "f8ce5e87630386273deaf1db9320f191b739db394acbb502e3a503f3d747391f"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/validate_keras_parity.py",
-      "bytes": 8858,
-      "sha256": "be425fa7b5eaa1433918befb1c6f7a927b7daf9d871230bfa50e27983dd0a3fd",
-      "source_sha256": "be425fa7b5eaa1433918befb1c6f7a927b7daf9d871230bfa50e27983dd0a3fd",
-      "notebook_outputs_cleared": false
+      "sha256": "3f5f581db3a3027aa73356eb5e47e7d5a8d75815bdc5660627b78a5a7b21a124"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_active_gain.py",
-      "bytes": 11254,
-      "sha256": "b66702c14e44570ca08eefa45db534e088e5e353c9a78f1120c7a4e0a577736e",
-      "source_sha256": "b66702c14e44570ca08eefa45db534e088e5e353c9a78f1120c7a4e0a577736e",
-      "notebook_outputs_cleared": false
+      "sha256": "b66702c14e44570ca08eefa45db534e088e5e353c9a78f1120c7a4e0a577736e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_computation_gain.py",
-      "bytes": 10447,
-      "sha256": "506a4a7fdfae242045c10ae06c48a53145b145fc917eba833657d63e1d885f4b",
-      "source_sha256": "506a4a7fdfae242045c10ae06c48a53145b145fc917eba833657d63e1d885f4b",
-      "notebook_outputs_cleared": false
+      "sha256": "506a4a7fdfae242045c10ae06c48a53145b145fc917eba833657d63e1d885f4b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_dataset_integration.py",
-      "bytes": 5118,
-      "sha256": "b4b7a3a9d125cb424047cb65234fefd9d26ca02af97aa2add54bb431fc619fd5",
-      "source_sha256": "b4b7a3a9d125cb424047cb65234fefd9d26ca02af97aa2add54bb431fc619fd5",
-      "notebook_outputs_cleared": false
+      "sha256": "e583a2ca56f1ac6bc12545100457b39ea397969ab1846c7c4bdaec9351c79cd4"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_final_holdout_gain.py",
-      "bytes": 10240,
-      "sha256": "90eb495d14e95fbd74b0c7e559a4ee681b892de24c43526dfef8fcd50a92a18e",
-      "source_sha256": "90eb495d14e95fbd74b0c7e559a4ee681b892de24c43526dfef8fcd50a92a18e",
-      "notebook_outputs_cleared": false
+      "sha256": "90eb495d14e95fbd74b0c7e559a4ee681b892de24c43526dfef8fcd50a92a18e"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_harm_two_stage.py",
-      "bytes": 22591,
-      "sha256": "fd95b60658da0fb9a6282b5ec7201438752b5f2207875d70c19674fd0e238280",
-      "source_sha256": "fd95b60658da0fb9a6282b5ec7201438752b5f2207875d70c19674fd0e238280",
-      "notebook_outputs_cleared": false
+      "sha256": "fd95b60658da0fb9a6282b5ec7201438752b5f2207875d70c19674fd0e238280"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_one_shot_gain.py",
-      "bytes": 9218,
-      "sha256": "7d48b8d7dec8423d3151fae1f560a4cbfec6ba61d03dd34a977891694b732757",
-      "source_sha256": "7d48b8d7dec8423d3151fae1f560a4cbfec6ba61d03dd34a977891694b732757",
-      "notebook_outputs_cleared": false
+      "sha256": "7d48b8d7dec8423d3151fae1f560a4cbfec6ba61d03dd34a977891694b732757"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_original_student_gain.py",
-      "bytes": 7830,
-      "sha256": "712998e4a6746e3f9f6829c76a1685f2f71e2c902e02d863ad0169f2fdb3e341",
-      "source_sha256": "712998e4a6746e3f9f6829c76a1685f2f71e2c902e02d863ad0169f2fdb3e341",
-      "notebook_outputs_cleared": false
+      "sha256": "712998e4a6746e3f9f6829c76a1685f2f71e2c902e02d863ad0169f2fdb3e341"
+    },
+    {
+      "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_paper_no_proxy_runtime.py",
+      "sha256": "8ea817c2bef1f141ffaebbb5376aa3b4616dfba22c9862954b98668d4da60613"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_parameter_system.py",
-      "bytes": 10927,
-      "sha256": "8bc492086a26c70efeeeb9be1897cb30340e369a3d850a95410f28cb500c4783",
-      "source_sha256": "8bc492086a26c70efeeeb9be1897cb30340e369a3d850a95410f28cb500c4783",
-      "notebook_outputs_cleared": false
+      "sha256": "9b7e75e1bb28f73459518d4d147b05c724cad13c56c35291a471b94d9612ac4b"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_retrained_transfer.py",
-      "bytes": 6101,
-      "sha256": "ec18a2917380c17c920186281ba0fc32e698850a3cb078bf53f289431a66881c",
-      "source_sha256": "ec18a2917380c17c920186281ba0fc32e698850a3cb078bf53f289431a66881c",
-      "notebook_outputs_cleared": false
+      "sha256": "ec18a2917380c17c920186281ba0fc32e698850a3cb078bf53f289431a66881c"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_structured_routing.py",
-      "bytes": 9142,
-      "sha256": "8da4b1618f8be66029a898dd04abd98e1668f4f628af8a9d13b6771041e2e3be",
-      "source_sha256": "8da4b1618f8be66029a898dd04abd98e1668f4f628af8a9d13b6771041e2e3be",
-      "notebook_outputs_cleared": false
+      "sha256": "8da4b1618f8be66029a898dd04abd98e1668f4f628af8a9d13b6771041e2e3be"
     },
     {
       "path": "TransformerLandslide-main/TransformerLandslide-main/tools/verify_target_adaptation.py",
-      "bytes": 15085,
-      "sha256": "24d463ebbd5a3c6b1b231a76e499b191ad14f30cb2113ebb8acdbfeec8cc87a6",
-      "source_sha256": "24d463ebbd5a3c6b1b231a76e499b191ad14f30cb2113ebb8acdbfeec8cc87a6",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "data_alignment/20260915T104627957458Z/sync_qgis_static.py",
-      "bytes": 25867,
-      "sha256": "28bccb13f9a351ebe58c9de1a964d79808843e44ba596072f3500dff423b1683",
-      "source_sha256": "28bccb13f9a351ebe58c9de1a964d79808843e44ba596072f3500dff423b1683",
-      "notebook_outputs_cleared": false
+      "sha256": "24d463ebbd5a3c6b1b231a76e499b191ad14f30cb2113ebb8acdbfeec8cc87a6"
     },
     {
       "path": "data_alignment/sync_qgis_static.py",
-      "bytes": 25867,
-      "sha256": "28bccb13f9a351ebe58c9de1a964d79808843e44ba596072f3500dff423b1683",
-      "source_sha256": "28bccb13f9a351ebe58c9de1a964d79808843e44ba596072f3500dff423b1683",
-      "notebook_outputs_cleared": false
+      "sha256": "ac6c696720554260473c3050b1e9572d45801709a2a965cdf638a67da4edb54c"
     },
     {
       "path": "data_alignment/verify_aligned_inputs.py",
-      "bytes": 9761,
-      "sha256": "07e2ee16f6985d007aca472217466dd1e515c9768704377cd7c8b9475f4c1d3f",
-      "source_sha256": "07e2ee16f6985d007aca472217466dd1e515c9768704377cd7c8b9475f4c1d3f",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "outputs/group_meeting_terrain_20260919/make_terrain_maps.py",
-      "bytes": 12088,
-      "sha256": "9d5f0a9f1bc0e12a429b8040c6afa68056cc4dd1af07208b88b32943a5fb0b04",
-      "source_sha256": "9d5f0a9f1bc0e12a429b8040c6afa68056cc4dd1af07208b88b32943a5fb0b04",
-      "notebook_outputs_cleared": false
+      "sha256": "07e2ee16f6985d007aca472217466dd1e515c9768704377cd7c8b9475f4c1d3f"
     },
     {
       "path": "outputs/ln_interim_generalization_20260920/evaluate_snapshot.py",
-      "bytes": 8483,
-      "sha256": "5c472a45939da2b75114d809d48b3f2e224cea8a479b5e6c08d84a7d8a6d7f74",
-      "source_sha256": "5c472a45939da2b75114d809d48b3f2e224cea8a479b5e6c08d84a7d8a6d7f74",
-      "notebook_outputs_cleared": false
+      "sha256": "5c472a45939da2b75114d809d48b3f2e224cea8a479b5e6c08d84a7d8a6d7f74"
     },
     {
       "path": "outputs/ln_parameter_audit_20260920/audit_ln_parameters.py",
-      "bytes": 15402,
-      "sha256": "1f50a2b2f4a2ef0ac6156d8ae1463de41aa6345a13f6c17179c4abfa49af6db8",
-      "source_sha256": "1f50a2b2f4a2ef0ac6156d8ae1463de41aa6345a13f6c17179c4abfa49af6db8",
-      "notebook_outputs_cleared": false
+      "sha256": "1f50a2b2f4a2ef0ac6156d8ae1463de41aa6345a13f6c17179c4abfa49af6db8"
     },
     {
       "path": "outputs/noto_generalization_analysis_20260919/audit_existing.py",
-      "bytes": 13693,
-      "sha256": "a34f70847b2eeaba1af0382a0fd7fe704646e35898d86a1325e99e124bfbeaa6",
-      "source_sha256": "a34f70847b2eeaba1af0382a0fd7fe704646e35898d86a1325e99e124bfbeaa6",
-      "notebook_outputs_cleared": false
-    },
-    {
-      "path": "outputs/noto_generalization_analysis_20260919/build_report.py",
-      "bytes": 22066,
-      "sha256": "129791df5dc2bd1da4cdab37cd60601a376820874565f16bb574a19128bea9ea",
-      "source_sha256": "129791df5dc2bd1da4cdab37cd60601a376820874565f16bb574a19128bea9ea",
-      "notebook_outputs_cleared": false
+      "sha256": "95aa14ee7bd26f17f75d5b1abc6507c825e8667e11309476c9c126af67cac559"
     },
     {
       "path": "outputs/noto_generalization_analysis_20260919/probe_fusion.py",
-      "bytes": 4990,
-      "sha256": "27dc5640b36a78f4af50dda285ecfad280b237933178843ad64afcc4af5932e7",
-      "source_sha256": "27dc5640b36a78f4af50dda285ecfad280b237933178843ad64afcc4af5932e7",
-      "notebook_outputs_cleared": false
+      "sha256": "27dc5640b36a78f4af50dda285ecfad280b237933178843ad64afcc4af5932e7"
     },
     {
       "path": "outputs/target_local_ln_20260920/run_target_local.py",
-      "bytes": 23875,
-      "sha256": "e1f03ed1c4276b68552ff461712d1d113014ed86466f617ccfa19656f01ffd2c",
-      "source_sha256": "e1f03ed1c4276b68552ff461712d1d113014ed86466f617ccfa19656f01ffd2c",
-      "notebook_outputs_cleared": false
+      "sha256": "8c98c0efbd114ce4999316a1f98d193a17a1c4cd34abd9a646a66468d2264b8c"
     },
     {
       "path": "outputs/target_local_ln_20260920/summarize_results.py",
-      "bytes": 10691,
-      "sha256": "2a9d4a1057c55bd33bfa3acb3861dcf67c9e9e9b0afc33d4ef189a02e1f40f8c",
-      "source_sha256": "2a9d4a1057c55bd33bfa3acb3861dcf67c9e9e9b0afc33d4ef189a02e1f40f8c",
-      "notebook_outputs_cleared": false
+      "sha256": "e88e40eeb5f2cb1faca7c101a3eb6df3562b233db52ffd455cea7e9da05a8339"
     },
     {
       "path": "outputs/target_parameter_only_ln_20260920/run_parameter_only.py",
-      "bytes": 18196,
-      "sha256": "85cb34e1d9a6c1a6cc8f0983767c6dde1e29146f1dbb8f539596d10315b77023",
-      "source_sha256": "85cb34e1d9a6c1a6cc8f0983767c6dde1e29146f1dbb8f539596d10315b77023",
-      "notebook_outputs_cleared": false
+      "sha256": "6c75cc97d843bd0e8cb8c8b77b1905e62894aaa534911e388475adad6f70d64d"
     },
     {
       "path": "outputs/target_parameter_only_ln_20260920/summarize_ablation.py",
-      "bytes": 9098,
-      "sha256": "ddba3a0a5dbd4b7a721bd5c5f641d6233236fd2cd6751a261ced80a087689a4c",
-      "source_sha256": "ddba3a0a5dbd4b7a721bd5c5f641d6233236fd2cd6751a261ced80a087689a4c",
-      "notebook_outputs_cleared": false
+      "sha256": "6b33e6821529342a1991734eac1e53656742b29beb2edfb37c3459fa542c2006"
     },
     {
       "path": "outputs/waveform_gain_diagnosis_20260920/diagnose_waveform_gain.py",
-      "bytes": 9518,
-      "sha256": "e3c6135642e3cc957400080d1dfc4ae6ee22711b5d7c910dc51e6498f6f43294",
-      "source_sha256": "e3c6135642e3cc957400080d1dfc4ae6ee22711b5d7c910dc51e6498f6f43294",
-      "notebook_outputs_cleared": false
+      "sha256": "62abc07ab5a170da62ed517450360c8a54a04a8195f56850849ac74e11fa7f3a"
     },
     {
       "path": "outputs/waveform_seed_search_0_100_20260920/batched_core.py",
-      "bytes": 3675,
-      "sha256": "e3692212bcba7ad9418f55b753b09a1fafd59eba7aaa254dad2ed5758dee6037",
-      "source_sha256": "e3692212bcba7ad9418f55b753b09a1fafd59eba7aaa254dad2ed5758dee6037",
-      "notebook_outputs_cleared": false
+      "sha256": "0a1311ebcfbaf3819a73935a852b3f46604fc8804ee9e2bb48b0469ed834382d"
     },
     {
       "path": "outputs/waveform_seed_search_0_100_20260920/compare_top10_to_no_wave.py",
-      "bytes": 6392,
-      "sha256": "b7c4c3cec2f2272fd8bdd68fb13756d692eb38e3f2547915a896fa33fe7b2936",
-      "source_sha256": "b7c4c3cec2f2272fd8bdd68fb13756d692eb38e3f2547915a896fa33fe7b2936",
-      "notebook_outputs_cleared": false
+      "sha256": "ef727d4e70bbcf61fe019f10baf8430c4b82e0ba8bfa70ee28e6a1519c3c252d"
     },
     {
       "path": "outputs/waveform_seed_search_0_100_20260920/preflight.py",
-      "bytes": 6843,
-      "sha256": "2d4989773f4296f095b7fac385e69a78f289b0a807be315c714b539a61b1bd23",
-      "source_sha256": "2d4989773f4296f095b7fac385e69a78f289b0a807be315c714b539a61b1bd23",
-      "notebook_outputs_cleared": false
+      "sha256": "2d4989773f4296f095b7fac385e69a78f289b0a807be315c714b539a61b1bd23"
     },
     {
       "path": "outputs/waveform_seed_search_0_100_20260920/run_search.py",
-      "bytes": 19986,
-      "sha256": "bc7feebd6f8f33012a6cc74b2920acb4cfa4a070f5742bcd718103d4287c60b3",
-      "source_sha256": "bc7feebd6f8f33012a6cc74b2920acb4cfa4a070f5742bcd718103d4287c60b3",
-      "notebook_outputs_cleared": false
+      "sha256": "7462d9231597b44e265ad92575c66b67e990a262d12e80522f5bebce523fdfb0"
     },
     {
       "path": "outputs/waveform_seed_search_0_100_20260920/summarize_search.py",
-      "bytes": 9254,
-      "sha256": "8073289228b2d624599feec2ff47ba2e9a77e479a1f3483038f6801d3981f814",
-      "source_sha256": "8073289228b2d624599feec2ff47ba2e9a77e479a1f3483038f6801d3981f814",
-      "notebook_outputs_cleared": false
+      "sha256": "925ae0e6351a53302de2d3aed56070725a7bc629e6be830e99771be1dcd98686"
     }
   ]
 }
